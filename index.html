@@ -1,11 +1,9 @@
-<!DOCTYPE html>
-<html lang="ru">
-<head>
+<!DOCTYPE html><html lang="ru"><head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>ValhallaDEC Tap</title>
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <style>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+    <style data-stitch-css-vh="e6fd7193876d1afc===
         :root { 
             --accent-color: #800020;
             --led-glow: #ffb703;
@@ -17,7 +15,7 @@
             margin: 0; padding: 0; 
             background: linear-gradient(to top, #2a2a2a 0%, #111111 40%, #050505 100%); 
             color: white; 
-            font-family: 'Montserrat', sans-serif; font-weight: 600; 
+            font-family: &#39;Montserrat&#39;, sans-serif; font-weight: 600; 
             display: flex; flex-direction: column; align-items: center; 
             overflow: hidden; height: 100vh; 
             -webkit-font-smoothing: antialiased;
@@ -34,8 +32,8 @@
             box-shadow: 0 5px 15px -5px rgba(166, 124, 0, 0.2);
             padding-bottom: 1vh; 
             box-sizing: border-box;
+            z-index: 10;
         }
-
         .rune-container { 
             width: 25%; display: flex; align-items: center; justify-content: flex-start; z-index: 10; cursor: default; 
             transition: opacity 0.2s; position: relative;
@@ -74,11 +72,13 @@
             display: inline-block;
             animation: neon-letter-blink 11s infinite 1.7s;
         }
-
         .title-letter {
             display: inline-block;
             transform-origin: 22% 18%;
             transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1), color 0.25s, text-shadow 0.25s;
+        }
+        .title-letter.char-neon-fault {
+            animation: neon-fault-blink 0.36s linear 1 !important;
         }
         .title-letter.hanging-letter {
             color: #5c4028 !important;
@@ -89,11 +89,16 @@
             color: #ffffff !important;
             text-shadow: 0 0 6px #fff, 0 0 20px #ff5500 !important;
         }
+        @keyframes neon-fault-blink {
+            0%, 100% { opacity: 1; }
+            20% { opacity: 0.18; }
+            45% { opacity: 0.85; }
+            68% { opacity: 0.12; }
+        }
         @keyframes letter-dangling {
             0%   { transform: rotate(33deg) translate3d(0, 0.4vh, 0); }
             100% { transform: rotate(43deg) translate3d(0, 0.4vh, 0); }
         }
-
         @keyframes neon-sign-hum {
             0%, 100% { opacity: 0.9; }
             50% { opacity: 1; }
@@ -143,6 +148,7 @@
             background: rgba(140, 115, 53, 0.15); border: 2px solid #8c7335; 
             color: #bfa872; font-size: 2.5vh; font-weight: 700; margin-right: 1.5vh; flex-shrink: 0; 
             overflow: visible;
+            text-shadow: 0 0 6px rgba(255, 220, 140, 0.45), 0 0 12px rgba(191, 168, 114, 0.45);
         }
         
         .tap-content { 
@@ -151,6 +157,19 @@
             padding: 0 1.5vh; height: 10vh; box-sizing: border-box; flex-grow: 1; 
             transition: border 0.2s, transform 0.2s; box-shadow: 0 6px 15px rgba(0,0,0,0.9); overflow: visible;
             transform: translateY(-1px);
+        }
+
+        /* Логотип пивоварни на фоне плашки в стиле liquid glass (во всех темах) */
+        .tap-logo-bg {
+            position: absolute; inset: 0; border-radius: inherit; overflow: hidden; pointer-events: none; z-index: 0;
+        }
+        .brewery-logo-bg {
+            position: absolute; left: 0; top: 0; width: 32%; height: 100%;
+            object-fit: contain; object-position: left center;
+            padding: 0.4vh 0 0.4vh 1vh; box-sizing: border-box;
+            filter: blur(3.5px) saturate(1.25); opacity: 0.46;
+            -webkit-mask-image: linear-gradient(90deg, rgba(0,0,0,0.96) 0%, rgba(0,0,0,0.72) 55%, rgba(0,0,0,0) 100%);
+            mask-image: linear-gradient(90deg, rgba(0,0,0,0.96) 0%, rgba(0,0,0,0.72) 55%, rgba(0,0,0,0) 100%);
         }
         
         .tap-menu-container { position: absolute; top: 0.5vh; right: 0.8vh; z-index: 35; display: none; }
@@ -176,20 +195,16 @@
         .stop-text { color: #fff; font-size: 2.2vh; font-weight: 800; letter-spacing: 0.1em; text-align: center; text-transform: uppercase; text-shadow: 0 2px 4px rgba(0,0,0,0.5); }
         .blurred-content { opacity: 0.2; pointer-events: none; }
         
-        .beer-info { display: flex; flex-direction: row; width: 68%; align-items: center; height: 100%; overflow: hidden; }
+        .beer-info { position: relative; z-index: 2; display: flex; flex-direction: row; width: 68%; align-items: center; height: 100%; overflow: hidden; }
         
         .brewery-logo-wrapper { 
             position: relative; width: 7.5vh; height: 7.5vh; margin-right: 1.5vh; 
-            flex-shrink: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; 
+            flex-shrink: 0; display: none; flex-direction: column; align-items: center; justify-content: center; 
         }
-        .brewery-logo-img { 
-            max-width: 100%; max-height: 100%; object-fit: contain; 
-            -webkit-mask-image: radial-gradient(black 65%, transparent 100%); 
-            mask-image: radial-gradient(black 65%, transparent 100%); 
-        }
+        body.edit-mode .brewery-logo-wrapper { display: flex; }
         
         .brewery-logo-select { 
-            position: absolute; bottom: -1.8vh; left: -1vh; width: 9.5vh; font-size: 1.1vh; padding: 0.3vh; 
+            position: relative; width: 9.5vh; font-size: 1.1vh; padding: 0.3vh; 
             display: none; background: #111; color: #fff; border: 1px solid #444; border-radius: 2px; 
         }
         body.edit-mode .brewery-logo-select { display: block; }
@@ -207,13 +222,14 @@
         .lbl-bold { font-weight: 700; color: #aaa; }
         
         .price-column { 
+            position: relative; z-index: 2;
             display: flex; flex-direction: column; align-items: center; justify-content: center; 
             width: 26%; min-width: 90px; text-align: center; border-left: 1px solid rgba(255,255,255,0.08); 
             height: 100%; flex-shrink: 0; box-sizing: border-box; 
         }
         .price-column::before,
         .price-column::after {
-            content: '';
+            content: &#39;&#39;;
             flex: 1;
         }
         .price-block { display: flex; flex-direction: column; align-items: center; gap: 0.5vh; }
@@ -225,8 +241,7 @@
             outline: none; padding: 0; text-align: center; text-transform: uppercase; line-height: 1;
         }
         .glass-select option { background: #111; color: white; }
-
-        #custom-footer { width: 96%; margin: 1vh 0 1.5vh 0; padding: 0.8vh; font-size: 2.2vh; color: white; text-align: center; border: 1px dashed transparent; border-radius: 1vh; min-height: 2.5vh; font-weight: 700; text-shadow: 0 0 10px rgba(255,183,3,0.3); box-sizing: border-box; position: relative; z-index: 6; }
+        #custom-footer { width: 96%; margin: auto 0 0.4vh 0; padding: 0.4vh 0.8vh; font-size: 2.2vh; color: white; text-align: center; border: 1px dashed transparent; border-radius: 1vh; min-height: 2.5vh; font-weight: 700; text-shadow: 0 0 10px rgba(255,183,3,0.3); box-sizing: border-box; position: relative; z-index: 6; }
         
         #admin-menu-wrapper { position: fixed; bottom: 2vh; left: 2vh; top: auto; display: none; flex-direction: column-reverse; align-items: flex-start; gap: 8px; z-index: 1000; }
         body.edit-mode #admin-menu-wrapper { display: flex; }
@@ -244,7 +259,6 @@
         .btn-control:hover { background: #333; color: #fff; border-color: #666; }
         .btn-danger { color: #ffadad; border-color: #600; }
         .btn-danger:hover { background: #500; color: #fff; border-color: #a00; }
-
         #themes-submenu {
             display: none; flex-direction: column; gap: 4px; padding: 6px;
             background: #141414; border: 1px solid #383838; border-radius: 4px;
@@ -299,7 +313,6 @@
                 radial-gradient(ellipse at 50% 0%, #1c120c 0%, #090605 55%, #000000 100%);
         }
         body.theme-halloween #halloween-castle-bg { display: block; }
-
         #halloween-castle-bg svg {
             position: absolute;
             bottom: 0;
@@ -308,7 +321,6 @@
             width: 100vw;
             height: 88vh;
         }
-
         body.theme-halloween .tap-content {
             background: rgba(14, 11, 10, 0.95);
             border: 1px solid rgba(255, 140, 20, 0.36);
@@ -339,7 +351,6 @@
                 box-shadow: 0 6px 15px rgba(0, 0, 0, 0.9), 0 0 8px rgba(255, 130, 0, 0.3);
             }
         }
-
         body.theme-halloween .circled-number {
             width: 5.6vh;
             height: 5.6vh;
@@ -348,7 +359,7 @@
             border-radius: 0;
             background-color: transparent;
             box-shadow: none;
-            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3CradialGradient id='g' cx='50%25' cy='54%25' r='50%25'%3E%3Cstop offset='0%25' stop-color='%23ff7b00' stop-opacity='0.38'/%3E%3Cstop offset='100%25' stop-color='%23ff5500' stop-opacity='0'/%3E%3C/radialGradient%3E%3CradialGradient id='b' cx='50%25' cy='55%25' r='48%25'%3E%3Cstop offset='0%25' stop-color='%23290d02'/%3E%3Cstop offset='78%25' stop-color='%23471703'/%3E%3Cstop offset='100%25' stop-color='%23782904'/%3E%3C/radialGradient%3E%3C/defs%3E%3Ccircle cx='50' cy='54' r='49' fill='url(%23g)'/%3E%3Cpath d='M46,21 C44,11 53,6 60,9 C55,13 53,16 54,21 Z' fill='%232e4a14' stroke='%23ffb703' stroke-width='2' stroke-linejoin='round'/%3E%3Cellipse cx='27' cy='56' rx='18' ry='30' fill='url(%23b)' stroke='%23ff7b00' stroke-width='2.4'/%3E%3Cellipse cx='73' cy='56' rx='18' ry='30' fill='url(%23b)' stroke='%23ff7b00' stroke-width='2.4'/%3E%3Cellipse cx='38' cy='57' rx='18' ry='33' fill='url(%23b)' stroke='%23ff9500' stroke-width='2.2'/%3E%3Cellipse cx='62' cy='57' rx='18' ry='33' fill='url(%23b)' stroke='%23ff9500' stroke-width='2.2'/%3E%3Cellipse cx='50' cy='58' rx='19' ry='34' fill='url(%23b)' stroke='%23ffb703' stroke-width='2.4'/%3E%3C/svg%3E");
+            background-image: url(&#34;data:image/svg+xml,%3Csvg xmlns=&#39;http://www.w3.org/2000/svg&#39; viewBox=&#39;0 0 100 100&#39;%3E%3Cdefs%3E%3CradialGradient id=&#39;g&#39; cx=&#39;50%25&#39; cy=&#39;54%25&#39; r=&#39;50%25&#39;%3E%3Cstop offset=&#39;0%25&#39; stop-color=&#39;%23ff7b00&#39; stop-opacity=&#39;0.38&#39;/%3E%3Cstop offset=&#39;100%25&#39; stop-color=&#39;%23ff5500&#39; stop-opacity=&#39;0&#39;/%3E%3C/radialGradient%3E%3CradialGradient id=&#39;b&#39; cx=&#39;50%25&#39; cy=&#39;55%25&#39; r=&#39;48%25&#39;%3E%3Cstop offset=&#39;0%25&#39; stop-color=&#39;%23290d02&#39;/%3E%3Cstop offset=&#39;78%25&#39; stop-color=&#39;%23471703&#39;/%3E%3Cstop offset=&#39;100%25&#39; stop-color=&#39;%23782904&#39;/%3E%3C/radialGradient%3E%3C/defs%3E%3Ccircle cx=&#39;50&#39; cy=&#39;54&#39; r=&#39;49&#39; fill=&#39;url(%23g)&#39;/%3E%3Cpath d=&#39;M46,21 C44,11 53,6 60,9 C55,13 53,16 54,21 Z&#39; fill=&#39;%232e4a14&#39; stroke=&#39;%23ffb703&#39; stroke-width=&#39;2&#39; stroke-linejoin=&#39;round&#39;/%3E%3Cellipse cx=&#39;27&#39; cy=&#39;56&#39; rx=&#39;18&#39; ry=&#39;30&#39; fill=&#39;url(%23b)&#39; stroke=&#39;%23ff7b00&#39; stroke-width=&#39;2.4&#39;/%3E%3Cellipse cx=&#39;73&#39; cy=&#39;56&#39; rx=&#39;18&#39; ry=&#39;30&#39; fill=&#39;url(%23b)&#39; stroke=&#39;%23ff7b00&#39; stroke-width=&#39;2.4&#39;/%3E%3Cellipse cx=&#39;38&#39; cy=&#39;57&#39; rx=&#39;18&#39; ry=&#39;33&#39; fill=&#39;url(%23b)&#39; stroke=&#39;%23ff9500&#39; stroke-width=&#39;2.2&#39;/%3E%3Cellipse cx=&#39;62&#39; cy=&#39;57&#39; rx=&#39;18&#39; ry=&#39;33&#39; fill=&#39;url(%23b)&#39; stroke=&#39;%23ff9500&#39; stroke-width=&#39;2.2&#39;/%3E%3Cellipse cx=&#39;50&#39; cy=&#39;58&#39; rx=&#39;19&#39; ry=&#39;34&#39; fill=&#39;url(%23b)&#39; stroke=&#39;%23ffb703&#39; stroke-width=&#39;2.4&#39;/%3E%3C/svg%3E&#34;);
             background-size: contain;
             background-repeat: no-repeat;
             background-position: center;
@@ -357,13 +368,11 @@
             box-sizing: border-box;
             text-shadow: 0 1px 2px #000, 0 0 6px rgba(255, 165, 0, 0.9);
         }
-
         #halloween-vignette {
             position: fixed; inset: 0; pointer-events: none; z-index: 800; display: none;
             background: radial-gradient(circle at 50% 50%, transparent 74%, rgba(50, 4, 0, 0.22) 89%, rgba(0, 0, 0, 0.62) 100%);
         }
         body.theme-halloween #halloween-vignette { display: block; }
-
         #halloween-cobweb-layer {
             position: fixed; top: 0; left: 0;
             width: calc(50vw - 17vh);
@@ -373,12 +382,10 @@
             display: none;
         }
         body.theme-halloween #halloween-cobweb-layer { display: block; }
-
         #cobweb-svg {
             width: 100%; height: 100%;
             overflow: visible;
         }
-
         #spider-rig {
             position: fixed;
             top: 0;
@@ -393,7 +400,6 @@
             transition: transform 1.15s cubic-bezier(0.42, 0, 0.2, 1);
         }
         body.theme-halloween #spider-rig { display: block; }
-
         #spider-pendulum-wrap {
             transform-origin: top center;
             animation: spider-pendulum 6s ease-in-out infinite;
@@ -441,6 +447,157 @@
             100% { transform: rotate(-6deg); }
         }
 
+        /* =========================================================
+           ТЕМА &#34;НОВОГОДНЯЯ&#34; (Тёмный натуралистичный лёд, для Mi TV Stick)
+           ========================================================= */
+        #newyear-bg, #newyear-garland, #newyear-snow-canvas { display: none; pointer-events: none; }
+
+        body.theme-newyear {
+            --accent-color: #3b8fb8;
+            --led-glow: #58b4e0;
+            --gray-text: #7292a8;
+            background: #01050c;
+        }
+
+        body.theme-newyear #newyear-bg {
+            display: block;
+            position: fixed;
+            inset: 0;
+            z-index: 1;
+            background:
+                radial-gradient(ellipse at 50% 58%, rgba(22, 68, 110, 0.16) 0%, rgba(8, 28, 52, 0.10) 45%, transparent 72%),
+                linear-gradient(180deg, #01040a 0%, #030d1b 58%, #01050c 100%);
+        }
+        #newyear-bg svg {
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100%;
+            height: 88vh;
+        }
+
+        .tree-lights-g1 { animation: ny-twinkle-a 2.9s ease-in-out infinite; }
+        .tree-lights-g2 { animation: ny-twinkle-b 3.4s ease-in-out infinite 0.7s; }
+        .tree-lights-g3 { animation: ny-twinkle-a 2.6s ease-in-out infinite 1.3s; }
+        .tree-lights-g4 { animation: ny-twinkle-b 3.8s ease-in-out infinite 0.3s; }
+        #tree-star {
+            transform-box: fill-box;
+            transform-origin: center;
+            animation: ny-star-pulse 3.2s ease-in-out infinite;
+        }
+        @keyframes ny-twinkle-a {
+            0%, 100% { opacity: 0.95; }
+            50% { opacity: 0.35; }
+        }
+        @keyframes ny-twinkle-b {
+            0%, 100% { opacity: 0.38; }
+            50% { opacity: 0.95; }
+        }
+        @keyframes ny-star-pulse {
+            0%, 100% { opacity: 0.88; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.04); }
+        }
+
+        body.theme-newyear header {
+            border-bottom: 1px solid rgba(75, 145, 195, 0.22);
+            box-shadow: 0 5px 15px -5px rgba(59, 143, 184, 0.18);
+        }
+        body.theme-newyear .main-title {
+            color: #e6f4fc;
+            text-shadow: 0 0 6px rgba(170, 225, 255, 0.65), 0 0 16px rgba(59, 143, 184, 0.75), 0 2px 6px rgba(0, 6, 16, 0.95);
+            animation: none;
+        }
+        body.theme-newyear .main-title .neon-tube-main {
+            animation: none;
+        }
+        body.theme-newyear #rune-symbol {
+            color: #4ea5cf;
+            text-shadow: 0 0 10px rgba(59, 143, 184, 0.45);
+        }
+        body.theme-newyear #rune-name { color: #d6eaf7; text-shadow: 0 0 5px rgba(59, 143, 184, 0.3); }
+        body.theme-newyear #rune-meaning { color: #9ec0d6; }
+        body.theme-newyear #logo-text { color: #4ea5cf; text-shadow: 0 0 8px rgba(59, 143, 184, 0.35); }
+
+        body.theme-newyear #newyear-garland {
+            display: block;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 15vh;
+            z-index: 18;
+        }
+        .garland-c1 { animation: garland-flash 2.6s ease-in-out infinite; }
+        .garland-c2 { animation: garland-flash 2.6s ease-in-out infinite 0.65s; }
+        .garland-c3 { animation: garland-flash 2.6s ease-in-out infinite 1.3s; }
+        .garland-c4 { animation: garland-flash 2.6s ease-in-out infinite 1.95s; }
+        @keyframes garland-flash {
+            0%, 100% { opacity: 0.95; }
+            48% { opacity: 0.28; }
+            65% { opacity: 0.82; }
+        }
+
+        body.theme-newyear .tap-content {
+            background:
+                linear-gradient(125deg, rgba(140, 200, 235, 0.05) 0%, rgba(60, 120, 165, 0.01) 45%, rgba(130, 190, 230, 0.04) 100%),
+                linear-gradient(180deg, rgba(2, 10, 22, 0.88) 0%, rgba(5, 21, 40, 0.80) 100%);
+            border: 1px solid rgba(75, 145, 195, 0.24);
+            border-top: 1px solid rgba(18, 55, 90, 0.78);
+            border-left: 1px solid rgba(28, 75, 115, 0.58);
+            border-bottom: 1px solid rgba(125, 190, 230, 0.34);
+            border-right: 1px solid rgba(105, 170, 210, 0.28);
+            box-shadow:
+                inset 0 4px 14px rgba(0, 4, 12, 0.94),
+                inset 0 -2px 5px rgba(100, 175, 220, 0.16),
+                0 1px 0 rgba(120, 185, 225, 0.14);
+        }
+
+        /* Номера кранов в бордово-красных ёлочных шариках */
+        body.theme-newyear .circled-number {
+            width: 5.8vh;
+            height: 6.2vh;
+            margin-right: 1.1vh;
+            border: none;
+            border-radius: 0;
+            background-color: transparent;
+            box-shadow: none;
+            padding-top: 0.9vh;
+            box-sizing: border-box;
+            font-size: 2.3vh;
+            font-weight: 800;
+            color: #f4faff;
+            text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9), 0 0 8px rgba(170, 225, 255, 0.55);
+            background-image: url(&#34;data:image/svg+xml,%3Csvg xmlns=&#39;http://www.w3.org/2000/svg&#39; viewBox=&#39;0 0 64 68&#39;%3E%3Cdefs%3E%3CradialGradient id=&#39;b&#39; cx=&#39;36%25&#39; cy=&#39;32%25&#39; r=&#39;68%25&#39;%3E%3Cstop offset=&#39;0%25&#39; stop-color=&#39;%23b52b45&#39;/%3E%3Cstop offset=&#39;45%25&#39; stop-color=&#39;%23780c22&#39;/%3E%3Cstop offset=&#39;100%25&#39; stop-color=&#39;%2336030d&#39;/%3E%3C/radialGradient%3E%3C/defs%3E%3Ccircle cx=&#39;32&#39; cy=&#39;7&#39; r=&#39;4&#39; fill=&#39;none&#39; stroke=&#39;%23d4af37&#39; stroke-width=&#39;2&#39;/%3E%3Crect x=&#39;25&#39; y=&#39;10&#39; width=&#39;14&#39; height=&#39;6&#39; rx=&#39;2&#39; fill=&#39;%23b89232&#39; stroke=&#39;%23e8cb6d&#39; stroke-width=&#39;0.8&#39;/%3E%3Ccircle cx=&#39;32&#39; cy=&#39;40&#39; r=&#39;24&#39; fill=&#39;url(%23b)&#39; stroke=&#39;rgba(255,215,220,0.28)&#39; stroke-width=&#39;1.2&#39;/%3E%3Cellipse cx=&#39;23&#39; cy=&#39;29&#39; rx=&#39;6&#39; ry=&#39;3.5&#39; transform=&#39;rotate(-30 23 29)&#39; fill=&#39;%23ffffff&#39; opacity=&#39;0.22&#39;/%3E%3C/svg%3E&#34;);
+            background-size: contain;
+            background-repeat: no-repeat;
+            background-position: center;
+        }
+
+        body.theme-newyear .name-input { color: #e2eff7; }
+        body.theme-newyear .style-input { color: #8ab0c7; }
+        body.theme-newyear .beer-details-row { color: #5e7f96; }
+        body.theme-newyear .brewery-input { color: #a9cee3; }
+        body.theme-newyear .val-highlight { color: #c2dfef; text-shadow: 0 0 5px rgba(59, 143, 184, 0.35); }
+        body.theme-newyear .price-column { border-left: 1px solid rgba(75, 145, 195, 0.18); }
+        body.theme-newyear .price-wrapper { color: #d8ebf7; text-shadow: 0 1px 3px rgba(0, 8, 20, 0.9); }
+        body.theme-newyear .price-label-text {
+            color: #4696bd;
+            -webkit-text-stroke: 0;
+            text-shadow: 0 0 4px rgba(59, 143, 184, 0.25);
+        }
+        body.theme-newyear .glass-select { color: #6e92a8; }
+        body.theme-newyear #custom-footer { color: #b5d2e6; text-shadow: 0 0 6px rgba(59, 143, 184, 0.25); }
+
+        body.theme-newyear #newyear-snow-canvas {
+            display: block;
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 900;
+        }
+
         @media screen and (max-width: 1024px) and (orientation: portrait), screen and (max-width: 650px) {
             body { 
                 height: auto; 
@@ -470,7 +627,6 @@
             #rune-meaning { font-size: 12px; max-width: 140px; }
             #logo-text { font-size: 22px; }
             #logo-img { max-height: 60px; }
-
             #columns-container { 
                 flex-direction: column; width: 94%; margin: 2vh auto; 
                 overflow: visible; display: flex; flex-grow: 0;
@@ -482,8 +638,685 @@
             .circled-number { 
                 width: 40px; height: 40px; font-size: 20px; margin-right: 12px; flex-shrink: 0; 
             }
-            body.theme-halloween .circled-number {
-                width: 44px; height: 44px; font-size: 20px; margin-right: 10px;
+            body.theme-halloween .circled-number,
+            body.theme-newyear .circled-number {
+                width: 44px; height: 44px; font-size: 18px; margin-right: 10px;
+            }
+            
+            .tap-content { 
+                flex-direction: column; align-items: stretch; height: auto; min-height: unset; 
+                padding: 15px; gap: 15px; 
+            }
+            
+            .beer-info { width: 100%; height: auto; align-items: flex-start; }
+            .brewery-logo-wrapper { width: 55px; height: 55px; margin-right: 15px; }
+            
+            .name-input { font-size: 18px; margin-bottom: 4px; white-space: normal; line-height: 1.2; }
+            .style-input { font-size: 15px; margin-bottom: 6px; white-space: normal; line-height: 1.2; word-break: break-word; }
+            .beer-details-row { font-size: 12px; gap: 6px; flex-wrap: wrap; }
+            .brewery-input { font-size: 13px; max-width: 140px; }
+            .val-highlight { font-size: 14px; }
+            
+            .price-column { 
+                width: 100%; flex-direction: row; justify-content: space-around; 
+                border-left: none; border-top: 1px dashed rgba(255, 183, 3, 0.3); 
+                padding-top: 15px; gap: 10px; height: auto;
+            }
+            .price-column::before,
+            .price-column::after {
+                display: none;
+            }
+            .price-column &gt; div[style*=&#34;border-top&#34;] { display: none !important; }
+            
+            .price-block { gap: 6px; }
+            .price-wrapper { font-size: 18px; }
+            .price-label-text { font-size: 12px; }
+            .glass-select { font-size: 10px; }
+            #custom-footer { font-size: 16px; padding: 15px; margin: 10px 0 30px 0; }
+            
+            .modal-content-box { width: 90vw !important; height: 80vh !important; padding: 20px !important; }
+            .logo-grid { grid-template-columns: repeat(2, 1fr); }
+            
+            #admin-menu-wrapper { bottom: 15px; left: 15px; }
+        }
+    ">
+        :root { 
+            --accent-color: #800020;
+            --led-glow: #ffb703;
+            --muted-gold: #a67c00;
+            --gray-text: #999; 
+        }
+        
+        body { 
+            margin: 0; padding: 0; 
+            background: linear-gradient(to top, #2a2a2a 0%, #111111 40%, #050505 100%); 
+            color: white; 
+            font-family: 'Montserrat', sans-serif; font-weight: 600; 
+            display: flex; flex-direction: column; align-items: center; 
+            overflow: hidden; height: 1024px; 
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            text-rendering: optimizeLegibility;
+            -webkit-text-stroke: 0.2px rgba(255, 255, 255, 0.15);
+            transform: translateZ(0);
+        }
+        
+        header { 
+            display: flex; justify-content: space-between; align-items: center; 
+            width: 96%; height: 122px; position: relative; margin-top: 10px; 
+            border-bottom: 1px solid rgba(166, 124, 0, 0.3); 
+            box-shadow: 0 5px 15px -5px rgba(166, 124, 0, 0.2);
+            padding-bottom: 10px; 
+            box-sizing: border-box;
+            z-index: 10;
+        }
+        .rune-container { 
+            width: 25%; display: flex; align-items: center; justify-content: flex-start; z-index: 10; cursor: default; 
+            transition: opacity 0.2s; position: relative;
+        }
+        #rune-symbol { font-size: 40px; color: var(--led-glow); margin-right: 15px; text-shadow: 0 0 12px rgba(255, 183, 3, 0.7); font-weight: normal; }
+        #rune-info { display: flex; flex-direction: column; text-align: left; justify-content: center; }
+        #rune-label { font-size: 10px; color: var(--gray-text); text-transform: uppercase; margin-bottom: 2px; font-weight: 600; letter-spacing: 0.05em; }
+        #rune-name { font-size: 18px; font-weight: 700; color: #fff; text-transform: uppercase; letter-spacing: 0.1em; text-shadow: 0 0 5px rgba(255,255,255,0.3); }
+        #rune-meaning { font-size: 11px; color: #ddd; max-width: 225px; line-height: 1.2; font-weight: 500; }
+        
+        .logo { 
+            width: 25%; text-align: right; z-index: 10; display: flex; 
+            justify-content: flex-end; align-items: center; cursor: pointer; transition: opacity 0.2s; 
+        }
+        .logo:hover { opacity: 0.8; }
+        #logo-text { font-weight: 700; font-size: 25px; color: var(--accent-color); text-transform: uppercase; text-shadow: 0 0 10px rgba(128, 0, 32, 0.5); }
+        #logo-img { max-height: 102px; max-width: 100%; object-fit: contain; display: none; }
+        
+        .main-title { 
+            position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); 
+            text-transform: uppercase; font-size: 35px; letter-spacing: 0.1em; 
+            font-weight: 700; text-align: center; white-space: nowrap; margin: 0; 
+            cursor: pointer; user-select: none; z-index: 20; 
+            color: #fffdf5;
+            text-shadow: 0 0 5px #fff, 0 0 15px #ff6600, 0 2px 4px rgba(0,0,0,0.9);
+            animation: neon-sign-hum 6s infinite alternate ease-in-out;
+        }
+        .main-title .neon-tube-main {
+            animation: neon-tube-flicker 9s infinite;
+        }
+        .main-title .neon-flicker-fast {
+            display: inline-block;
+            animation: neon-letter-blink 5.5s infinite;
+        }
+        .main-title .neon-flicker-slow {
+            display: inline-block;
+            animation: neon-letter-blink 11s infinite 1.7s;
+        }
+        .title-letter {
+            display: inline-block;
+            transform-origin: 22% 18%;
+            transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1), color 0.25s, text-shadow 0.25s;
+        }
+        .title-letter.char-neon-fault {
+            animation: neon-fault-blink 0.36s linear 1 !important;
+        }
+        .title-letter.hanging-letter {
+            color: #5c4028 !important;
+            text-shadow: 0 0 4px rgba(255, 120, 0, 0.25), 0 2px 4px rgba(0,0,0,0.9) !important;
+            animation: letter-dangling 1.5s ease-in-out infinite alternate !important;
+        }
+        .title-letter.just-fixed {
+            color: #ffffff !important;
+            text-shadow: 0 0 6px #fff, 0 0 20px #ff5500 !important;
+        }
+        @keyframes neon-fault-blink {
+            0%, 100% { opacity: 1; }
+            20% { opacity: 0.18; }
+            45% { opacity: 0.85; }
+            68% { opacity: 0.12; }
+        }
+        @keyframes letter-dangling {
+            0%   { transform: rotate(33deg) translate3d(0, 4px, 0); }
+            100% { transform: rotate(43deg) translate3d(0, 4px, 0); }
+        }
+        @keyframes neon-sign-hum {
+            0%, 100% { opacity: 0.9; }
+            50% { opacity: 1; }
+        }
+        @keyframes neon-tube-flicker {
+            0%, 18%, 20%, 52%, 54%, 100% {
+                opacity: 1;
+                text-shadow: 0 0 5px #fff, 0 0 15px #ff6600, 0 2px 4px rgba(0,0,0,0.9);
+            }
+            19%, 53% {
+                opacity: 0.8;
+                text-shadow: 0 0 2px rgba(255,255,255,0.6), 0 0 6px rgba(255, 120, 0, 0.4);
+            }
+        }
+        @keyframes neon-letter-blink {
+            0%, 34%, 36%, 38%, 40%, 78%, 80%, 100% {
+                color: #fffdf5;
+                opacity: 1;
+                text-shadow: 0 0 4px #fff, 0 0 12px #ff8800;
+            }
+            35%, 39%, 79% {
+                color: #4a3520;
+                opacity: 0.4;
+                text-shadow: none;
+            }
+            37% {
+                color: #ffffff;
+                opacity: 1;
+                text-shadow: 0 0 6px #fff, 0 0 20px #ff2200;
+            }
+        }
+        
+        #columns-container { 
+            display: flex; width: 96%; flex-grow: 1; justify-content: space-between; 
+            margin-top: 20px; overflow: visible; position: relative; z-index: 6;
+        }
+        .column { width: 49%; display: flex; flex-direction: column; }
+        
+        .tap-item { position: relative; display: flex; align-items: center; margin-bottom: 6px; transition: opacity 0.2s; }
+        .tap-item.dragging { opacity: 0.4; z-index: 50; }
+        .tap-item.drag-over .tap-content { border-top: 3px solid var(--led-glow); box-shadow: 0 -5px 15px rgba(255, 183, 3, 0.3); }
+        
+        .circled-number { 
+            position: relative;
+            display: flex; align-items: center; justify-content: center; 
+            width: 51px; height: 51px; border-radius: 50%; 
+            background: rgba(140, 115, 53, 0.15); border: 2px solid #8c7335; 
+            color: #bfa872; font-size: 25px; font-weight: 700; margin-right: 15px; flex-shrink: 0; 
+            overflow: visible;
+            text-shadow: 0 0 6px rgba(255, 220, 140, 0.45), 0 0 12px rgba(191, 168, 114, 0.45);
+        }
+        
+        .tap-content { 
+            position: relative; display: flex; justify-content: space-between; align-items: center; 
+            background: rgba(20, 20, 20, 0.95); border: 1px solid rgba(140, 115, 53, 0.25); border-radius: 12px; 
+            padding: 0 15px; height: 102px; box-sizing: border-box; flex-grow: 1; 
+            transition: border 0.2s, transform 0.2s; box-shadow: 0 6px 15px rgba(0,0,0,0.9); overflow: visible;
+            transform: translateY(-1px);
+        }
+
+        /* Логотип пивоварни на фоне плашки в стиле liquid glass (во всех темах) */
+        .tap-logo-bg {
+            position: absolute; inset: 0; border-radius: inherit; overflow: hidden; pointer-events: none; z-index: 0;
+        }
+        .brewery-logo-bg {
+            position: absolute; left: 0; top: 0; width: 32%; height: 100%;
+            object-fit: contain; object-position: left center;
+            padding: 4px 0 4px 10px; box-sizing: border-box;
+            filter: blur(3.5px) saturate(1.25); opacity: 0.46;
+            -webkit-mask-image: linear-gradient(90deg, rgba(0,0,0,0.96) 0%, rgba(0,0,0,0.72) 55%, rgba(0,0,0,0) 100%);
+            mask-image: linear-gradient(90deg, rgba(0,0,0,0.96) 0%, rgba(0,0,0,0.72) 55%, rgba(0,0,0,0) 100%);
+        }
+        
+        .tap-menu-container { position: absolute; top: 5px; right: 8px; z-index: 35; display: none; }
+        body.edit-mode .tap-menu-container { display: block; }
+        .tap-menu-btn { color: #555; font-size: 28px; cursor: pointer; transition: color 0.2s; line-height: 1; padding: 0 5px; user-select: none; }
+        .tap-menu-btn:hover { color: #fff; }
+        .tap-context-menu { 
+            position: absolute; top: calc(100% + 5px); right: 0; background: #1a1a1a; 
+            border: 1px solid #444; border-radius: 6px; display: none; 
+            flex-direction: column; min-width: 120px; box-shadow: 0 8px 25px rgba(0,0,0,0.9); 
+            z-index: 1000; overflow: hidden; 
+        }
+        .tap-context-menu.show { display: flex; }
+        .tap-context-menu button { background: transparent; border: none; color: #eee; padding: 10px 12px; text-align: left; cursor: pointer; font-family: inherit; font-size: 13px; transition: background 0.2s; white-space: nowrap; }
+        .tap-context-menu button:hover { background: #333; }
+        .btn-menu-danger { color: #ffadad !important; border-top: 1px solid #333 !important; }
+        
+        .stop-overlay { 
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%; 
+            display: flex; align-items: center; justify-content: center; 
+            background: rgba(0,0,0,0.65); z-index: 10; pointer-events: none; border-radius: 10px; 
+        }
+        .stop-text { color: #fff; font-size: 22px; font-weight: 800; letter-spacing: 0.1em; text-align: center; text-transform: uppercase; text-shadow: 0 2px 4px rgba(0,0,0,0.5); }
+        .blurred-content { opacity: 0.2; pointer-events: none; }
+        
+        .beer-info { position: relative; z-index: 2; display: flex; flex-direction: row; width: 68%; align-items: center; height: 100%; overflow: hidden; }
+        
+        .brewery-logo-wrapper { 
+            position: relative; width: 76px; height: 76px; margin-right: 15px; 
+            flex-shrink: 0; display: none; flex-direction: column; align-items: center; justify-content: center; 
+        }
+        body.edit-mode .brewery-logo-wrapper { display: flex; }
+        
+        .brewery-logo-select { 
+            position: relative; width: 97px; font-size: 11px; padding: 3px; 
+            display: none; background: #111; color: #fff; border: 1px solid #444; border-radius: 2px; 
+        }
+        body.edit-mode .brewery-logo-select { display: block; }
+        
+        .text-col { display: flex; flex-direction: column; flex-grow: 1; justify-content: center; height: 100%; }
+        .editable-input { background: transparent; border: none; font-family: inherit; width: 100%; outline: none; padding: 0; margin: 0; }
+        .editable-input[readonly] { cursor: default; pointer-events: none; }
+        
+        .name-input { font-size: 24px; color: #fff; line-height: 1.1; font-weight: 700; margin-bottom: 3px; text-transform: uppercase; letter-spacing: 0.01em; white-space: normal; overflow: hidden; }
+        .style-input { font-size: 15px; color: #a0a0a0; font-weight: 600; margin-bottom: 5px; white-space: normal; line-height: 1.2; word-break: break-word; overflow: hidden; }
+        .style-input:empty:before { content: attr(placeholder); color: #777; pointer-events: none; }
+        .beer-details-row { display: flex; align-items: center; font-size: 14px; color: #666; gap: 7px; font-weight: 500; }
+        .brewery-input { font-size: 15px; color: #ccc; font-weight: 600; min-width: 102px; max-width: 204px; overflow: hidden; text-overflow: ellipsis; }
+        .val-highlight { font-size: 16px; color: #fff; font-weight: 700; text-shadow: 0 0 5px rgba(255, 183, 3, 0.3); }
+        .lbl-bold { font-weight: 700; color: #aaa; }
+        
+        .price-column { 
+            position: relative; z-index: 2;
+            display: flex; flex-direction: column; align-items: center; justify-content: center; 
+            width: 26%; min-width: 90px; text-align: center; border-left: 1px solid rgba(255,255,255,0.08); 
+            height: 100%; flex-shrink: 0; box-sizing: border-box; 
+        }
+        .price-column::before,
+        .price-column::after {
+            content: '';
+            flex: 1;
+        }
+        .price-block { display: flex; flex-direction: column; align-items: center; gap: 5px; }
+        .price-wrapper { display: flex; align-items: baseline; font-size: 19px; color: #fff; font-weight: 700; line-height: 1; text-shadow: 0 0 5px rgba(255, 183, 3, 0.2); }
+        .price-label-text { font-size: 7px; color: #a00028; text-transform: uppercase; font-weight: 800; letter-spacing: 0.03em; line-height: 1; -webkit-text-stroke: 1.5px #ffffff; paint-order: stroke fill; text-shadow: -0.5px -0.5px 0 #ffffff, 0.5px -0.5px 0 #ffffff, -0.5px 0.5px 0 #ffffff, 0.5px 0.5px 0 #ffffff; }
+        .glass-select { 
+            background: transparent; color: #777; border: none; font-family: inherit; 
+            font-size: 5px; font-weight: 700; cursor: pointer; appearance: none; 
+            outline: none; padding: 0; text-align: center; text-transform: uppercase; line-height: 1;
+        }
+        .glass-select option { background: #111; color: white; }
+        #custom-footer { width: 96%; margin: auto 0 4px 0; padding: 4px 8px; font-size: 22px; color: white; text-align: center; border: 1px dashed transparent; border-radius: 10px; min-height: 25px; font-weight: 700; text-shadow: 0 0 10px rgba(255,183,3,0.3); box-sizing: border-box; position: relative; z-index: 6; }
+        
+        #admin-menu-wrapper { position: fixed; bottom: 20px; left: 20px; top: auto; display: none; flex-direction: column-reverse; align-items: flex-start; gap: 8px; z-index: 1000; }
+        body.edit-mode #admin-menu-wrapper { display: flex; }
+        .btn-main-menu { background: #1a1a1a; color: #fff; border: 1px solid #444; padding: 6px 12px; border-radius: 8px; cursor: pointer; font-family: inherit; font-size: 11px; font-weight: 600; transition: 0.2s; box-shadow: 0 4px 15px rgba(0,0,0,0.5); }
+        .btn-main-menu:hover { background: #2a2a2a; border-color: #666; }
+        .btn-main-menu.active { background: var(--accent-color); border-color: #fff; box-shadow: 0 0 15px rgba(128, 0, 32, 0.8); }
+        
+        #admin-actions-list { 
+            display: none; flex-direction: column; gap: 6px; background: rgba(20,20,20,0.95); 
+            padding: 10px; border-radius: 8px; border: 1px solid #333; backdrop-filter: blur(5px); 
+            box-shadow: 0 8px 25px rgba(0,0,0,0.7); position: absolute; bottom: 110%; top: auto; left: 0; 
+        }
+        #admin-actions-list.show { display: flex; }
+        .btn-control { background: #222; color: #aaa; border: 1px solid #444; padding: 8px 14px; border-radius: 4px; cursor: pointer; font-family: inherit; font-size: 13px; transition: 0.15s; min-width: 200px; text-align: left; display: flex; align-items: center; gap: 8px; }
+        .btn-control:hover { background: #333; color: #fff; border-color: #666; }
+        .btn-danger { color: #ffadad; border-color: #600; }
+        .btn-danger:hover { background: #500; color: #fff; border-color: #a00; }
+        #themes-submenu {
+            display: none; flex-direction: column; gap: 4px; padding: 6px;
+            background: #141414; border: 1px solid #383838; border-radius: 4px;
+        }
+        #themes-submenu.show { display: flex; }
+        .btn-theme-option {
+            background: #1e1e1e; color: #bbb; border: 1px solid #333; padding: 6px 10px;
+            border-radius: 4px; cursor: pointer; font-family: inherit; font-size: 12px;
+            text-align: left; display: flex; justify-content: space-between; align-items: center;
+            transition: 0.15s;
+        }
+        .btn-theme-option:hover { background: #2c2c2c; color: #fff; }
+        .btn-theme-option.active-theme { border-color: var(--led-glow); color: #fff; background: rgba(255, 183, 3, 0.12); }
+        
+        body.edit-mode .editable { border-bottom: 1px dashed #444; min-width: 20px; padding: 0 4px; }
+        body.edit-mode .editable-input { border-bottom: 1px dashed #444; }
+        body.edit-mode #custom-footer { border-color: rgba(255, 255, 255, 0.2); }
+        body.edit-mode .glass-select { border-bottom: 1px dashed #444; appearance: auto; }
+        body.edit-mode .editable:focus, body.edit-mode .editable-input:focus { outline: none; background: rgba(255,255,255,0.05); border-radius: 3px; }
+        body.edit-mode .tap-item { cursor: grab; }
+        
+        #save-status { 
+            position: fixed; bottom: 30px; right: 220px; font-size: 12px; color: #444; 
+            background: rgba(255, 255, 255, 0.9); padding: 5px 10px; border-radius: 4px; 
+            opacity: 0; transition: 0.5s; z-index: 90; display: none; font-weight: 700; 
+            box-shadow: 0 2px 10px rgba(0,0,0,0.5); 
+        }
+        body.edit-mode #save-status { display: block; }
+        
+        .admin-modal { pointer-events: auto !important; z-index: 1000; display: none; }
+        .modal-content-box { position: relative; background: #1a1a1a; border-radius: 10px; border: 1px solid #444; }
+        .btn-close-x { position: absolute; top: 10px; right: 15px; background: none; border: none; color: #666; font-size: 40px; cursor: pointer; transition: color 0.2s; z-index: 10; }
+        .btn-close-x:hover { color: #fff; }
+        .btn-trash { background: none; border: none; cursor: pointer; filter: grayscale(1); transition: 0.2s; }
+        
+        .logo-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 25px; overflow-y: auto; align-content: start; }
+        .logo-grid-item { position: relative; background: #222; border-radius: 8px; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; overflow: hidden; padding: 15px; box-sizing: border-box; height: 143px; }
+        .logo-grid-item img { max-width: 100%; max-height: 81px; object-fit: contain; }
+        .logo-grid-name { font-size: 13px; color: #ccc; text-align: center; margin-top: 10px; width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-weight: 600; }
+        .logo-grid-item .btn-trash { position: absolute; inset: 0; background: rgba(0,0,0,0.7); display: none; align-items: center; justify-content: center; font-size: 40px; color: #fff; width: 100%; height: 100%; margin: 0; border-radius: 0; }
+        .logo-grid-item:hover .btn-trash { display: flex; }
+        .logo-grid-item .btn-trash:hover { background: rgba(0,0,0,0.9); transform: scale(1.1); filter: grayscale(0); }
+
+        #halloween-castle-bg {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 1;
+            display: none;
+            background: 
+                radial-gradient(ellipse 58% 46% at 50% 62%, rgba(255, 145, 0, 0.28) 0%, rgba(190, 65, 0, 0.14) 48%, rgba(0, 0, 0, 0) 100%),
+                radial-gradient(ellipse at 50% 0%, #1c120c 0%, #090605 55%, #000000 100%);
+        }
+        body.theme-halloween #halloween-castle-bg { display: block; }
+        #halloween-castle-bg svg {
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100vw;
+            height: 901px;
+        }
+        body.theme-halloween .tap-content {
+            background: rgba(14, 11, 10, 0.95);
+            border: 1px solid rgba(255, 140, 20, 0.36);
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.9), inset 0 0 4px rgba(255, 115, 0, 0.15);
+        }
+        body.theme-halloween .tap-content.gas-lamp-flicker {
+            animation: broken-gas-lamp 0.65s linear forwards;
+        }
+        @keyframes broken-gas-lamp {
+            0%, 100% {
+                border-color: rgba(255, 140, 20, 0.36);
+                box-shadow: 0 6px 15px rgba(0, 0, 0, 0.9), inset 0 0 4px rgba(255, 115, 0, 0.15);
+            }
+            12%, 42% {
+                border-color: rgba(80, 40, 10, 0.15);
+                box-shadow: 0 6px 15px rgba(0, 0, 0, 0.9);
+            }
+            24% {
+                border-color: rgba(255, 190, 70, 0.78);
+                box-shadow: 0 6px 15px rgba(0, 0, 0, 0.9), 0 0 10px rgba(255, 145, 0, 0.4), inset 0 0 8px rgba(255, 145, 0, 0.2);
+            }
+            65% {
+                border-color: rgba(90, 45, 10, 0.18);
+                box-shadow: 0 6px 15px rgba(0, 0, 0, 0.9);
+            }
+            82% {
+                border-color: rgba(255, 165, 40, 0.6);
+                box-shadow: 0 6px 15px rgba(0, 0, 0, 0.9), 0 0 8px rgba(255, 130, 0, 0.3);
+            }
+        }
+        body.theme-halloween .circled-number {
+            width: 57px;
+            height: 57px;
+            margin-right: 12px;
+            border: none;
+            border-radius: 0;
+            background-color: transparent;
+            box-shadow: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3CradialGradient id='g' cx='50%25' cy='54%25' r='50%25'%3E%3Cstop offset='0%25' stop-color='%23ff7b00' stop-opacity='0.38'/%3E%3Cstop offset='100%25' stop-color='%23ff5500' stop-opacity='0'/%3E%3C/radialGradient%3E%3CradialGradient id='b' cx='50%25' cy='55%25' r='48%25'%3E%3Cstop offset='0%25' stop-color='%23290d02'/%3E%3Cstop offset='78%25' stop-color='%23471703'/%3E%3Cstop offset='100%25' stop-color='%23782904'/%3E%3C/radialGradient%3E%3C/defs%3E%3Ccircle cx='50' cy='54' r='49' fill='url(%23g)'/%3E%3Cpath d='M46,21 C44,11 53,6 60,9 C55,13 53,16 54,21 Z' fill='%232e4a14' stroke='%23ffb703' stroke-width='2' stroke-linejoin='round'/%3E%3Cellipse cx='27' cy='56' rx='18' ry='30' fill='url(%23b)' stroke='%23ff7b00' stroke-width='2.4'/%3E%3Cellipse cx='73' cy='56' rx='18' ry='30' fill='url(%23b)' stroke='%23ff7b00' stroke-width='2.4'/%3E%3Cellipse cx='38' cy='57' rx='18' ry='33' fill='url(%23b)' stroke='%23ff9500' stroke-width='2.2'/%3E%3Cellipse cx='62' cy='57' rx='18' ry='33' fill='url(%23b)' stroke='%23ff9500' stroke-width='2.2'/%3E%3Cellipse cx='50' cy='58' rx='19' ry='34' fill='url(%23b)' stroke='%23ffb703' stroke-width='2.4'/%3E%3C/svg%3E");
+            background-size: contain;
+            background-repeat: no-repeat;
+            background-position: center;
+            color: #fffdf5;
+            padding-top: 5px;
+            box-sizing: border-box;
+            text-shadow: 0 1px 2px #000, 0 0 6px rgba(255, 165, 0, 0.9);
+        }
+        #halloween-vignette {
+            position: fixed; inset: 0; pointer-events: none; z-index: 800; display: none;
+            background: radial-gradient(circle at 50% 50%, transparent 74%, rgba(50, 4, 0, 0.22) 89%, rgba(0, 0, 0, 0.62) 100%);
+        }
+        body.theme-halloween #halloween-vignette { display: block; }
+        #halloween-cobweb-layer {
+            position: fixed; top: 0; left: 0;
+            width: calc(50vw - 174px);
+            height: 368px;
+            z-index: 8;
+            pointer-events: none;
+            display: none;
+        }
+        body.theme-halloween #halloween-cobweb-layer { display: block; }
+        #cobweb-svg {
+            width: 100%; height: 100%;
+            overflow: visible;
+        }
+        #spider-rig {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 0;
+            height: 0;
+            z-index: 25;
+            pointer-events: none;
+            display: none;
+            will-change: transform;
+            transform: translate3d(24vw, 0, 0);
+            transition: transform 1.15s cubic-bezier(0.42, 0, 0.2, 1);
+        }
+        body.theme-halloween #spider-rig { display: block; }
+        #spider-pendulum-wrap {
+            transform-origin: top center;
+            animation: spider-pendulum 6s ease-in-out infinite;
+        }
+        @keyframes spider-pendulum {
+            0%, 100% { transform: rotate(-4deg); }
+            50%      { transform: rotate(4deg); }
+        }
+        #spider-thread {
+            width: 1.5px;
+            height: 225px;
+            background: rgba(235, 235, 235, 0.82);
+            margin-left: -0.75px;
+            transform-origin: top center;
+            transform: scaleY(0.5);
+            will-change: transform;
+            transition: transform 0.85s ease-in-out;
+        }
+        #spider-actor {
+            position: absolute;
+            top: 0;
+            left: -17px;
+            width: 34px;
+            height: 34px;
+            transform-origin: center 20%;
+            transform: translate3d(0, 108px, 0);
+            will-change: transform;
+            transition: transform 0.85s ease-in-out;
+        }
+        #spider-actor.scurry .leg-group-a {
+            animation: spider-legs-a 0.16s infinite alternate ease-in-out;
+        }
+        #spider-actor.scurry .leg-group-b {
+            animation: spider-legs-b 0.16s infinite alternate ease-in-out;
+        }
+        .leg-group-a, .leg-group-b {
+            transform-origin: 50px 52px;
+        }
+        @keyframes spider-legs-a {
+            0% { transform: rotate(-6deg); }
+            100% { transform: rotate(7deg); }
+        }
+        @keyframes spider-legs-b {
+            0% { transform: rotate(7deg); }
+            100% { transform: rotate(-6deg); }
+        }
+
+        /* =========================================================
+           ТЕМА "НОВОГОДНЯЯ" (Тёмный натуралистичный лёд, для Mi TV Stick)
+           ========================================================= */
+        #newyear-bg, #newyear-garland, #newyear-snow-canvas { display: none; pointer-events: none; }
+
+        body.theme-newyear {
+            --accent-color: #3b8fb8;
+            --led-glow: #58b4e0;
+            --gray-text: #7292a8;
+            background: #01050c;
+        }
+
+        body.theme-newyear #newyear-bg {
+            display: block;
+            position: fixed;
+            inset: 0;
+            z-index: 1;
+            background:
+                radial-gradient(ellipse at 50% 58%, rgba(22, 68, 110, 0.16) 0%, rgba(8, 28, 52, 0.10) 45%, transparent 72%),
+                linear-gradient(180deg, #01040a 0%, #030d1b 58%, #01050c 100%);
+        }
+        #newyear-bg svg {
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100%;
+            height: 901px;
+        }
+
+        .tree-lights-g1 { animation: ny-twinkle-a 2.9s ease-in-out infinite; }
+        .tree-lights-g2 { animation: ny-twinkle-b 3.4s ease-in-out infinite 0.7s; }
+        .tree-lights-g3 { animation: ny-twinkle-a 2.6s ease-in-out infinite 1.3s; }
+        .tree-lights-g4 { animation: ny-twinkle-b 3.8s ease-in-out infinite 0.3s; }
+        #tree-star {
+            transform-box: fill-box;
+            transform-origin: center;
+            animation: ny-star-pulse 3.2s ease-in-out infinite;
+        }
+        @keyframes ny-twinkle-a {
+            0%, 100% { opacity: 0.95; }
+            50% { opacity: 0.35; }
+        }
+        @keyframes ny-twinkle-b {
+            0%, 100% { opacity: 0.38; }
+            50% { opacity: 0.95; }
+        }
+        @keyframes ny-star-pulse {
+            0%, 100% { opacity: 0.88; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.04); }
+        }
+
+        body.theme-newyear header {
+            border-bottom: 1px solid rgba(75, 145, 195, 0.22);
+            box-shadow: 0 5px 15px -5px rgba(59, 143, 184, 0.18);
+        }
+        body.theme-newyear .main-title {
+            color: #e6f4fc;
+            text-shadow: 0 0 6px rgba(170, 225, 255, 0.65), 0 0 16px rgba(59, 143, 184, 0.75), 0 2px 6px rgba(0, 6, 16, 0.95);
+            animation: none;
+        }
+        body.theme-newyear .main-title .neon-tube-main {
+            animation: none;
+        }
+        body.theme-newyear #rune-symbol {
+            color: #4ea5cf;
+            text-shadow: 0 0 10px rgba(59, 143, 184, 0.45);
+        }
+        body.theme-newyear #rune-name { color: #d6eaf7; text-shadow: 0 0 5px rgba(59, 143, 184, 0.3); }
+        body.theme-newyear #rune-meaning { color: #9ec0d6; }
+        body.theme-newyear #logo-text { color: #4ea5cf; text-shadow: 0 0 8px rgba(59, 143, 184, 0.35); }
+
+        body.theme-newyear #newyear-garland {
+            display: block;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 153px;
+            z-index: 18;
+        }
+        .garland-c1 { animation: garland-flash 2.6s ease-in-out infinite; }
+        .garland-c2 { animation: garland-flash 2.6s ease-in-out infinite 0.65s; }
+        .garland-c3 { animation: garland-flash 2.6s ease-in-out infinite 1.3s; }
+        .garland-c4 { animation: garland-flash 2.6s ease-in-out infinite 1.95s; }
+        @keyframes garland-flash {
+            0%, 100% { opacity: 0.95; }
+            48% { opacity: 0.28; }
+            65% { opacity: 0.82; }
+        }
+
+        body.theme-newyear .tap-content {
+            background:
+                linear-gradient(125deg, rgba(140, 200, 235, 0.05) 0%, rgba(60, 120, 165, 0.01) 45%, rgba(130, 190, 230, 0.04) 100%),
+                linear-gradient(180deg, rgba(2, 10, 22, 0.88) 0%, rgba(5, 21, 40, 0.80) 100%);
+            border: 1px solid rgba(75, 145, 195, 0.24);
+            border-top: 1px solid rgba(18, 55, 90, 0.78);
+            border-left: 1px solid rgba(28, 75, 115, 0.58);
+            border-bottom: 1px solid rgba(125, 190, 230, 0.34);
+            border-right: 1px solid rgba(105, 170, 210, 0.28);
+            box-shadow:
+                inset 0 4px 14px rgba(0, 4, 12, 0.94),
+                inset 0 -2px 5px rgba(100, 175, 220, 0.16),
+                0 1px 0 rgba(120, 185, 225, 0.14);
+        }
+
+        /* Номера кранов в бордово-красных ёлочных шариках */
+        body.theme-newyear .circled-number {
+            width: 59px;
+            height: 63px;
+            margin-right: 11px;
+            border: none;
+            border-radius: 0;
+            background-color: transparent;
+            box-shadow: none;
+            padding-top: 9px;
+            box-sizing: border-box;
+            font-size: 23px;
+            font-weight: 800;
+            color: #f4faff;
+            text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9), 0 0 8px rgba(170, 225, 255, 0.55);
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 68'%3E%3Cdefs%3E%3CradialGradient id='b' cx='36%25' cy='32%25' r='68%25'%3E%3Cstop offset='0%25' stop-color='%23b52b45'/%3E%3Cstop offset='45%25' stop-color='%23780c22'/%3E%3Cstop offset='100%25' stop-color='%2336030d'/%3E%3C/radialGradient%3E%3C/defs%3E%3Ccircle cx='32' cy='7' r='4' fill='none' stroke='%23d4af37' stroke-width='2'/%3E%3Crect x='25' y='10' width='14' height='6' rx='2' fill='%23b89232' stroke='%23e8cb6d' stroke-width='0.8'/%3E%3Ccircle cx='32' cy='40' r='24' fill='url(%23b)' stroke='rgba(255,215,220,0.28)' stroke-width='1.2'/%3E%3Cellipse cx='23' cy='29' rx='6' ry='3.5' transform='rotate(-30 23 29)' fill='%23ffffff' opacity='0.22'/%3E%3C/svg%3E");
+            background-size: contain;
+            background-repeat: no-repeat;
+            background-position: center;
+        }
+
+        body.theme-newyear .name-input { color: #e2eff7; }
+        body.theme-newyear .style-input { color: #8ab0c7; }
+        body.theme-newyear .beer-details-row { color: #5e7f96; }
+        body.theme-newyear .brewery-input { color: #a9cee3; }
+        body.theme-newyear .val-highlight { color: #c2dfef; text-shadow: 0 0 5px rgba(59, 143, 184, 0.35); }
+        body.theme-newyear .price-column { border-left: 1px solid rgba(75, 145, 195, 0.18); }
+        body.theme-newyear .price-wrapper { color: #d8ebf7; text-shadow: 0 1px 3px rgba(0, 8, 20, 0.9); }
+        body.theme-newyear .price-label-text {
+            color: #4696bd;
+            -webkit-text-stroke: 0;
+            text-shadow: 0 0 4px rgba(59, 143, 184, 0.25);
+        }
+        body.theme-newyear .glass-select { color: #6e92a8; }
+        body.theme-newyear #custom-footer { color: #b5d2e6; text-shadow: 0 0 6px rgba(59, 143, 184, 0.25); }
+
+        body.theme-newyear #newyear-snow-canvas {
+            display: block;
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 900;
+        }
+
+        @media screen and (max-width: 1024px) and (orientation: portrait), screen and (max-width: 650px) {
+            body { 
+                height: auto; 
+                min-height: 1024px; 
+                overflow-y: auto; 
+                overflow-x: hidden; 
+                display: flex; 
+                flex-direction: column;
+                justify-content: flex-start;
+            }
+            header { 
+                position: relative; height: auto; min-height: unset;
+                display: flex; flex-wrap: wrap;
+                padding: 20px 4%; width: 100%; box-sizing: border-box; justify-content: space-between;
+                align-items: center; gap: 20px;
+            }
+            .main-title { 
+                position: static; transform: none; 
+                width: 100%; text-align: center; order: 3; margin-top: 10px; 
+                font-size: clamp(16px, 5.5vw, 26px); white-space: nowrap; line-height: 1.2;
+            }
+            .rune-container { width: auto !important; max-width: 48%; order: 1; justify-content: flex-start !important; }
+            .logo { width: auto !important; max-width: 48%; order: 2; justify-content: flex-end !important; }
+            
+            #rune-symbol { font-size: 32px; margin-right: 12px; }
+            #rune-name { font-size: 16px; }
+            #rune-meaning { font-size: 12px; max-width: 140px; }
+            #logo-text { font-size: 22px; }
+            #logo-img { max-height: 60px; }
+            #columns-container { 
+                flex-direction: column; width: 94%; margin: 20px auto; 
+                overflow: visible; display: flex; flex-grow: 0;
+            }
+            .column { width: 100%; }
+            
+            .tap-item { margin-bottom: 15px; }
+            
+            .circled-number { 
+                width: 40px; height: 40px; font-size: 20px; margin-right: 12px; flex-shrink: 0; 
+            }
+            body.theme-halloween .circled-number,
+            body.theme-newyear .circled-number {
+                width: 44px; height: 44px; font-size: 18px; margin-right: 10px;
             }
             
             .tap-content { 
@@ -515,10 +1348,9 @@
             .price-wrapper { font-size: 18px; }
             .price-label-text { font-size: 12px; }
             .glass-select { font-size: 10px; }
-
             #custom-footer { font-size: 16px; padding: 15px; margin: 10px 0 30px 0; }
             
-            .modal-content-box { width: 90vw !important; height: 80vh !important; padding: 20px !important; }
+            .modal-content-box { width: 90vw !important; height: 819px !important; padding: 20px !important; }
             .logo-grid { grid-template-columns: repeat(2, 1fr); }
             
             #admin-menu-wrapper { bottom: 15px; left: 15px; }
@@ -530,27 +1362,24 @@
         <svg viewBox="0 0 1920 960" preserveAspectRatio="xMidYMax slice">
             <defs>
                 <radialGradient id="castleAmberGlow" cx="50%" cy="62%" r="44%">
-                    <stop offset="0%" stop-color="#ffae00" stop-opacity="0.52"/>
-                    <stop offset="38%" stop-color="#ff6a00" stop-opacity="0.28"/>
-                    <stop offset="72%" stop-color="#8a2000" stop-opacity="0.08"/>
-                    <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+                    <stop offset="0%" stop-color="#ffae00" stop-opacity="0.52"></stop>
+                    <stop offset="38%" stop-color="#ff6a00" stop-opacity="0.28"></stop>
+                    <stop offset="72%" stop-color="#8a2000" stop-opacity="0.08"></stop>
+                    <stop offset="100%" stop-color="#000000" stop-opacity="0"></stop>
                 </radialGradient>
                 <linearGradient id="amberMist" x1="0%" y1="0%" x2="0%" y2="100%">
-                    <stop offset="0%" stop-color="#ff8800" stop-opacity="0"/>
-                    <stop offset="50%" stop-color="#ff7300" stop-opacity="0.14"/>
-                    <stop offset="100%" stop-color="#050302" stop-opacity="0.95"/>
+                    <stop offset="0%" stop-color="#ff8800" stop-opacity="0"></stop>
+                    <stop offset="50%" stop-color="#ff7300" stop-opacity="0.14"></stop>
+                    <stop offset="100%" stop-color="#050302" stop-opacity="0.95"></stop>
                 </linearGradient>
                 <linearGradient id="castleRock" x1="0%" y1="0%" x2="0%" y2="100%">
-                    <stop offset="0%" stop-color="#170d08"/>
-                    <stop offset="100%" stop-color="#040201"/>
+                    <stop offset="0%" stop-color="#170d08"></stop>
+                    <stop offset="100%" stop-color="#040201"></stop>
                 </linearGradient>
             </defs>
-
-            <ellipse cx="960" cy="580" rx="760" ry="430" fill="url(#castleAmberGlow)"/>
-            <circle cx="960" cy="450" r="195" fill="#ffb703" opacity="0.12"/>
-
-            <path d="M0,960 L0,760 L190,690 L350,735 L540,640 L710,700 L960,560 L1210,705 L1390,635 L1580,725 L1740,680 L1920,750 L1920,960 Z" fill="#120904" opacity="0.85"/>
-
+            <ellipse cx="960" cy="580" rx="760" ry="430" fill="url(#castleAmberGlow)"></ellipse>
+            <circle cx="960" cy="450" r="195" fill="#ffb703" opacity="0.12"></circle>
+            <path d="M0,960 L0,760 L190,690 L350,735 L540,640 L710,700 L960,560 L1210,705 L1390,635 L1580,725 L1740,680 L1920,750 L1920,960 Z" fill="#120904" opacity="0.85"></path>
             <path d="
                 M590,960 L640,730 L695,675 L730,680 L730,500 L715,500 L745,410 L775,500 L760,500 L760,610
                 L805,610 L805,440 L792,440 L825,330 L858,440 L845,440 L845,565
@@ -559,100 +1388,192 @@
                 L1000,490 L1000,370 L986,370 L1018,255 L1050,370 L1035,370 L1035,565
                 L1075,565 L1075,440 L1062,440 L1095,330 L1128,440 L1115,440 L1115,610
                 L1160,610 L1160,500 L1145,500 L1175,410 L1205,500 L1190,500 L1190,680
-                L1225,675 L1280,730 L1330,960 Z"
-                fill="url(#castleRock)" stroke="#ff9500" stroke-width="1.2" stroke-opacity="0.38"/>
-
-            <path d="M220,960 L420,790 L580,825 L710,700 L960,645 L1210,700 L1340,825 L1500,790 L1700,960 Z" fill="#0b0503"/>
-
+                L1225,675 L1280,730 L1330,960 Z" fill="url(#castleRock)" stroke="#ff9500" stroke-width="1.2" stroke-opacity="0.38"></path>
+            <path d="M220,960 L420,790 L580,825 L710,700 L960,645 L1210,700 L1340,825 L1500,790 L1700,960 Z" fill="#0b0503"></path>
             <g fill="#ffb703" opacity="0.88">
-                <path d="M952,320 C952,308 968,308 968,320 L968,352 L952,352 Z"/>
-                <path d="M944,385 C944,375 955,375 955,385 L955,412 L944,412 Z"/>
-                <path d="M965,385 C965,375 976,375 976,385 L976,412 L965,412 Z"/>
-                <circle cx="960" cy="260" r="5"/>
-                <path d="M897,395 C897,386 907,386 907,395 L907,420 L897,420 Z"/>
-                <path d="M1013,395 C1013,386 1023,386 1023,395 L1023,420 L1013,420 Z"/>
-                <path d="M820,468 C820,460 830,460 830,468 L830,492 L820,492 Z"/>
-                <path d="M1090,468 C1090,460 1100,460 1100,468 L1100,492 L1090,492 Z"/>
-                <path d="M741,525 C741,518 749,518 749,525 L749,544 L741,544 Z"/>
-                <path d="M1171,525 C1171,518 1179,518 1179,525 L1179,544 L1171,544 Z"/>
-                <path d="M936,535 C936,522 952,522 952,535 L952,575 L936,575 Z" fill="#ff8800"/>
-                <path d="M968,535 C968,522 984,522 984,535 L984,575 L968,575 Z" fill="#ff8800"/>
-                <path d="M870,595 C870,586 882,586 882,595 L882,622 L870,622 Z" fill="#ff7b00"/>
-                <path d="M1038,595 C1038,586 1050,586 1050,595 L1050,622 L1038,622 Z" fill="#ff7b00"/>
+                <path d="M952,320 C952,308 968,308 968,320 L968,352 L952,352 Z"></path>
+                <path d="M944,385 C944,375 955,375 955,385 L955,412 L944,412 Z"></path>
+                <path d="M965,385 C965,375 976,375 976,385 L976,412 L965,412 Z"></path>
+                <circle cx="960" cy="260" r="5"></circle>
+                <path d="M897,395 C897,386 907,386 907,395 L907,420 L897,420 Z"></path>
+                <path d="M1013,395 C1013,386 1023,386 1023,395 L1023,420 L1013,420 Z"></path>
+                <path d="M820,468 C820,460 830,460 830,468 L830,492 L820,492 Z"></path>
+                <path d="M1090,468 C1090,460 1100,460 1100,468 L1100,492 L1090,492 Z"></path>
+                <path d="M741,525 C741,518 749,518 749,525 L749,544 L741,544 Z"></path>
+                <path d="M1171,525 C1171,518 1179,518 1179,525 L1179,544 L1171,544 Z"></path>
+                <path d="M936,535 C936,522 952,522 952,535 L952,575 L936,575 Z" fill="#ff8800"></path>
+                <path d="M968,535 C968,522 984,522 984,535 L984,575 L968,575 Z" fill="#ff8800"></path>
+                <path d="M870,595 C870,586 882,586 882,595 L882,622 L870,622 Z" fill="#ff7b00"></path>
+                <path d="M1038,595 C1038,586 1050,586 1050,595 L1050,622 L1038,622 Z" fill="#ff7b00"></path>
             </g>
-            <rect x="0" y="560" width="1920" height="400" fill="url(#amberMist)"/>
+            <rect x="0" y="560" width="1920" height="400" fill="url(#amberMist)"></rect>
+        </svg>
+    </div>
+
+    <!-- ФОН НОВЫЙ ГОД: Натуральная ёлка с украшениями по дням до 31 декабря -->
+    <div id="newyear-bg">
+        <svg id="newyear-tree-svg" viewBox="0 0 1920 980" preserveAspectRatio="xMidYMax meet" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+                <radialGradient id="tree-aura" cx="50%" cy="55%" r="42%">
+                    <stop offset="0%" stop-color="#1b5d8c" stop-opacity="0.16"></stop>
+                    <stop offset="55%" stop-color="#0b2c47" stop-opacity="0.08"></stop>
+                    <stop offset="100%" stop-color="#01050c" stop-opacity="0"></stop>
+                </radialGradient>
+                <linearGradient id="trunk-grad" x1="0" y1="0" x2="1" y2="0">
+                    <stop offset="0%" stop-color="#120b07"></stop>
+                    <stop offset="45%" stop-color="#29180f"></stop>
+                    <stop offset="100%" stop-color="#0d0704"></stop>
+                </linearGradient>
+                <linearGradient id="pine-deep" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#072117"></stop>
+                    <stop offset="100%" stop-color="#020e09"></stop>
+                </linearGradient>
+                <linearGradient id="pine-mid" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#0c3123"></stop>
+                    <stop offset="70%" stop-color="#061b13"></stop>
+                    <stop offset="100%" stop-color="#03110b"></stop>
+                </linearGradient>
+                <linearGradient id="pine-top" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#12402d"></stop>
+                    <stop offset="100%" stop-color="#061d14"></stop>
+                </linearGradient>
+                <radialGradient id="ball-red" cx="35%" cy="32%" r="65%">
+                    <stop offset="0%" stop-color="#e87a7a"></stop>
+                    <stop offset="30%" stop-color="#9e1b24"></stop>
+                    <stop offset="85%" stop-color="#4a070c"></stop>
+                    <stop offset="100%" stop-color="#290305"></stop>
+                </radialGradient>
+                <radialGradient id="ball-gold" cx="35%" cy="32%" r="65%">
+                    <stop offset="0%" stop-color="#fff0b8"></stop>
+                    <stop offset="32%" stop-color="#c99738"></stop>
+                    <stop offset="85%" stop-color="#6b4910"></stop>
+                    <stop offset="100%" stop-color="#3d2806"></stop>
+                </radialGradient>
+                <radialGradient id="ball-ice" cx="35%" cy="32%" r="65%">
+                    <stop offset="0%" stop-color="#e2f4ff"></stop>
+                    <stop offset="35%" stop-color="#4e94b8"></stop>
+                    <stop offset="85%" stop-color="#1a4661"></stop>
+                    <stop offset="100%" stop-color="#0b2333"></stop>
+                </radialGradient>
+                <radialGradient id="ball-silver" cx="35%" cy="32%" r="65%">
+                    <stop offset="0%" stop-color="#ffffff"></stop>
+                    <stop offset="35%" stop-color="#9cb5c4"></stop>
+                    <stop offset="85%" stop-color="#425866"></stop>
+                    <stop offset="100%" stop-color="#1e2b33"></stop>
+                </radialGradient>
+                <radialGradient id="star-glow" cx="50%" cy="50%" r="50%">
+                    <stop offset="0%" stop-color="#fff4c4" stop-opacity="0.85"></stop>
+                    <stop offset="40%" stop-color="#d49b35" stop-opacity="0.35"></stop>
+                    <stop offset="100%" stop-color="#8a5a10" stop-opacity="0"></stop>
+                </radialGradient>
+                <linearGradient id="star-metal" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#fff0b5"></stop>
+                    <stop offset="50%" stop-color="#d4a23f"></stop>
+                    <stop offset="100%" stop-color="#8a6016"></stop>
+                </linearGradient>
+            </defs>
+
+            <ellipse cx="960" cy="580" rx="520" ry="380" fill="url(#tree-aura)"></ellipse>
+            <path d="M0 980 L0 930 Q480 895 960 915 T1920 910 L1920 980 Z" fill="#030d19" opacity="0.9"></path>
+            <ellipse cx="960" cy="942" rx="340" ry="26" fill="#010408" opacity="0.85"></ellipse>
+            <rect x="932" y="845" width="56" height="115" rx="4" fill="url(#trunk-grad)"></rect>
+
+            <path d="M960 560 C875 618 760 695 570 818 L610 822 L592 838 L655 832 L642 848 L715 838 L705 855 L785 844 L782 860 L855 848 L868 864 L930 852 L960 865 L990 852 L1052 864 L1065 848 L1138 860 L1135 844 L1215 855 L1205 838 L1278 848 L1265 832 L1328 838 L1310 822 L1350 818 C1160 695 1045 618 960 560 Z" fill="url(#pine-deep)"></path>
+            <path d="M960 455 C885 510 780 582 622 702 L658 706 L644 720 L702 714 L692 728 L758 720 L752 734 L822 724 L824 738 L890 728 L905 742 L960 734 L1015 742 L1030 728 L1096 738 L1098 724 L1168 734 L1162 720 L1228 728 L1218 714 L1276 720 L1262 706 L1298 702 C1140 582 1035 510 960 455 Z" fill="url(#pine-mid)"></path>
+            <path d="M960 355 C892 406 802 475 674 585 L706 588 L694 602 L748 596 L740 608 L798 602 L794 614 L856 606 L860 618 L915 610 L932 620 L960 614 L988 620 L1005 610 L1060 618 L1064 606 L1126 614 L1122 602 L1180 608 L1172 596 L1226 602 L1214 588 L1246 585 C1118 475 1028 406 960 355 Z" fill="url(#pine-deep)"></path>
+            <path d="M960 265 C902 312 828 375 726 472 L754 475 L744 486 L790 482 L784 492 L836 486 L834 496 L888 490 L895 500 L940 494 L960 502 L980 494 L1025 500 L1032 490 L1086 496 L1084 486 L1136 492 L1130 482 L1176 486 L1166 475 L1194 472 C1092 375 1018 312 960 265 Z" fill="url(#pine-mid)"></path>
+            <path d="M960 185 C912 228 850 286 776 368 L802 370 L794 380 L836 376 L832 385 L878 380 L878 388 L924 384 L932 392 L960 388 L988 392 L996 384 L1042 388 L1042 380 L1088 385 L1084 376 L1126 380 L1118 370 L1144 368 C1070 286 1008 228 960 185 Z" fill="url(#pine-top)"></path>
+            <path d="M960 112 C924 152 876 206 828 272 L852 274 L846 282 L884 278 L882 286 L922 282 L930 290 L960 286 L990 290 L998 282 L1038 286 L1036 278 L1074 282 L1068 274 L1092 272 C1044 206 996 152 960 112 Z" fill="url(#pine-top)"></path>
+
+            <g fill="none" stroke="#8fb8d4" stroke-width="1.2" stroke-linecap="round" opacity="0.16">
+                <path d="M585 814 L612 820 M648 830 L678 834 M1335 814 L1308 820 M1272 830 L1242 834"></path>
+                <path d="M635 698 L662 704 M1285 698 L1258 704"></path>
+                <path d="M686 582 L712 586 M1234 582 L1208 586"></path>
+            </g>
+
+            <g fill="none" stroke="#081a12" stroke-width="1.4" opacity="0.7">
+                <path d="M880 245 Q960 285 1040 245"></path>
+                <path d="M820 345 Q960 398 1100 345"></path>
+                <path d="M760 455 Q960 520 1160 455"></path>
+                <path d="M695 570 Q960 650 1225 570"></path>
+                <path d="M635 695 Q960 790 1285 695"></path>
+            </g>
+
+            <g id="tree-ornaments-layer"></g>
+            <g id="tree-lights-layer"></g>
+
+            <g id="tree-star" style="display: none;">
+                <circle cx="960" cy="100" r="64" fill="url(#star-glow)"></circle>
+                <polygon points="960,56 971,84 1001,87 978,106 985,135 960,119 935,135 942,106 919,87 949,84" fill="url(#star-metal)" stroke="#fff3c4" stroke-width="0.9"></polygon>
+            </g>
         </svg>
     </div>
 
     <div id="halloween-vignette"></div>
-
     <div id="halloween-cobweb-layer">
         <svg id="cobweb-svg" viewBox="0 0 600 340" preserveAspectRatio="none">
             <defs>
                 <linearGradient id="webSilk" x1="0%" y1="0%" x2="100%" y2="100%">
-                    <stop offset="0%" stop-color="rgba(255,255,255,0.75)" />
-                    <stop offset="55%" stop-color="rgba(220,220,225,0.45)" />
-                    <stop offset="100%" stop-color="rgba(180,180,190,0.12)" />
+                    <stop offset="0%" stop-color="rgba(255,255,255,0.75)"></stop>
+                    <stop offset="55%" stop-color="rgba(220,220,225,0.45)"></stop>
+                    <stop offset="100%" stop-color="rgba(180,180,190,0.12)"></stop>
                 </linearGradient>
             </defs>
             <g stroke="url(#webSilk)" stroke-linecap="round" fill="none">
-                <path d="M0,0 L600,12" stroke-width="1.6"/>
-                <path d="M0,0 L585,68" stroke-width="1.4"/>
-                <path d="M0,0 L520,130" stroke-width="1.4"/>
-                <path d="M0,0 L430,195" stroke-width="1.3"/>
-                <path d="M0,0 L325,250" stroke-width="1.3"/>
-                <path d="M0,0 L210,295" stroke-width="1.2"/>
-                <path d="M0,0 L105,325" stroke-width="1.2"/>
-                <path d="M0,0 L12,340" stroke-width="1.5"/>
-
-                <path d="M55,1.2 Q48,8 52,6.2 Q44,12 46,11.5 Q36,16 38,17.2 Q28,21 29,22 Q18,25 19,26.2 Q10,28 9.5,29 Q4,30 1.2,31" stroke-width="0.9" opacity="0.85"/>
-                <path d="M115,2.3 Q102,14 112,13 Q95,24 100,25 Q79,34 82,37 Q60,44 62,48 Q38,53 40,56 Q19,59 20,62 Q8,63 2.3,65" stroke-width="1" opacity="0.85"/>
-                <path d="M185,3.7 Q168,21 180,21 Q152,37 160,40 Q126,53 132,60 Q96,70 100,77 Q62,84 65,91 Q31,94 32,100 Q12,101 3.7,105" stroke-width="1.05" opacity="0.8"/>
-                <path d="M265,5.3 Q242,30 258,30 Q218,52 230,57 Q182,76 190,86 Q137,101 143,110 Q89,120 93,130 Q45,134 46,143 Q18,144 5.3,150" stroke-width="1.1" opacity="0.78"/>
-                <path d="M355,7.1 Q326,38 346,40 Q294,68 308,77 Q244,102 254,115 Q183,135 192,148 Q120,162 124,174 Q60,180 62,192 Q25,194 7.1,201" stroke-width="1.15" opacity="0.72"/>
-                <path d="M455,9.1 Q418,48 443,51 Q376,88 394,98 Q312,130 326,147 Q236,173 246,189 Q154,206 159,223 Q77,231 80,246 Q32,248 9.1,258" stroke-width="1.2" opacity="0.65"/>
-                <path d="M565,11.3 Q522,58 550,64 Q468,108 490,122 Q390,162 405,183 Q294,214 306,235 Q192,256 198,278 Q96,286 99,306 Q40,308 11.3,320" stroke-width="1.25" opacity="0.55"/>
+                <path d="M0,0 L600,12" stroke-width="1.6"></path>
+                <path d="M0,0 L585,68" stroke-width="1.4"></path>
+                <path d="M0,0 L520,130" stroke-width="1.4"></path>
+                <path d="M0,0 L430,195" stroke-width="1.3"></path>
+                <path d="M0,0 L325,250" stroke-width="1.3"></path>
+                <path d="M0,0 L210,295" stroke-width="1.2"></path>
+                <path d="M0,0 L105,325" stroke-width="1.2"></path>
+                <path d="M0,0 L12,340" stroke-width="1.5"></path>
+                <path d="M55,1.2 Q48,8 52,6.2 Q44,12 46,11.5 Q36,16 38,17.2 Q28,21 29,22 Q18,25 19,26.2 Q10,28 9.5,29 Q4,30 1.2,31" stroke-width="0.9" opacity="0.85"></path>
+                <path d="M115,2.3 Q102,14 112,13 Q95,24 100,25 Q79,34 82,37 Q60,44 62,48 Q38,53 40,56 Q19,59 20,62 Q8,63 2.3,65" stroke-width="1" opacity="0.85"></path>
+                <path d="M185,3.7 Q168,21 180,21 Q152,37 160,40 Q126,53 132,60 Q96,70 100,77 Q62,84 65,91 Q31,94 32,100 Q12,101 3.7,105" stroke-width="1.05" opacity="0.8"></path>
+                <path d="M265,5.3 Q242,30 258,30 Q218,52 230,57 Q182,76 190,86 Q137,101 143,110 Q89,120 93,130 Q45,134 46,143 Q18,144 5.3,150" stroke-width="1.1" opacity="0.78"></path>
+                <path d="M355,7.1 Q326,38 346,40 Q294,68 308,77 Q244,102 254,115 Q183,135 192,148 Q120,162 124,174 Q60,180 62,192 Q25,194 7.1,201" stroke-width="1.15" opacity="0.72"></path>
+                <path d="M455,9.1 Q418,48 443,51 Q376,88 394,98 Q312,130 326,147 Q236,173 246,189 Q154,206 159,223 Q77,231 80,246 Q32,248 9.1,258" stroke-width="1.2" opacity="0.65"></path>
+                <path d="M565,11.3 Q522,58 550,64 Q468,108 490,122 Q390,162 405,183 Q294,214 306,235 Q192,256 198,278 Q96,286 99,306 Q40,308 11.3,320" stroke-width="1.25" opacity="0.55"></path>
             </g>
             <g fill="rgba(255,255,255,0.65)">
-                <circle cx="180" cy="21" r="1.3"/>
-                <circle cx="258" cy="30" r="1.5"/>
-                <circle cx="308" cy="77" r="1.4"/>
-                <circle cx="190" cy="86" r="1.2"/>
-                <circle cx="394" cy="98" r="1.5"/>
-                <circle cx="143" cy="110" r="1.3"/>
+                <circle cx="180" cy="21" r="1.3"></circle>
+                <circle cx="258" cy="30" r="1.5"></circle>
+                <circle cx="308" cy="77" r="1.4"></circle>
+                <circle cx="190" cy="86" r="1.2"></circle>
+                <circle cx="394" cy="98" r="1.5"></circle>
+                <circle cx="143" cy="110" r="1.3"></circle>
             </g>
         </svg>
     </div>
-
     <div id="spider-rig">
         <div id="spider-pendulum-wrap">
             <div id="spider-thread"></div>
             <div id="spider-actor">
                 <svg viewBox="0 0 100 100" width="100%" height="100%">
                     <g class="leg-group-a" stroke="#161616" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" fill="none">
-                        <path d="M44,48 L22,28 L8,38" />
-                        <path d="M42,56 L18,58 L6,74" />
-                        <path d="M56,52 L82,42 L94,56" />
-                        <path d="M55,60 L78,72 L88,90" />
+                        <path d="M44,48 L22,28 L8,38"></path>
+                        <path d="M42,56 L18,58 L6,74"></path>
+                        <path d="M56,52 L82,42 L94,56"></path>
+                        <path d="M55,60 L78,72 L88,90"></path>
                     </g>
                     <g class="leg-group-b" stroke="#1d1d1d" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" fill="none">
-                        <path d="M42,52 L18,42 L6,56" />
-                        <path d="M45,60 L22,72 L12,90" />
-                        <path d="M56,48 L78,28 L92,38" />
-                        <path d="M58,56 L82,58 L94,74" />
+                        <path d="M42,52 L18,42 L6,56"></path>
+                        <path d="M45,60 L22,72 L12,90"></path>
+                        <path d="M56,48 L78,28 L92,38"></path>
+                        <path d="M58,56 L82,58 L94,74"></path>
                     </g>
-                    <ellipse cx="50" cy="36" rx="14" ry="16" fill="#141414" stroke="#2c2c2c" stroke-width="1.2"/>
-                    <path d="M46,30 L54,30 L50,36 L54,42 L46,42 L50,36 Z" fill="#b01018" opacity="0.85"/>
-                    <circle cx="50" cy="56" r="9.5" fill="#1b1b1b" stroke="#333" stroke-width="1"/>
-                    <circle cx="46.5" cy="61.5" r="1.8" fill="#ff3b00"/>
-                    <circle cx="53.5" cy="61.5" r="1.8" fill="#ff3b00"/>
-                    <circle cx="43.5" cy="59.5" r="1.1" fill="#ffb703"/>
-                    <circle cx="56.5" cy="59.5" r="1.1" fill="#ffb703"/>
+                    <ellipse cx="50" cy="36" rx="14" ry="16" fill="#141414" stroke="#2c2c2c" stroke-width="1.2"></ellipse>
+                    <path d="M46,30 L54,30 L50,36 L54,42 L46,42 L50,36 Z" fill="#b01018" opacity="0.85"></path>
+                    <circle cx="50" cy="56" r="9.5" fill="#1b1b1b" stroke="#333" stroke-width="1"></circle>
+                    <circle cx="46.5" cy="61.5" r="1.8" fill="#ff3b00"></circle>
+                    <circle cx="53.5" cy="61.5" r="1.8" fill="#ff3b00"></circle>
+                    <circle cx="43.5" cy="59.5" r="1.1" fill="#ffb703"></circle>
+                    <circle cx="56.5" cy="59.5" r="1.1" fill="#ffb703"></circle>
                 </svg>
             </div>
         </div>
     </div>
-
     <header>
         <div class="rune-container" id="rune-container">
             <div id="rune-symbol"></div>
@@ -665,17 +1586,50 @@
         <div class="main-title" id="title-trigger"><span class="neon-tube-main"><span class="title-letter">С</span><span class="title-letter">Е</span><span class="title-letter">Г</span><span class="title-letter neon-flicker-fast">О</span><span class="title-letter">Д</span><span class="title-letter">Н</span><span class="title-letter">Я</span> <span class="title-letter">Н</span><span class="title-letter">А</span> <span class="title-letter">К</span><span class="title-letter">Р</span><span class="title-letter neon-flicker-slow">А</span><span class="title-letter">Н</span><span class="title-letter">А</span><span class="title-letter">Х</span></span></div>
         <div class="logo" id="logo-container">
             <input type="file" id="logo-file-input" style="display:none" accept="image/*">
-            <img id="logo-img" src="">
-            <div class="editable" contenteditable="false" id="logo-text">V&V</div>
+            <img id="logo-img" src>
+            <div class="editable" contenteditable="false" id="logo-text">V&amp;V</div>
         </div>
     </header>
+
+    <!-- НОВОГОДНЯЯ ГИРЛЯНДА В ШАПКЕ -->
+    <div id="newyear-garland">
+        <svg viewBox="0 0 1920 160" preserveAspectRatio="none" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+                <radialGradient id="g-glow-red" cx="50%" cy="50%" r="50%">
+                    <stop offset="0%" stop-color="#ff6b6b" stop-opacity="0.75"></stop>
+                    <stop offset="45%" stop-color="#c92a2a" stop-opacity="0.22"></stop>
+                    <stop offset="100%" stop-color="#c92a2a" stop-opacity="0"></stop>
+                </radialGradient>
+                <radialGradient id="g-glow-warm" cx="50%" cy="50%" r="50%">
+                    <stop offset="0%" stop-color="#ffe8a3" stop-opacity="0.78"></stop>
+                    <stop offset="45%" stop-color="#d99b26" stop-opacity="0.22"></stop>
+                    <stop offset="100%" stop-color="#d99b26" stop-opacity="0"></stop>
+                </radialGradient>
+                <radialGradient id="g-glow-ice" cx="50%" cy="50%" r="50%">
+                    <stop offset="0%" stop-color="#8ce0ff" stop-opacity="0.72"></stop>
+                    <stop offset="45%" stop-color="#228be6" stop-opacity="0.20"></stop>
+                    <stop offset="100%" stop-color="#228be6" stop-opacity="0"></stop>
+                </radialGradient>
+                <radialGradient id="g-glow-green" cx="50%" cy="50%" r="50%">
+                    <stop offset="0%" stop-color="#8ce99a" stop-opacity="0.70"></stop>
+                    <stop offset="45%" stop-color="#2b8a3e" stop-opacity="0.20"></stop>
+                    <stop offset="100%" stop-color="#2b8a3e" stop-opacity="0"></stop>
+                </radialGradient>
+            </defs>
+            <path d="M0 10 Q240 40 480 20 Q720 128 960 118 Q1200 128 1440 20 Q1680 40 1920 10" fill="none" stroke="#081a12" stroke-width="2.2" stroke-linecap="round"></path>
+            <path d="M0 11 Q240 41 480 21 Q720 129 960 119 Q1200 129 1440 21 Q1680 41 1920 11" fill="none" stroke="#183d2c" stroke-width="1" stroke-dasharray="2 5" stroke-linecap="round"></path>
+            <g id="garland-bulbs-layer"></g>
+        </svg>
+    </div>
 
     <div id="columns-container">
         <div id="left-column" class="column"></div>
         <div id="right-column" class="column"></div>
     </div>
-
     <div id="custom-footer" class="editable" contenteditable="false"></div>
+
+    <!-- СЛОЙ СНЕГА -->
+    <canvas id="newyear-snow-canvas"></canvas>
 
     <div id="admin-menu-wrapper">
         <button class="btn-main-menu" id="main-admin-btn">🛠️ Управление данными</button>
@@ -684,6 +1638,7 @@
             <div id="themes-submenu">
                 <button class="btn-theme-option" data-theme="standard"><span>Стандартная</span><span class="theme-check"></span></button>
                 <button class="btn-theme-option" data-theme="halloween"><span>Хэллоуин 🎃</span><span class="theme-check"></span></button>
+                <button class="btn-theme-option" data-theme="newyear"><span>Новогодняя 🎄</span><span class="theme-check"></span></button>
             </div>
             <div style="height:1px; background:#333; margin: 4px 0;"></div>
             <button class="btn-control" id="manage-logos-btn">🖼️ Управление логотипами</button>
@@ -695,30 +1650,25 @@
             <button class="btn-control btn-danger" id="clear-names-btn">🧹 Очистить базу имен</button>
         </div>
     </div>
-
     <div id="logo-modal" class="stop-overlay admin-modal" style="display: none;">
         <div class="modal-content-box" style="width: 70vh; height: 70vh; padding: 4vh; display: flex; flex-direction: column; box-sizing: border-box;">
-            <button class="btn-close-x" onclick="document.getElementById('logo-modal').style.display='none'">×</button>
+            <button class="btn-close-x" onclick="document.getElementById(&#39;logo-modal&#39;).style.display=&#39;none&#39;">×</button>
             <h3 style="margin-top:0; margin-bottom: 2vh;">Логотипы пивоварен</h3>
-            <button class="btn-control" onclick="document.getElementById('modal-logo-upload').click()" style="margin-bottom: 2vh; align-self: flex-start;">➕ Загрузить логотип</button>
+            <button class="btn-control" onclick="document.getElementById(&#39;modal-logo-upload&#39;).click()" style="margin-bottom: 2vh; align-self: flex-start;">➕ Загрузить логотип</button>
             <div id="logo-list" class="logo-grid" style="flex-grow: 1;"></div>
         </div>
     </div>
-
     <datalist id="dl-names"></datalist>
     <datalist id="dl-breweries"></datalist>
     <input type="file" id="file-input" style="display:none" accept=".json">
     <input type="file" id="quick-logo-upload" style="display:none" accept="image/*">
     <input type="file" id="modal-logo-upload" style="display:none" accept="image/*">
     <div id="save-status">Сохранено</div>
-
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-app.js";
         import { getDatabase, ref, onValue, set, get } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-database.js";
-
         const cloudinaryCloudName = "dxwldkm95"; 
         const cloudinaryUploadPreset = "vahataplist";
-
         const firebaseConfig = {
           apiKey: "AIzaSyCUIIMqq5cYhNgqUazJL_CxgvOhCrtwIi4",
           authDomain: "rojkins-taplist.firebaseapp.com",
@@ -728,24 +1678,36 @@
           messagingSenderId: "174231207339",
           appId: "1:174231207339:web:99217e986e853dce8766ee"
         };
-
         const app = initializeApp(firebaseConfig);
         const db = getDatabase(app);
         const dbRef = ref(db, 'valhallaMenu');
         const themeRef = ref(db, 'valhallaMenu/theme');
-
         const mainAdminBtn = document.getElementById('main-admin-btn');
         const adminActionsList = document.getElementById('admin-actions-list');
         const logoImg = document.getElementById('logo-img');
         const logoTxt = document.getElementById('logo-text');
         const saveStatus = document.getElementById('save-status');
-
         let deviceId = localStorage.getItem('valhalla_device_id') || ('dev_' + Math.random().toString(36).substr(2, 9));
         localStorage.setItem('valhalla_device_id', deviceId);
-
         let isApproved = false, isEditMode = false, pendingTapIndex = null;
-        let appData = { taps: [], footer: "Добро пожаловать!", logoText: "V&V", knownNames: [], knownBreweries: [], breweryLogos: {}, theme: "standard" };
-
+        let hasToggledThemeLocally = false;
+        const isLocalPreview = location.protocol === 'file:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1';
+        const previewTaps = [
+            { number: 1, name: "VALHALLA WINTER PILS", brewery: "Nordic Brew", style: "German Pilsner", abv: "4.9", ibu: "32", glassPrice: "320", glassLabel: "Бокал 0,5", litrePrice: "510", isStopped: false, breweryLogoName: "" },
+            { number: 2, name: "FROSTBITE TRIPEL", brewery: "Abbey North", style: "Belgian Tripel", abv: "8.2", ibu: "26", glassPrice: "390", glassLabel: "Бокал 0,4", litrePrice: "620", isStopped: false, breweryLogoName: "" },
+            { number: 3, name: "СИБИРСКИЙ МОРОЗ", brewery: "Jaws Brewery", style: "American IPA", abv: "6.5", ibu: "58", glassPrice: "350", glassLabel: "Бокал 0,5", litrePrice: "560", isStopped: false, breweryLogoName: "" },
+            { number: 4, name: "BOHEMIAN SNOW", brewery: "Zatec", style: "Czech Pilsner", abv: "4.7", ibu: "30", glassPrice: "310", glassLabel: "Бокал 0,5", litrePrice: "495", isStopped: false, breweryLogoName: "" },
+            { number: 5, name: "MIDNIGHT VELVET", brewery: "O'Hara's", style: "Irish Dry Stout", abv: "4.3", ibu: "36", glassPrice: "370", glassLabel: "Бокал 0,5", litrePrice: "590", isStopped: false, breweryLogoName: "" },
+            { number: 6, name: "GLACIER HAZE", brewery: "Sierra Frost", style: "New England IPA", abv: "6.8", ibu: "45", glassPrice: "410", glassLabel: "Бокал 0,4", litrePrice: "655", isStopped: false, breweryLogoName: "" },
+            { number: 7, name: "МАНДАРИНОВЫЙ САУР", brewery: "Zagovor", style: "Fruited Sour Ale", abv: "5.2", ibu: "10", glassPrice: "380", glassLabel: "Бокал 0,4", litrePrice: "610", isStopped: false, breweryLogoName: "" },
+            { number: 8, name: "ПРЯНЫЙ ПОРТЕР", brewery: "AF Brew", style: "Baltic Porter", abv: "7.8", ibu: "34", glassPrice: "390", glassLabel: "Бокал 0,4", litrePrice: "620", isStopped: false, breweryLogoName: "" },
+            { number: 9, name: "ЗИМНИЙ СИДР", brewery: "Minsk Cider", style: "Semi-Sweet Cider", abv: "4.8", ibu: "0", glassPrice: "290", glassLabel: "Бокал 0,5", litrePrice: "465", isStopped: false, breweryLogoName: "" },
+            { number: 10, name: "ТОМАТНЫЙ ГОЗЕ", brewery: "Salden's", style: "Tomato Gose", abv: "5.0", ibu: "12", glassPrice: "360", glassLabel: "Бокал 0,4", litrePrice: "575", isStopped: false, breweryLogoName: "" },
+            { number: 11, name: "KRIEK DE NOEL", brewery: "Liefmans", style: "Fruit Lambic", abv: "4.2", ibu: "11", glassPrice: "420", glassLabel: "Бокал 0,33", litrePrice: "670", isStopped: false, breweryLogoName: "" },
+            { number: 12, name: "ИМПЕРСКИЙ СТАУТ", brewery: "Stamm", style: "Imperial Stout", abv: "11.0", ibu: "60", glassPrice: "460", glassLabel: "Бокал 0,33", litrePrice: "735", isStopped: false, breweryLogoName: "" },
+            { number: 13, name: "ЕЛОВЫЙ ЭЛЬ", brewery: "Bakunin", style: "Winter Ale", abv: "6.0", ibu: "28", glassPrice: "340", glassLabel: "Бокал 0,5", litrePrice: "545", isStopped: false, breweryLogoName: "" }
+        ];
+        let appData = { taps: previewTaps, footer: "Добро пожаловать!", logoText: "V&V", knownNames: [], knownBreweries: [], breweryLogos: {}, theme: isLocalPreview ? "newyear" : "standard" };
         function updateRune() {
             const runes = [
                 { s: "ᚠ", n: "Fehu", m: "Богатство, изобилие, успех" },
@@ -785,8 +1747,24 @@
             document.getElementById('rune-name').innerText = rune.n;
             document.getElementById('rune-meaning').innerText = rune.m;
         }
-
         updateRune();
+
+        // Случайное редкое мигание букв заголовка как неисправный неон
+        (function scheduleTitleNeonFault() {
+            const delay = 1800 + Math.random() * 2600;
+            setTimeout(() => {
+                const letters = document.querySelectorAll('#title-trigger .title-letter');
+                if (letters.length) {
+                    const el = letters[Math.floor(Math.random() * letters.length)];
+                    if (!el.classList.contains('hanging-letter')) {
+                        el.classList.remove('char-neon-fault');
+                        void el.offsetWidth;
+                        el.classList.add('char-neon-fault');
+                    }
+                }
+                scheduleTitleNeonFault();
+            }, delay);
+        })();
 
         function compressImage(file, maxSize = 200) {
             return new Promise((resolve, reject) => {
@@ -817,33 +1795,27 @@
                 reader.onerror = error => reject(error);
             });
         }
-
         let spiderTimer = null;
         let letterBreakTimeout = null;
         let lampFlickerTimer = null;
         let spiderBusy = false;
         let repairTimeouts = [];
-
         function setSpiderPose(xPx, dropVh, tiltDeg = 0, durationMs = 850) {
             const rig = document.getElementById('spider-rig');
             const thread = document.getElementById('spider-thread');
             const actor = document.getElementById('spider-actor');
             if (!rig || !thread || !actor) return;
-
             const scaleY = Math.max(0.08, dropVh / 22).toFixed(3);
             rig.style.transitionDuration = durationMs + 'ms';
             thread.style.transitionDuration = durationMs + 'ms';
             actor.style.transitionDuration = durationMs + 'ms';
-
             rig.style.transform = `translate3d(${Math.round(xPx)}px, 0, 0)`;
             thread.style.transform = `scaleY(${scaleY})`;
             actor.style.transform = `translate3d(0, ${(dropVh - 0.4).toFixed(1)}vh, 0) rotate(${tiltDeg}deg)`;
         }
-
         function getSpiderHomeX() {
             return Math.round(window.innerWidth * 0.23);
         }
-
         function runSpiderLife() {
             if (appData.theme !== 'halloween' || spiderBusy) return;
             const actor = document.getElementById('spider-actor');
@@ -851,22 +1823,18 @@
             const minH = 7.5, maxH = 18.5;
             const nextH = +(minH + Math.random() * (maxH - minH)).toFixed(1);
             const tilt = +((Math.random() - 0.5) * 20).toFixed(1);
-
             actor.classList.add('scurry');
             setSpiderPose(getSpiderHomeX(), nextH, tilt, 1500);
-
             setTimeout(() => {
                 if (!spiderBusy) actor.classList.remove('scurry');
             }, 1400);
         }
-
         function scheduleNextBrokenLetter() {
             if (letterBreakTimeout) clearTimeout(letterBreakTimeout);
             if (appData.theme !== 'halloween') return;
             const delay = 10000 + Math.random() * 5000;
             letterBreakTimeout = setTimeout(triggerBrokenLetterSequence, delay);
         }
-
         function triggerBrokenLetterSequence() {
             if (appData.theme !== 'halloween') return;
             const letters = document.querySelectorAll('#title-trigger .title-letter');
@@ -875,55 +1843,45 @@
                 scheduleNextBrokenLetter();
                 return;
             }
-
             spiderBusy = true;
             const targetLetter = letters[Math.floor(Math.random() * letters.length)];
             targetLetter.classList.add('hanging-letter');
-
             const t1 = setTimeout(() => {
                 actor.classList.add('scurry');
                 setSpiderPose(getSpiderHomeX(), 2.6, 12, 380);
             }, 650);
-
             const t2 = setTimeout(() => {
                 const rect = targetLetter.getBoundingClientRect();
                 const targetX = rect.left + rect.width * 0.52;
                 setSpiderPose(targetX, 2.5, -10, 950);
             }, 1080);
-
             const t3 = setTimeout(() => {
                 const rect = targetLetter.getBoundingClientRect();
                 const targetX = rect.left + rect.width * 0.52;
                 const targetDropVh = Math.max(3, ((rect.top + rect.height * 0.15) / window.innerHeight) * 100);
                 setSpiderPose(targetX, targetDropVh, 18, 420);
             }, 2080);
-
             const t4 = setTimeout(() => {
                 const rect = targetLetter.getBoundingClientRect();
                 const targetX = rect.left + rect.width * 0.52;
                 const targetDropVh = Math.max(3, ((rect.top + rect.height * 0.15) / window.innerHeight) * 100);
                 setSpiderPose(targetX, targetDropVh, -18, 260);
             }, 2550);
-
             const t5 = setTimeout(() => {
                 targetLetter.classList.remove('hanging-letter');
                 targetLetter.classList.add('just-fixed');
                 setTimeout(() => targetLetter.classList.remove('just-fixed'), 550);
             }, 2880);
-
             const t6 = setTimeout(() => {
                 setSpiderPose(getSpiderHomeX(), 11.5, 0, 1250);
             }, 3250);
-
             const t7 = setTimeout(() => {
                 actor.classList.remove('scurry');
                 spiderBusy = false;
                 scheduleNextBrokenLetter();
             }, 4550);
-
             repairTimeouts.push(t1, t2, t3, t4, t5, t6, t7);
         }
-
         function triggerRandomGasLampFlicker() {
             if (appData.theme !== 'halloween') return;
             const cards = document.querySelectorAll('.tap-content');
@@ -934,7 +1892,6 @@
             card.classList.add('gas-lamp-flicker');
             setTimeout(() => card.classList.remove('gas-lamp-flicker'), 700);
         }
-
         function clearHalloweenTimers() {
             if (spiderTimer) { clearInterval(spiderTimer); spiderTimer = null; }
             if (letterBreakTimeout) { clearTimeout(letterBreakTimeout); letterBreakTimeout = null; }
@@ -950,17 +1907,417 @@
             });
         }
 
+        // =========================================================
+        // ЛОГИКА НОВОГОДНЕЙ ТЕМЫ (Ёлка по дате, гирлянда, натуральный снег)
+        // =========================================================
+        function buildNewYearGarland() {
+            const layer = document.getElementById('garland-bulbs-layer');
+            if (!layer || layer.childElementCount > 0) return;
+
+            const colors = [
+                { fill: '#c93b3b', core: '#ffaaaa', glow: 'url(#g-glow-red)', cls: 'garland-c1' },
+                { fill: '#d6a338', core: '#fff3c4', glow: 'url(#g-glow-warm)', cls: 'garland-c2' },
+                { fill: '#3f9ec9', core: '#c2f0ff', glow: 'url(#g-glow-ice)', cls: 'garland-c3' },
+                { fill: '#3ca362', core: '#c7f5d5', glow: 'url(#g-glow-green)', cls: 'garland-c4' }
+            ];
+
+            const segments = [
+                { x0: 0, y0: 10, cx: 240, cy: 40, x1: 480, y1: 20, n: 10 },
+                { x0: 480, y0: 20, cx: 720, cy: 128, x1: 960, y1: 118, n: 10 },
+                { x0: 960, y0: 118, cx: 1200, cy: 128, x1: 1440, y1: 20, n: 10 },
+                { x0: 1440, y0: 20, cx: 1680, cy: 40, x1: 1920, y1: 10, n: 10 }
+            ];
+
+            let idx = 0;
+            let svgHtml = '';
+            segments.forEach(seg => {
+                for (let k = 1; k < seg.n; k++) {
+                    const t = k / seg.n;
+                    const mt = 1 - t;
+                    const x = mt * mt * seg.x0 + 2 * mt * t * seg.cx + t * t * seg.x1;
+                    const y = mt * mt * seg.y0 + 2 * mt * t * seg.cy + t * t * seg.y1;
+                    const c = colors[idx % colors.length];
+                    idx++;
+                    svgHtml += `
+                        <g class="${c.cls}">
+                            <rect x="${(x - 1.5).toFixed(1)}" y="${(y - 0.5).toFixed(1)}" width="3" height="4.5" rx="0.8" fill="#0c1f16"/>
+                            <circle cx="${x.toFixed(1)}" cy="${(y + 9).toFixed(1)}" r="18" fill="${c.glow}"/>
+                            <ellipse cx="${x.toFixed(1)}" cy="${(y + 8.5).toFixed(1)}" rx="2.8" ry="4.5" fill="${c.fill}"/>
+                            <circle cx="${x.toFixed(1)}" cy="${(y + 7.5).toFixed(1)}" r="1.2" fill="${c.core}" opacity="0.9"/>
+                        </g>`;
+                }
+            });
+            layer.innerHTML = svgHtml;
+        }
+
+        function updateNewYearTreeByDate() {
+            const now = new Date();
+            const month = now.getMonth();
+            const day = now.getDate();
+
+            let activeDay = 31;
+            if (month === 11) activeDay = day;
+            else if (month === 0) activeDay = 31;
+            else activeDay = 12;
+
+            const starEl = document.getElementById('tree-star');
+            if (starEl) {
+                const showStar = (month === 11 && day >= 30) || month === 0;
+                starEl.style.display = showStar ? 'block' : 'none';
+            }
+
+            const ornLayer = document.getElementById('tree-ornaments-layer');
+            const lightsLayer = document.getElementById('tree-lights-layer');
+            if (!ornLayer || !lightsLayer) return;
+
+            const ornaments = [
+                { x: 960, y: 235, r: 8, c: 'url(#ball-red)', d: 1 },
+                { x: 895, y: 335, r: 9, c: 'url(#ball-gold)', d: 1 },
+                { x: 1025, y: 340, r: 9, c: 'url(#ball-ice)', d: 1 },
+                { x: 830, y: 455, r: 10, c: 'url(#ball-red)', d: 1 },
+                { x: 1085, y: 460, r: 10, c: 'url(#ball-gold)', d: 1 },
+                { x: 750, y: 585, r: 11, c: 'url(#ball-ice)', d: 2 },
+                { x: 960, y: 550, r: 11, c: 'url(#ball-gold)', d: 2 },
+                { x: 1170, y: 590, r: 11, c: 'url(#ball-red)', d: 2 },
+                { x: 685, y: 715, r: 12, c: 'url(#ball-gold)', d: 2 },
+                { x: 1235, y: 720, r: 12, c: 'url(#ball-ice)', d: 3 },
+                { x: 825, y: 785, r: 12, c: 'url(#ball-red)', d: 4 },
+                { x: 1095, y: 790, r: 12, c: 'url(#ball-gold)', d: 5 },
+                { x: 925, y: 268, r: 7, c: 'url(#ball-silver)', d: 6 },
+                { x: 995, y: 270, r: 7, c: 'url(#ball-gold)', d: 7 },
+                { x: 960, y: 385, r: 10, c: 'url(#ball-red)', d: 8 },
+                { x: 785, y: 520, r: 10, c: 'url(#ball-gold)', d: 9 },
+                { x: 1135, y: 525, r: 10, c: 'url(#ball-silver)', d: 10 },
+                { x: 880, y: 635, r: 11, c: 'url(#ball-red)', d: 11 },
+                { x: 1045, y: 640, r: 11, c: 'url(#ball-ice)', d: 12 },
+                { x: 625, y: 795, r: 12, c: 'url(#ball-ice)', d: 13 },
+                { x: 1295, y: 798, r: 12, c: 'url(#ball-red)', d: 14 },
+                { x: 960, y: 730, r: 12, c: 'url(#ball-silver)', d: 15 },
+                { x: 865, y: 380, r: 9, c: 'url(#ball-silver)', d: 16 },
+                { x: 1055, y: 382, r: 9, c: 'url(#ball-red)', d: 17 },
+                { x: 910, y: 490, r: 10, c: 'url(#ball-ice)', d: 18 },
+                { x: 1015, y: 492, r: 10, c: 'url(#ball-gold)', d: 19 },
+                { x: 735, y: 660, r: 11, c: 'url(#ball-red)', d: 20 },
+                { x: 1185, y: 665, r: 11, c: 'url(#ball-gold)', d: 21 },
+                { x: 885, y: 825, r: 12, c: 'url(#ball-ice)', d: 22 },
+                { x: 1035, y: 828, r: 12, c: 'url(#ball-red)', d: 23 },
+                { x: 960, y: 195, r: 7, c: 'url(#ball-gold)', d: 24 },
+                { x: 810, y: 620, r: 10, c: 'url(#ball-gold)', d: 25 },
+                { x: 1110, y: 622, r: 10, c: 'url(#ball-silver)', d: 26 },
+                { x: 755, y: 755, r: 11, c: 'url(#ball-silver)', d: 27 },
+                { x: 1165, y: 758, r: 11, c: 'url(#ball-gold)', d: 28 },
+                { x: 960, y: 665, r: 11, c: 'url(#ball-red)', d: 29 },
+                { x: 960, y: 838, r: 12, c: 'url(#ball-gold)', d: 30 },
+                { x: 660, y: 822, r: 11, c: 'url(#ball-gold)', d: 31 },
+                { x: 1260, y: 824, r: 11, c: 'url(#ball-silver)', d: 31 }
+            ];
+
+            let ornHtml = '';
+            ornaments.forEach(o => {
+                if (o.d <= activeDay) {
+                    ornHtml += `
+                        <g>
+                            <rect x="${o.x - 1.8}" y="${o.y - o.r - 2.5}" width="3.6" height="3.2" rx="0.6" fill="#9c7a32"/>
+                            <circle cx="${o.x}" cy="${o.y}" r="${o.r}" fill="${o.c}"/>
+                        </g>`;
+                }
+            });
+            ornLayer.innerHTML = ornHtml;
+
+            const lights = [
+                { x: 935, y: 215, c: '#ffe08a', d: 1 }, { x: 985, y: 220, c: '#8ad4ff', d: 1 },
+                { x: 875, y: 295, c: '#e86f6f', d: 1 }, { x: 955, y: 310, c: '#ffe08a', d: 1 }, { x: 1045, y: 298, c: '#8ad4ff', d: 2 },
+                { x: 815, y: 395, c: '#ffe08a', d: 2 }, { x: 915, y: 418, c: '#8ad4ff', d: 3 }, { x: 1005, y: 415, c: '#e86f6f', d: 3 }, { x: 1105, y: 398, c: '#ffe08a', d: 4 },
+                { x: 760, y: 505, c: '#8ad4ff', d: 5 }, { x: 865, y: 530, c: '#ffe08a', d: 6 }, { x: 960, y: 515, c: '#75d69c', d: 7 }, { x: 1055, y: 532, c: '#e86f6f', d: 8 }, { x: 1155, y: 508, c: '#ffe08a', d: 9 },
+                { x: 690, y: 625, c: '#ffe08a', d: 10 }, { x: 795, y: 650, c: '#e86f6f', d: 11 }, { x: 910, y: 665, c: '#8ad4ff', d: 12 }, { x: 1010, y: 665, c: '#ffe08a', d: 13 }, { x: 1125, y: 650, c: '#75d69c', d: 14 }, { x: 1225, y: 628, c: '#8ad4ff', d: 15 },
+                { x: 615, y: 750, c: '#e86f6f', d: 16 }, { x: 725, y: 775, c: '#ffe08a', d: 17 }, { x: 845, y: 755, c: '#75d69c', d: 18 }, { x: 960, y: 785, c: '#e86f6f', d: 19 }, { x: 1075, y: 758, c: '#8ad4ff', d: 20 }, { x: 1195, y: 775, c: '#ffe08a', d: 21 }, { x: 1305, y: 750, c: '#e86f6f', d: 22 },
+                { x: 960, y: 162, c: '#ffe08a', d: 23 }, { x: 910, y: 252, c: '#75d69c', d: 24 }, { x: 1010, y: 254, c: '#e86f6f', d: 25 },
+                { x: 850, y: 360, c: '#ffe08a', d: 26 }, { x: 1070, y: 362, c: '#75d69c', d: 27 }, { x: 730, y: 560, c: '#e86f6f', d: 28 }, { x: 1190, y: 562, c: '#8ad4ff', d: 29 },
+                { x: 660, y: 690, c: '#8ad4ff', d: 30 }, { x: 1260, y: 692, c: '#ffe08a', d: 30 }, { x: 790, y: 820, c: '#ffe08a', d: 31 }, { x: 1130, y: 822, c: '#75d69c', d: 31 }
+            ];
+
+            const groups = ['', '', '', ''];
+            lights.forEach((l, i) => {
+                if (l.d <= activeDay) {
+                    const gIdx = i % 4;
+                    groups[gIdx] += `<circle cx="${l.x}" cy="${l.y}" r="10" fill="${l.c}" opacity="0.16"/><circle cx="${l.x}" cy="${l.y}" r="2.8" fill="${l.c}" opacity="0.92"/>`;
+                }
+            });
+            lightsLayer.innerHTML = groups.map((g, i) => `<g class="tree-lights-g${i + 1}">${g}</g>`).join('');
+        }
+
+        // Натуралистичный движок снега: только на верхних плашках (1 кран i=0 и 8 кран i=7) + низ страницы с таянием
+        const snowEngine = {
+            canvas: null,
+            ctx: null,
+            sprite: null,
+            rafId: null,
+            running: false,
+            flakes: [],
+            targetCards: [],
+            bottomParticles: [],
+            bottomCols: [],
+            bottomBinSize: 8,
+            lastTime: 0,
+            width: 0,
+            height: 0,
+
+            init() {
+                this.canvas = document.getElementById('newyear-snow-canvas');
+                if (!this.canvas) return;
+                this.ctx = this.canvas.getContext('2d', { alpha: true });
+
+                const sp = document.createElement('canvas');
+                sp.width = 16;
+                sp.height = 16;
+                const sctx = sp.getContext('2d');
+                const grad = sctx.createRadialGradient(8, 8, 0.5, 8, 8, 8);
+                grad.addColorStop(0, 'rgba(235, 246, 255, 1)');
+                grad.addColorStop(0.45, 'rgba(220, 238, 252, 0.72)');
+                grad.addColorStop(1, 'rgba(200, 228, 248, 0)');
+                sctx.fillStyle = grad;
+                sctx.fillRect(0, 0, 16, 16);
+                this.sprite = sp;
+
+                this.resize();
+            },
+
+            resize() {
+                if (!this.canvas) return;
+                this.width = window.innerWidth;
+                this.height = window.innerHeight;
+                this.canvas.width = this.width;
+                this.canvas.height = this.height;
+                const colCount = Math.max(10, Math.ceil(this.width / this.bottomBinSize));
+                this.bottomCols = new Array(colCount).fill(0);
+                this.bottomParticles = [];
+                this.refreshCardBounds();
+            },
+
+            refreshCardBounds() {
+                // Верхние плашки обеих колонок (i=0 и i=7)
+                const indices = [0, 7];
+                const next = [];
+                indices.forEach((tapIdx, slot) => {
+                    const el = document.querySelector(`.tap-item[data-i="${tapIdx}"] .tap-content`);
+                    if (el) {
+                        const r = el.getBoundingClientRect();
+                        if (r.width > 0 && r.height > 0) {
+                            const old = this.targetCards[slot];
+                            const left = r.left + 8;
+                            const width = Math.max(20, r.width - 16);
+                            const binSize = 6;
+                            const colCount = Math.max(8, Math.ceil(width / binSize));
+                            next.push({
+                                left,
+                                right: left + width,
+                                width,
+                                top: r.top,
+                                binSize,
+                                cols: old && old.cols.length === colCount ? old.cols : new Array(colCount).fill(0),
+                                particles: old ? old.particles : [],
+                                shedTimer: old ? old.shedTimer : (14000 + Math.random() * 10000)
+                            });
+                        }
+                    }
+                });
+                this.targetCards = next;
+            },
+
+            spawnFlake(randomY = false) {
+                const r = 1.6 + Math.random() * 2.8;
+                return {
+                    x: Math.random() * (this.width || 1280),
+                    y: randomY ? Math.random() * (this.height || 720) : -12,
+                    r,
+                    vy: 22 + r * 9 + Math.random() * 14,
+                    vx: (Math.random() - 0.5) * 12,
+                    swayPhase: Math.random() * Math.PI * 2,
+                    alpha: 0.35 + Math.random() * 0.55,
+                    fromShed: false
+                };
+            },
+
+            start() {
+                if (this.running) return;
+                if (!this.canvas) this.init();
+                this.resize();
+                if (this.flakes.length === 0) {
+                    const count = Math.min(72, Math.max(42, Math.floor(this.width / 22)));
+                    for (let i = 0; i < count; i++) this.flakes.push(this.spawnFlake(true));
+                }
+                this.running = true;
+                this.lastTime = performance.now();
+                const loop = (now) => {
+                    if (!this.running) return;
+                    const dt = Math.min(0.05, (now - this.lastTime) / 1000);
+                    this.lastTime = now;
+                    this.step(dt);
+                    this.draw();
+                    this.rafId = requestAnimationFrame(loop);
+                };
+                this.rafId = requestAnimationFrame(loop);
+            },
+
+            stop() {
+                this.running = false;
+                if (this.rafId) {
+                    cancelAnimationFrame(this.rafId);
+                    this.rafId = null;
+                }
+                if (this.ctx) this.ctx.clearRect(0, 0, this.width, this.height);
+            },
+
+            step(dt) {
+                const w = this.width;
+                const h = this.height;
+
+                for (let i = 0; i < this.flakes.length; i++) {
+                    const f = this.flakes[i];
+                    f.swayPhase += dt * 1.3;
+                    f.x += (f.vx + Math.sin(f.swayPhase) * 9) * dt;
+                    f.y += f.vy * dt;
+
+                    if (f.x < -12) f.x = w + 12;
+                    if (f.x > w + 12) f.x = -12;
+
+                    let landed = false;
+                    if (!f.fromShed) {
+                        for (let c = 0; c < this.targetCards.length; c++) {
+                            const card = this.targetCards[c];
+                            if (f.x >= card.left && f.x <= card.right) {
+                                const colIdx = Math.min(card.cols.length - 1, Math.max(0, Math.floor((f.x - card.left) / card.binSize)));
+                                const surfaceY = card.top - card.cols[colIdx];
+                                if (f.y >= surfaceY - 2 && f.y <= card.top + 4 && card.cols[colIdx] < 11) {
+                                    if (card.particles.length < 220) {
+                                        card.particles.push({
+                                            x: f.x + (Math.random() - 0.5) * 2,
+                                            y: surfaceY - f.r * 0.35,
+                                            r: f.r * 0.9,
+                                            alpha: Math.min(0.88, f.alpha + 0.15)
+                                        });
+                                        card.cols[colIdx] = Math.min(11, card.cols[colIdx] + f.r * 0.42);
+                                    }
+                                    this.flakes[i] = this.spawnFlake(false);
+                                    landed = true;
+                                    break;
+                                }
+                            }
+                        }
+                    }
+                    if (landed) continue;
+
+                    const bCol = Math.min(this.bottomCols.length - 1, Math.max(0, Math.floor(f.x / this.bottomBinSize)));
+                    const bSurfaceY = h - this.bottomCols[bCol];
+                    if (f.y >= bSurfaceY - 2) {
+                        if (this.bottomCols[bCol] < 38 && this.bottomParticles.length < 340) {
+                            this.bottomParticles.push({
+                                x: f.x,
+                                y: bSurfaceY - f.r * 0.3,
+                                r: f.r,
+                                alpha: Math.min(0.82, f.alpha + 0.1),
+                                col: bCol,
+                                life: 14 + Math.random() * 12
+                            });
+                            this.bottomCols[bCol] = Math.min(38, this.bottomCols[bCol] + f.r * 0.45);
+                        }
+                        this.flakes[i] = this.spawnFlake(false);
+                    }
+                }
+
+                for (let c = 0; c < this.targetCards.length; c++) {
+                    const card = this.targetCards[c];
+                    card.shedTimer -= dt * 1000;
+                    if (card.shedTimer <= 0 && card.particles.length > 18) {
+                        const dropCount = Math.min(24, Math.floor(card.particles.length * 0.45));
+                        for (let k = 0; k < dropCount; k++) {
+                            const idx = Math.floor(Math.random() * card.particles.length);
+                            const p = card.particles.splice(idx, 1)[0];
+                            if (p && this.flakes.length < 110) {
+                                this.flakes.push({
+                                    x: p.x,
+                                    y: p.y + 3,
+                                    r: p.r,
+                                    vy: 42 + Math.random() * 35,
+                                    vx: (Math.random() - 0.5) * 18,
+                                    swayPhase: Math.random() * Math.PI * 2,
+                                    alpha: p.alpha,
+                                    fromShed: true
+                                });
+                            }
+                        }
+                        card.cols.fill(0);
+                        for (let j = 0; j < card.particles.length; j++) {
+                            const p = card.particles[j];
+                            const colIdx = Math.min(card.cols.length - 1, Math.max(0, Math.floor((p.x - card.left) / card.binSize)));
+                            card.cols[colIdx] = Math.min(11, Math.max(card.cols[colIdx], card.top - p.y));
+                        }
+                        card.shedTimer = 11000 + Math.random() * 12000;
+                    }
+                }
+
+                for (let i = this.bottomParticles.length - 1; i >= 0; i--) {
+                    const bp = this.bottomParticles[i];
+                    bp.life -= dt;
+                    if (bp.life < 4) {
+                        bp.alpha = Math.max(0, (bp.life / 4) * 0.7);
+                        bp.y += dt * 1.6;
+                    }
+                    if (bp.life <= 0) {
+                        this.bottomCols[bp.col] = Math.max(0, this.bottomCols[bp.col] - bp.r * 0.45);
+                        this.bottomParticles.splice(i, 1);
+                    }
+                }
+            },
+
+            draw() {
+                const ctx = this.ctx;
+                const sp = this.sprite;
+                if (!ctx || !sp) return;
+                ctx.clearRect(0, 0, this.width, this.height);
+
+                for (let c = 0; c < this.targetCards.length; c++) {
+                    const pts = this.targetCards[c].particles;
+                    for (let i = 0; i < pts.length; i++) {
+                        const p = pts[i];
+                        const sz = p.r * 2.6;
+                        ctx.globalAlpha = p.alpha;
+                        ctx.drawImage(sp, p.x - sz * 0.5, p.y - sz * 0.5, sz, sz);
+                    }
+                }
+
+                for (let i = 0; i < this.bottomParticles.length; i++) {
+                    const bp = this.bottomParticles[i];
+                    const sz = bp.r * 2.8;
+                    ctx.globalAlpha = bp.alpha;
+                    ctx.drawImage(sp, bp.x - sz * 0.5, bp.y - sz * 0.5, sz, sz);
+                }
+
+                for (let i = 0; i < this.flakes.length; i++) {
+                    const f = this.flakes[i];
+                    const sz = f.r * 2.6;
+                    ctx.globalAlpha = f.alpha;
+                    ctx.drawImage(sp, f.x - sz * 0.5, f.y - sz * 0.5, sz, sz);
+                }
+                ctx.globalAlpha = 1;
+            }
+        };
+
+        window.addEventListener('resize', () => {
+            if (appData.theme === 'newyear') snowEngine.resize();
+        });
+
         function applyThemeState() {
             const currentTheme = appData.theme || 'standard';
             const isHalloween = currentTheme === 'halloween';
+            const isNewYear = currentTheme === 'newyear';
             document.body.classList.toggle('theme-halloween', isHalloween);
-
+            document.body.classList.toggle('theme-newyear', isNewYear);
             document.querySelectorAll('.btn-theme-option').forEach(btn => {
                 const active = btn.dataset.theme === currentTheme;
                 btn.classList.toggle('active-theme', active);
                 btn.querySelector('.theme-check').innerText = active ? '✓' : '';
             });
-
             if (isHalloween) {
                 if (!spiderTimer) {
                     setSpiderPose(getSpiderHomeX(), 11, 0, 400);
@@ -976,33 +2333,38 @@
             } else {
                 clearHalloweenTimers();
             }
-        }
 
+            if (isNewYear) {
+                buildNewYearGarland();
+                updateNewYearTreeByDate();
+                snowEngine.start();
+                requestAnimationFrame(() => snowEngine.refreshCardBounds());
+            } else {
+                snowEngine.stop();
+            }
+        }
         document.getElementById('themes-btn').onclick = e => {
             e.stopPropagation();
             document.getElementById('themes-submenu').classList.toggle('show');
         };
-
         document.querySelectorAll('.btn-theme-option').forEach(btn => {
             btn.onclick = e => {
                 e.stopPropagation();
+                hasToggledThemeLocally = true;
                 appData.theme = btn.dataset.theme;
                 applyThemeState();
                 set(themeRef, appData.theme);
                 save();
             };
         });
-
         onValue(themeRef, snap => {
             const remoteTheme = snap.val();
-            if (remoteTheme && appData.theme !== remoteTheme) {
+            if (remoteTheme && !(isLocalPreview && !hasToggledThemeLocally) && appData.theme !== remoteTheme) {
                 appData.theme = remoteTheme;
                 applyThemeState();
             }
         });
-
         onValue(ref(db, `approved_devices/${deviceId}`), snap => isApproved = snap.exists());
-
         async function uploadToCloudinary(fileOrBlob) {
             const formData = new FormData();
             formData.append('file', fileOrBlob);
@@ -1014,7 +2376,6 @@
             const data = await res.json();
             return data.secure_url;
         }
-
         document.getElementById('logo-container').onclick = () => isEditMode && document.getElementById('logo-file-input').click();
         
         document.getElementById('logo-file-input').onchange = async (e) => {
@@ -1026,7 +2387,6 @@
             } catch (err) { alert("Ошибка Cloudinary!"); }
             saveStatus.style.opacity = 0; e.target.value = "";
         };
-
         mainAdminBtn.onclick = e => {
             e.stopPropagation();
             const isShowing = adminActionsList.classList.toggle('show');
@@ -1034,7 +2394,6 @@
             mainAdminBtn.innerText = isShowing ? '❌ Закрыть' : '🛠️ Управление данными';
             mainAdminBtn.classList.toggle('active', isShowing);
         };
-
         document.getElementById('manage-logos-btn').onclick = () => {
             pendingTapIndex = null; 
             renderLogoManager(); document.getElementById('logo-modal').style.display = 'flex';
@@ -1042,7 +2401,6 @@
             mainAdminBtn.innerText = '🛠️ Управление данными';
             mainAdminBtn.classList.remove('active');
         };
-
         function renderLogoManager() {
             const list = document.getElementById('logo-list'); list.innerHTML = '';
             Object.entries(appData.breweryLogos || {}).forEach(([name, url]) => {
@@ -1054,7 +2412,6 @@
                 </div>`;
             });
         }
-
         window.deleteLogo = name => {
             if (confirm(`Удалить логотип "${name}" со всех кранов и из базы?`)) {
                 delete appData.breweryLogos[name];
@@ -1062,7 +2419,6 @@
                 save(); render(); renderLogoManager();
             }
         };
-
         document.getElementById('export-btn').onclick = () => {
             const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(appData));
             const dlAnchorElem = document.createElement('a');
@@ -1070,11 +2426,9 @@
             dlAnchorElem.setAttribute("download", "valhalla_backup.json");
             dlAnchorElem.click();
         };
-
         document.getElementById('import-btn').onclick = () => {
             document.getElementById('file-input').click();
         };
-
         document.getElementById('file-input').onchange = e => {
             const file = e.target.files[0];
             if (!file) return;
@@ -1089,21 +2443,18 @@
             reader.readAsText(file);
             e.target.value = '';
         };
-
         document.getElementById('clear-names-btn').onclick = () => {
             if(confirm("Вы уверены, что хотите очистить базу имен пива?")) {
                 appData.knownNames = [];
                 save(); render();
             }
         };
-
         document.getElementById('clear-breweries-btn').onclick = () => {
             if(confirm("Вы уверены, что хотите очистить базу пивоварен?")) {
                 appData.knownBreweries = [];
                 save(); render();
             }
         };
-
         async function handleQuickLogo(e) {
             const file = e.target.files[0]; if (!file) return;
             const name = prompt("Название пивоварни для нового логотипа:");
@@ -1125,7 +2476,6 @@
         }
         document.getElementById('modal-logo-upload').onchange = handleQuickLogo;
         document.getElementById('quick-logo-upload').onchange = handleQuickLogo;
-
         document.body.addEventListener('click', () => {
             adminActionsList.classList.remove('show');
             document.getElementById('themes-submenu').classList.remove('show');
@@ -1133,7 +2483,6 @@
             mainAdminBtn.classList.remove('active');
             document.querySelectorAll('.tap-context-menu').forEach(m => m.classList.remove('show'));
         });
-
         document.getElementById('title-trigger').onclick = () => {
             if (isEditMode) {
                 if (confirm("Выйти из режима редактирования?")) {
@@ -1146,11 +2495,11 @@
                 if (name) fetch('/api/request-access', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ deviceId, name }) });
             }
         };
-
         onValue(dbRef, snap => {
             const val = snap.val();
             if (val) {
                 appData = { ...appData, ...val, theme: val.theme || "standard", taps: val.taps || [] };
+                if (isLocalPreview && !hasToggledThemeLocally) appData.theme = "newyear";
                 
                 let needSave = false;
                 if (!val.theme) needSave = true;
@@ -1166,7 +2515,6 @@
                 save();
             }
         });
-
         function save() {
             appData.lastEditorId = deviceId;
             if (!appData.theme) appData.theme = "standard";
@@ -1174,37 +2522,30 @@
             saveStatus.style.opacity = 1;
             set(dbRef, appData).then(() => setTimeout(() => saveStatus.style.opacity = 0, 1000));
         }
-
         const glassOptions = ["Бокал 0,33", "Бокал 0,4", "Бокал 0,5"];
-
         function render() {
             applyThemeState();
-
             if (appData.logoBase64) { logoImg.src = appData.logoBase64; logoImg.style.display = 'block'; logoTxt.style.display = 'none'; }
             else { logoImg.style.display = 'none'; logoTxt.style.display = 'block'; logoTxt.innerText = appData.logoText || "V&V"; }
-
             const footerEl = document.getElementById('custom-footer');
             footerEl.innerText = appData.footer || "";
             footerEl.contentEditable = isEditMode;
-
             document.getElementById('dl-names').innerHTML = (appData.knownNames || []).map(n => `<option value="${n}">`).join('');
             document.getElementById('dl-breweries').innerHTML = (appData.knownBreweries || []).map(b => `<option value="${b}">`).join('');
-
             const lCol = document.getElementById('left-column'), rCol = document.getElementById('right-column');
             lCol.innerHTML = ''; rCol.innerHTML = '';
-
             (appData.taps || []).slice(0, 13).forEach((t, i) => {
                 const isStopped = t.isStopped === true;
                 const logoSrc = t.breweryLogoName && appData.breweryLogos ? appData.breweryLogos[t.breweryLogoName] : '';
+                const logoBgHtml = logoSrc ? `<img src="${logoSrc}" class="brewery-logo-bg">` : '';
                 let logoOptions = `<option value="">Нет лого</option>`;
                 Object.keys(appData.breweryLogos || {}).forEach(k => logoOptions += `<option value="${k}" ${t.breweryLogoName===k?'selected':''}>${k}</option>`);
                 logoOptions += `<option value="__UPLOAD__">➕ Загрузить...</option>`;
-
                 const currentGlass = t.glassLabel || "Бокал 0,5";
-
                 const html = `<div class="tap-item" data-i="${i}" draggable="${isEditMode && !isStopped}">
                     <div class="circled-number">${t.number}</div>
                     <div class="tap-content">
+                        <div class="tap-logo-bg ${isStopped ? 'blurred-content' : ''}">${logoBgHtml}</div>
                         ${isStopped ? '<div class="stop-overlay"><div class="stop-text">КЕГ ПАЛ В БОЮ</div></div>' : ''}
                         <div class="tap-menu-container">
                             <div class="tap-menu-btn" data-i="${i}">⋮</div>
@@ -1215,7 +2556,6 @@
                         </div>
                         <div class="beer-info ${isStopped ? 'blurred-content' : ''}">
                             <div class="brewery-logo-wrapper">
-                                ${logoSrc ? `<img src="${logoSrc}" class="brewery-logo-img">` : `<div class="logo-placeholder"></div>`}
                                 ${isEditMode ? `<select class="brewery-logo-select" data-i="${i}" data-f="breweryLogoName">${logoOptions}</select>` : ''}
                             </div>
                             <div class="text-col">
@@ -1243,7 +2583,9 @@
                 </div>`;
                 if (i < 7) lCol.innerHTML += html; else rCol.innerHTML += html;
             });
-
+            if (appData.theme === 'newyear') {
+                requestAnimationFrame(() => snowEngine.refreshCardBounds());
+            }
             document.querySelectorAll('.editable, .editable-input').forEach(el => {
                 el.onblur = () => {
                     const i = el.dataset.i, f = el.dataset.f;
@@ -1275,7 +2617,6 @@
                     save(); render();
                 };
             });
-
             document.querySelectorAll('select.glass-select').forEach(sel => sel.onchange = () => {
                 const i = sel.dataset.i;
                 appData.taps[i].glassLabel = sel.value;
@@ -1289,7 +2630,6 @@
                 }
                 save(); render();
             });
-
             document.querySelectorAll('select.brewery-logo-select').forEach(sel => sel.onchange = () => {
                 const i = sel.dataset.i;
                 if (sel.value === '__UPLOAD__') { 
@@ -1301,7 +2641,6 @@
                     save(); render(); 
                 }
             });
-
             document.querySelectorAll('.tap-menu-btn').forEach(btn => btn.onclick = e => { 
                 e.stopPropagation(); 
                 document.querySelectorAll('.tap-context-menu').forEach(m => m.classList.remove('show'));
@@ -1321,7 +2660,6 @@
                 } 
             });
         }
-
         function scheduleAutoReload() {
             const now = new Date();
             const msUntil5AM = new Date(now.getFullYear(), now.getMonth(), now.getDate(), 5, 0, 0, 0) - now;
@@ -1332,8 +2670,8 @@
             }, delay);
         }
         
+        render();
         scheduleAutoReload();
-
         async function keepScreenAlive() {
             try {
                 if ('wakeLock' in navigator) {
@@ -1345,11 +2683,11 @@
             } catch (err) {}
         }
         keepScreenAlive();
-
         setInterval(() => {
             document.body.dispatchEvent(new MouseEvent('mousemove', { bubbles: true, clientX: 10, clientY: 10 }));
             document.body.dispatchEvent(new MouseEvent('click', { bubbles: true, clientX: 10, clientY: 10 }));
         }, 15 * 60 * 1000); 
     </script>
-</body>
-</html>
+
+
+</body></html>
