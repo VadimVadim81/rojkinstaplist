@@ -3,7 +3,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>ValhallaDEC Tap</title>
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
-    <style data-stitch-css-vh="e6fd7193876d1afc===
+    <style data-stitch-css-vh="a25fdb6d109d1326===
         :root { 
             --accent-color: #800020;
             --led-glow: #ffb703;
@@ -17,7 +17,7 @@
             color: white; 
             font-family: &#39;Montserrat&#39;, sans-serif; font-weight: 600; 
             display: flex; flex-direction: column; align-items: center; 
-            overflow: hidden; height: 100vh; 
+            overflow: hidden; height: 100vh; height: 100dvh; 
             -webkit-font-smoothing: antialiased;
             -moz-osx-font-smoothing: grayscale;
             text-rendering: optimizeLegibility;
@@ -27,10 +27,10 @@
         
         header { 
             display: flex; justify-content: space-between; align-items: center; 
-            width: 96%; height: 12vh; position: relative; margin-top: 1vh; 
+            width: 96%; height: clamp(54px, 11vh, 105px); flex-shrink: 0; position: relative; margin-top: 0.8vh; 
             border-bottom: 1px solid rgba(166, 124, 0, 0.3); 
             box-shadow: 0 5px 15px -5px rgba(166, 124, 0, 0.2);
-            padding-bottom: 1vh; 
+            padding-bottom: 0.8vh; 
             box-sizing: border-box;
             z-index: 10;
         }
@@ -132,12 +132,12 @@
         }
         
         #columns-container { 
-            display: flex; width: 96%; flex-grow: 1; justify-content: space-between; 
-            margin-top: 2vh; overflow: visible; position: relative; z-index: 6;
+            display: flex; width: 96%; flex: 1 1 0; min-height: 0; justify-content: space-between; 
+            margin-top: clamp(6px, 1.2vh, 18px); margin-bottom: clamp(4px, 0.6vh, 10px); overflow: visible; position: relative; z-index: 6;
         }
-        .column { width: 49%; display: flex; flex-direction: column; }
+        .column { width: 49%; height: 100%; display: flex; flex-direction: column; gap: clamp(4px, 0.6vh, 10px); min-height: 0; }
         
-        .tap-item { position: relative; display: flex; align-items: center; margin-bottom: 0.6vh; transition: opacity 0.2s; }
+        .tap-item { position: relative; display: flex; align-items: center; flex: 0 1 calc((100% - 6 * clamp(4px, 0.6vh, 10px)) / 7); min-height: 0; margin-bottom: 0; transition: opacity 0.2s; }
         .tap-item.dragging { opacity: 0.4; z-index: 50; }
         .tap-item.drag-over .tap-content { border-top: 3px solid var(--led-glow); box-shadow: 0 -5px 15px rgba(255, 183, 3, 0.3); }
         
@@ -146,7 +146,7 @@
             display: flex; align-items: center; justify-content: center; 
             width: 5vh; height: 5vh; border-radius: 50%; 
             background: rgba(140, 115, 53, 0.15); border: 2px solid #8c7335; 
-            color: #bfa872; font-size: 2.5vh; font-weight: 700; margin-right: 1.5vh; flex-shrink: 0; 
+            color: #bfa872; font-size: clamp(14px, 2.4vh, 28px); font-weight: 700; margin-right: 1.5vh; flex-shrink: 0; 
             overflow: visible;
             text-shadow: 0 0 6px rgba(255, 220, 140, 0.45), 0 0 12px rgba(191, 168, 114, 0.45);
         }
@@ -154,7 +154,7 @@
         .tap-content { 
             position: relative; display: flex; justify-content: space-between; align-items: center; 
             background: rgba(20, 20, 20, 0.95); border: 1px solid rgba(140, 115, 53, 0.25); border-radius: 1.2vh; 
-            padding: 0 1.5vh; height: 10vh; box-sizing: border-box; flex-grow: 1; 
+            padding: clamp(3px, 0.4vh, 8px) clamp(10px, 1.4vh, 22px); height: 100%; min-height: 0; box-sizing: border-box; flex-grow: 1; 
             transition: border 0.2s, transform 0.2s; box-shadow: 0 6px 15px rgba(0,0,0,0.9); overflow: visible;
             transform: translateY(-1px);
         }
@@ -209,16 +209,16 @@
         }
         body.edit-mode .brewery-logo-select { display: block; }
         
-        .text-col { display: flex; flex-direction: column; flex-grow: 1; justify-content: center; height: 100%; }
+        .text-col { display: flex; flex-direction: column; flex-grow: 1; justify-content: center; height: 100%; min-width: 0; }
         .editable-input { background: transparent; border: none; font-family: inherit; width: 100%; outline: none; padding: 0; margin: 0; }
         .editable-input[readonly] { cursor: default; pointer-events: none; }
         
-        .name-input { font-size: 2.4vh; color: #fff; line-height: 1.1; font-weight: 700; margin-bottom: 0.3vh; text-transform: uppercase; letter-spacing: 0.01em; white-space: normal; overflow: hidden; }
-        .style-input { font-size: 1.55vh; color: #a0a0a0; font-weight: 600; margin-bottom: 0.5vh; white-space: normal; line-height: 1.2; word-break: break-word; overflow: hidden; }
+        .name-input { font-size: clamp(13px, 2.2vh, 26px); color: #fff; line-height: 1.1; font-weight: 700; margin-bottom: 0.25vh; text-transform: uppercase; letter-spacing: 0.01em; white-space: normal; overflow: hidden; }
+        .style-input { font-size: clamp(10px, 1.45vh, 17px); color: #a0a0a0; font-weight: 600; margin-bottom: 0.35vh; white-space: normal; line-height: 1.15; word-break: break-word; overflow: hidden; }
         .style-input:empty:before { content: attr(placeholder); color: #777; pointer-events: none; }
-        .beer-details-row { display: flex; align-items: center; font-size: 1.4vh; color: #666; gap: 0.7vh; font-weight: 500; }
-        .brewery-input { font-size: 1.5vh; color: #ccc; font-weight: 600; min-width: 10vh; max-width: 20vh; overflow: hidden; text-overflow: ellipsis; }
-        .val-highlight { font-size: 1.6vh; color: #fff; font-weight: 700; text-shadow: 0 0 5px rgba(255, 183, 3, 0.3); }
+        .beer-details-row { display: flex; align-items: center; font-size: clamp(10px, 1.3vh, 15px); color: #666; gap: 0.6vh; font-weight: 500; }
+        .brewery-input { font-size: clamp(10px, 1.4vh, 16px); color: #ccc; font-weight: 600; min-width: 10vh; max-width: 20vh; overflow: hidden; text-overflow: ellipsis; }
+        .val-highlight { font-size: clamp(11px, 1.5vh, 17px); color: #fff; font-weight: 700; text-shadow: 0 0 5px rgba(255, 183, 3, 0.3); }
         .lbl-bold { font-weight: 700; color: #aaa; }
         
         .price-column { 
@@ -232,20 +232,20 @@
             content: &#39;&#39;;
             flex: 1;
         }
-        .price-block { display: flex; flex-direction: column; align-items: center; gap: 0.5vh; }
-        .price-wrapper { display: flex; align-items: baseline; font-size: 1.9vh; color: #fff; font-weight: 700; line-height: 1; text-shadow: 0 0 5px rgba(255, 183, 3, 0.2); }
-        .price-label-text { font-size: 0.75vh; color: #a00028; text-transform: uppercase; font-weight: 800; letter-spacing: 0.03em; line-height: 1; -webkit-text-stroke: 1.5px #ffffff; paint-order: stroke fill; text-shadow: -0.5px -0.5px 0 #ffffff, 0.5px -0.5px 0 #ffffff, -0.5px 0.5px 0 #ffffff, 0.5px 0.5px 0 #ffffff; }
+        .price-block { display: flex; flex-direction: column; align-items: center; gap: 0.4vh; }
+        .price-wrapper { display: flex; align-items: baseline; font-size: clamp(13px, 1.85vh, 22px); color: #fff; font-weight: 700; line-height: 1; text-shadow: 0 0 5px rgba(255, 183, 3, 0.2); }
+        .price-label-text { font-size: clamp(7px, 0.75vh, 10px); color: #a00028; text-transform: uppercase; font-weight: 800; letter-spacing: 0.03em; line-height: 1; -webkit-text-stroke: 1.5px #ffffff; paint-order: stroke fill; text-shadow: -0.5px -0.5px 0 #ffffff, 0.5px -0.5px 0 #ffffff, -0.5px 0.5px 0 #ffffff, 0.5px 0.5px 0 #ffffff; }
         .glass-select { 
             background: transparent; color: #777; border: none; font-family: inherit; 
-            font-size: 0.55vh; font-weight: 700; cursor: pointer; appearance: none; 
+            font-size: clamp(6px, 0.55vh, 9px); font-weight: 700; cursor: pointer; appearance: none; 
             outline: none; padding: 0; text-align: center; text-transform: uppercase; line-height: 1;
         }
         .glass-select option { background: #111; color: white; }
-        #custom-footer { width: 96%; margin: auto 0 0.4vh 0; padding: 0.4vh 0.8vh; font-size: 2.2vh; color: white; text-align: center; border: 1px dashed transparent; border-radius: 1vh; min-height: 2.5vh; font-weight: 700; text-shadow: 0 0 10px rgba(255,183,3,0.3); box-sizing: border-box; position: relative; z-index: 6; }
+        #custom-footer { width: 96%; flex-shrink: 0; margin: 0 0 clamp(4px, 0.6vh, 10px) 0; padding: clamp(2px, 0.3vh, 6px) 0.8vh; font-size: clamp(13px, 2.1vh, 24px); color: white; text-align: center; border: 1px dashed transparent; border-radius: 1vh; font-weight: 700; text-shadow: 0 0 10px rgba(255,183,3,0.3); box-sizing: border-box; position: relative; z-index: 6; }
         
-        #admin-menu-wrapper { position: fixed; bottom: 2vh; left: 2vh; top: auto; display: none; flex-direction: column-reverse; align-items: flex-start; gap: 8px; z-index: 1000; }
-        body.edit-mode #admin-menu-wrapper { display: flex; }
-        .btn-main-menu { background: #1a1a1a; color: #fff; border: 1px solid #444; padding: 6px 12px; border-radius: 8px; cursor: pointer; font-family: inherit; font-size: 1.1vh; font-weight: 600; transition: 0.2s; box-shadow: 0 4px 15px rgba(0,0,0,0.5); }
+        #admin-menu-wrapper { position: fixed; bottom: 1.4vh; left: 1.6vh; top: auto; display: flex; flex-direction: column-reverse; align-items: flex-start; gap: 8px; z-index: 1000; opacity: 0.45; transition: opacity 0.2s; }
+        #admin-menu-wrapper:hover, body.edit-mode #admin-menu-wrapper { opacity: 1; }
+        .btn-main-menu { background: #1a1a1a; color: #fff; border: 1px solid #444; padding: 6px 12px; border-radius: 8px; cursor: pointer; font-family: inherit; font-size: clamp(11px, 1.2vh, 15px); font-weight: 600; transition: 0.2s; box-shadow: 0 4px 15px rgba(0,0,0,0.5); }
         .btn-main-menu:hover { background: #2a2a2a; border-color: #666; }
         .btn-main-menu.active { background: var(--accent-color); border-color: #fff; box-shadow: 0 0 15px rgba(128, 0, 32, 0.8); }
         
@@ -629,11 +629,11 @@
             #logo-img { max-height: 60px; }
             #columns-container { 
                 flex-direction: column; width: 94%; margin: 2vh auto; 
-                overflow: visible; display: flex; flex-grow: 0;
+                overflow: visible; display: flex; flex: none;
             }
-            .column { width: 100%; }
+            .column { width: 100%; height: auto; gap: 0; }
             
-            .tap-item { margin-bottom: 15px; }
+            .tap-item { flex: none; margin-bottom: 15px; }
             
             .circled-number { 
                 width: 40px; height: 40px; font-size: 20px; margin-right: 12px; flex-shrink: 0; 
@@ -677,7 +677,7 @@
             .modal-content-box { width: 90vw !important; height: 80vh !important; padding: 20px !important; }
             .logo-grid { grid-template-columns: repeat(2, 1fr); }
             
-            #admin-menu-wrapper { bottom: 15px; left: 15px; }
+            #admin-menu-wrapper { bottom: 15px; left: 15px; opacity: 0.85; }
         }
     ">
         :root { 
@@ -693,7 +693,7 @@
             color: white; 
             font-family: 'Montserrat', sans-serif; font-weight: 600; 
             display: flex; flex-direction: column; align-items: center; 
-            overflow: hidden; height: 1024px; 
+            overflow: hidden; height: 1024px; height: 1024px; 
             -webkit-font-smoothing: antialiased;
             -moz-osx-font-smoothing: grayscale;
             text-rendering: optimizeLegibility;
@@ -703,10 +703,10 @@
         
         header { 
             display: flex; justify-content: space-between; align-items: center; 
-            width: 96%; height: 122px; position: relative; margin-top: 10px; 
+            width: 96%; height: clamp(54px, 112px, 105px); flex-shrink: 0; position: relative; margin-top: 8px; 
             border-bottom: 1px solid rgba(166, 124, 0, 0.3); 
             box-shadow: 0 5px 15px -5px rgba(166, 124, 0, 0.2);
-            padding-bottom: 10px; 
+            padding-bottom: 8px; 
             box-sizing: border-box;
             z-index: 10;
         }
@@ -808,12 +808,12 @@
         }
         
         #columns-container { 
-            display: flex; width: 96%; flex-grow: 1; justify-content: space-between; 
-            margin-top: 20px; overflow: visible; position: relative; z-index: 6;
+            display: flex; width: 96%; flex: 1 1 0; min-height: 0; justify-content: space-between; 
+            margin-top: clamp(6px, 12px, 18px); margin-bottom: clamp(4px, 6px, 10px); overflow: visible; position: relative; z-index: 6;
         }
-        .column { width: 49%; display: flex; flex-direction: column; }
+        .column { width: 49%; height: 100%; display: flex; flex-direction: column; gap: clamp(4px, 6px, 10px); min-height: 0; }
         
-        .tap-item { position: relative; display: flex; align-items: center; margin-bottom: 6px; transition: opacity 0.2s; }
+        .tap-item { position: relative; display: flex; align-items: center; flex: 0 1 calc((100% - 6 * clamp(4px, 6px, 10px)) / 7); min-height: 0; margin-bottom: 0; transition: opacity 0.2s; }
         .tap-item.dragging { opacity: 0.4; z-index: 50; }
         .tap-item.drag-over .tap-content { border-top: 3px solid var(--led-glow); box-shadow: 0 -5px 15px rgba(255, 183, 3, 0.3); }
         
@@ -822,7 +822,7 @@
             display: flex; align-items: center; justify-content: center; 
             width: 51px; height: 51px; border-radius: 50%; 
             background: rgba(140, 115, 53, 0.15); border: 2px solid #8c7335; 
-            color: #bfa872; font-size: 25px; font-weight: 700; margin-right: 15px; flex-shrink: 0; 
+            color: #bfa872; font-size: clamp(14px, 24px, 28px); font-weight: 700; margin-right: 15px; flex-shrink: 0; 
             overflow: visible;
             text-shadow: 0 0 6px rgba(255, 220, 140, 0.45), 0 0 12px rgba(191, 168, 114, 0.45);
         }
@@ -830,7 +830,7 @@
         .tap-content { 
             position: relative; display: flex; justify-content: space-between; align-items: center; 
             background: rgba(20, 20, 20, 0.95); border: 1px solid rgba(140, 115, 53, 0.25); border-radius: 12px; 
-            padding: 0 15px; height: 102px; box-sizing: border-box; flex-grow: 1; 
+            padding: clamp(3px, 4px, 8px) clamp(10px, 14px, 22px); height: 100%; min-height: 0; box-sizing: border-box; flex-grow: 1; 
             transition: border 0.2s, transform 0.2s; box-shadow: 0 6px 15px rgba(0,0,0,0.9); overflow: visible;
             transform: translateY(-1px);
         }
@@ -885,16 +885,16 @@
         }
         body.edit-mode .brewery-logo-select { display: block; }
         
-        .text-col { display: flex; flex-direction: column; flex-grow: 1; justify-content: center; height: 100%; }
+        .text-col { display: flex; flex-direction: column; flex-grow: 1; justify-content: center; height: 100%; min-width: 0; }
         .editable-input { background: transparent; border: none; font-family: inherit; width: 100%; outline: none; padding: 0; margin: 0; }
         .editable-input[readonly] { cursor: default; pointer-events: none; }
         
-        .name-input { font-size: 24px; color: #fff; line-height: 1.1; font-weight: 700; margin-bottom: 3px; text-transform: uppercase; letter-spacing: 0.01em; white-space: normal; overflow: hidden; }
-        .style-input { font-size: 15px; color: #a0a0a0; font-weight: 600; margin-bottom: 5px; white-space: normal; line-height: 1.2; word-break: break-word; overflow: hidden; }
+        .name-input { font-size: clamp(13px, 22px, 26px); color: #fff; line-height: 1.1; font-weight: 700; margin-bottom: 2px; text-transform: uppercase; letter-spacing: 0.01em; white-space: normal; overflow: hidden; }
+        .style-input { font-size: clamp(10px, 14px, 17px); color: #a0a0a0; font-weight: 600; margin-bottom: 3px; white-space: normal; line-height: 1.15; word-break: break-word; overflow: hidden; }
         .style-input:empty:before { content: attr(placeholder); color: #777; pointer-events: none; }
-        .beer-details-row { display: flex; align-items: center; font-size: 14px; color: #666; gap: 7px; font-weight: 500; }
-        .brewery-input { font-size: 15px; color: #ccc; font-weight: 600; min-width: 102px; max-width: 204px; overflow: hidden; text-overflow: ellipsis; }
-        .val-highlight { font-size: 16px; color: #fff; font-weight: 700; text-shadow: 0 0 5px rgba(255, 183, 3, 0.3); }
+        .beer-details-row { display: flex; align-items: center; font-size: clamp(10px, 13px, 15px); color: #666; gap: 6px; font-weight: 500; }
+        .brewery-input { font-size: clamp(10px, 14px, 16px); color: #ccc; font-weight: 600; min-width: 102px; max-width: 204px; overflow: hidden; text-overflow: ellipsis; }
+        .val-highlight { font-size: clamp(11px, 15px, 17px); color: #fff; font-weight: 700; text-shadow: 0 0 5px rgba(255, 183, 3, 0.3); }
         .lbl-bold { font-weight: 700; color: #aaa; }
         
         .price-column { 
@@ -908,20 +908,20 @@
             content: '';
             flex: 1;
         }
-        .price-block { display: flex; flex-direction: column; align-items: center; gap: 5px; }
-        .price-wrapper { display: flex; align-items: baseline; font-size: 19px; color: #fff; font-weight: 700; line-height: 1; text-shadow: 0 0 5px rgba(255, 183, 3, 0.2); }
-        .price-label-text { font-size: 7px; color: #a00028; text-transform: uppercase; font-weight: 800; letter-spacing: 0.03em; line-height: 1; -webkit-text-stroke: 1.5px #ffffff; paint-order: stroke fill; text-shadow: -0.5px -0.5px 0 #ffffff, 0.5px -0.5px 0 #ffffff, -0.5px 0.5px 0 #ffffff, 0.5px 0.5px 0 #ffffff; }
+        .price-block { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+        .price-wrapper { display: flex; align-items: baseline; font-size: clamp(13px, 18px, 22px); color: #fff; font-weight: 700; line-height: 1; text-shadow: 0 0 5px rgba(255, 183, 3, 0.2); }
+        .price-label-text { font-size: clamp(7px, 7px, 10px); color: #a00028; text-transform: uppercase; font-weight: 800; letter-spacing: 0.03em; line-height: 1; -webkit-text-stroke: 1.5px #ffffff; paint-order: stroke fill; text-shadow: -0.5px -0.5px 0 #ffffff, 0.5px -0.5px 0 #ffffff, -0.5px 0.5px 0 #ffffff, 0.5px 0.5px 0 #ffffff; }
         .glass-select { 
             background: transparent; color: #777; border: none; font-family: inherit; 
-            font-size: 5px; font-weight: 700; cursor: pointer; appearance: none; 
+            font-size: clamp(6px, 5px, 9px); font-weight: 700; cursor: pointer; appearance: none; 
             outline: none; padding: 0; text-align: center; text-transform: uppercase; line-height: 1;
         }
         .glass-select option { background: #111; color: white; }
-        #custom-footer { width: 96%; margin: auto 0 4px 0; padding: 4px 8px; font-size: 22px; color: white; text-align: center; border: 1px dashed transparent; border-radius: 10px; min-height: 25px; font-weight: 700; text-shadow: 0 0 10px rgba(255,183,3,0.3); box-sizing: border-box; position: relative; z-index: 6; }
+        #custom-footer { width: 96%; flex-shrink: 0; margin: 0 0 clamp(4px, 6px, 10px) 0; padding: clamp(2px, 3px, 6px) 8px; font-size: clamp(13px, 21px, 24px); color: white; text-align: center; border: 1px dashed transparent; border-radius: 10px; font-weight: 700; text-shadow: 0 0 10px rgba(255,183,3,0.3); box-sizing: border-box; position: relative; z-index: 6; }
         
-        #admin-menu-wrapper { position: fixed; bottom: 20px; left: 20px; top: auto; display: none; flex-direction: column-reverse; align-items: flex-start; gap: 8px; z-index: 1000; }
-        body.edit-mode #admin-menu-wrapper { display: flex; }
-        .btn-main-menu { background: #1a1a1a; color: #fff; border: 1px solid #444; padding: 6px 12px; border-radius: 8px; cursor: pointer; font-family: inherit; font-size: 11px; font-weight: 600; transition: 0.2s; box-shadow: 0 4px 15px rgba(0,0,0,0.5); }
+        #admin-menu-wrapper { position: fixed; bottom: 14px; left: 16px; top: auto; display: flex; flex-direction: column-reverse; align-items: flex-start; gap: 8px; z-index: 1000; opacity: 0.45; transition: opacity 0.2s; }
+        #admin-menu-wrapper:hover, body.edit-mode #admin-menu-wrapper { opacity: 1; }
+        .btn-main-menu { background: #1a1a1a; color: #fff; border: 1px solid #444; padding: 6px 12px; border-radius: 8px; cursor: pointer; font-family: inherit; font-size: clamp(11px, 12px, 15px); font-weight: 600; transition: 0.2s; box-shadow: 0 4px 15px rgba(0,0,0,0.5); }
         .btn-main-menu:hover { background: #2a2a2a; border-color: #666; }
         .btn-main-menu.active { background: var(--accent-color); border-color: #fff; box-shadow: 0 0 15px rgba(128, 0, 32, 0.8); }
         
@@ -1305,11 +1305,11 @@
             #logo-img { max-height: 60px; }
             #columns-container { 
                 flex-direction: column; width: 94%; margin: 20px auto; 
-                overflow: visible; display: flex; flex-grow: 0;
+                overflow: visible; display: flex; flex: none;
             }
-            .column { width: 100%; }
+            .column { width: 100%; height: auto; gap: 0; }
             
-            .tap-item { margin-bottom: 15px; }
+            .tap-item { flex: none; margin-bottom: 15px; }
             
             .circled-number { 
                 width: 40px; height: 40px; font-size: 20px; margin-right: 12px; flex-shrink: 0; 
@@ -1353,7 +1353,7 @@
             .modal-content-box { width: 90vw !important; height: 819px !important; padding: 20px !important; }
             .logo-grid { grid-template-columns: repeat(2, 1fr); }
             
-            #admin-menu-wrapper { bottom: 15px; left: 15px; }
+            #admin-menu-wrapper { bottom: 15px; left: 15px; opacity: 0.85; }
         }
     </style>
 </head>
