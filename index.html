@@ -3,7 +3,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>ValhallaDEC Tap</title>
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
-    <style data-stitch-css-vh="a25fdb6d109d1326===
+    <style data-stitch-css-vh="f2389c391f2b09df===
         :root { 
             --accent-color: #800020;
             --led-glow: #ffb703;
@@ -133,7 +133,7 @@
         
         #columns-container { 
             display: flex; width: 96%; flex: 1 1 0; min-height: 0; justify-content: space-between; 
-            margin-top: clamp(6px, 1.2vh, 18px); margin-bottom: clamp(4px, 0.6vh, 10px); overflow: visible; position: relative; z-index: 6;
+            margin-top: clamp(28px, 3.8vh, 42px); margin-bottom: clamp(4px, 0.6vh, 10px); overflow: visible; position: relative; z-index: 6;
         }
         .column { width: 49%; height: 100%; display: flex; flex-direction: column; gap: clamp(4px, 0.6vh, 10px); min-height: 0; }
         
@@ -243,16 +243,16 @@
         .glass-select option { background: #111; color: white; }
         #custom-footer { width: 96%; flex-shrink: 0; margin: 0 0 clamp(4px, 0.6vh, 10px) 0; padding: clamp(2px, 0.3vh, 6px) 0.8vh; font-size: clamp(13px, 2.1vh, 24px); color: white; text-align: center; border: 1px dashed transparent; border-radius: 1vh; font-weight: 700; text-shadow: 0 0 10px rgba(255,183,3,0.3); box-sizing: border-box; position: relative; z-index: 6; }
         
-        #admin-menu-wrapper { position: fixed; bottom: 1.4vh; left: 1.6vh; top: auto; display: flex; flex-direction: column-reverse; align-items: flex-start; gap: 8px; z-index: 1000; opacity: 0.45; transition: opacity 0.2s; }
+        #admin-menu-wrapper { position: fixed; top: calc(clamp(54px, 11vh, 105px) + 1.1vh); left: 2%; bottom: auto; display: flex; flex-direction: column; align-items: flex-start; gap: 6px; z-index: 1000; opacity: 0.6; transition: opacity 0.2s; }
         #admin-menu-wrapper:hover, body.edit-mode #admin-menu-wrapper { opacity: 1; }
-        .btn-main-menu { background: #1a1a1a; color: #fff; border: 1px solid #444; padding: 6px 12px; border-radius: 8px; cursor: pointer; font-family: inherit; font-size: clamp(11px, 1.2vh, 15px); font-weight: 600; transition: 0.2s; box-shadow: 0 4px 15px rgba(0,0,0,0.5); }
+        .btn-main-menu { background: #1a1a1a; color: #fff; border: 1px solid #444; padding: 4px 10px; border-radius: 6px; cursor: pointer; font-family: inherit; font-size: clamp(10px, 1.15vh, 13px); font-weight: 600; transition: 0.2s; box-shadow: 0 4px 15px rgba(0,0,0,0.5); }
         .btn-main-menu:hover { background: #2a2a2a; border-color: #666; }
         .btn-main-menu.active { background: var(--accent-color); border-color: #fff; box-shadow: 0 0 15px rgba(128, 0, 32, 0.8); }
         
         #admin-actions-list { 
             display: none; flex-direction: column; gap: 6px; background: rgba(20,20,20,0.95); 
             padding: 10px; border-radius: 8px; border: 1px solid #333; backdrop-filter: blur(5px); 
-            box-shadow: 0 8px 25px rgba(0,0,0,0.7); position: absolute; bottom: 110%; top: auto; left: 0; 
+            box-shadow: 0 8px 25px rgba(0,0,0,0.7); position: absolute; top: calc(100% + 6px); bottom: auto; left: 0; 
         }
         #admin-actions-list.show { display: flex; }
         .btn-control { background: #222; color: #aaa; border: 1px solid #444; padding: 8px 14px; border-radius: 4px; cursor: pointer; font-family: inherit; font-size: 1.3vh; transition: 0.15s; min-width: 200px; text-align: left; display: flex; align-items: center; gap: 8px; }
@@ -677,7 +677,8 @@
             .modal-content-box { width: 90vw !important; height: 80vh !important; padding: 20px !important; }
             .logo-grid { grid-template-columns: repeat(2, 1fr); }
             
-            #admin-menu-wrapper { bottom: 15px; left: 15px; opacity: 0.85; }
+            #admin-menu-wrapper { top: auto; bottom: 15px; left: 15px; flex-direction: column-reverse; opacity: 0.85; }
+            #admin-actions-list { top: auto; bottom: 110%; }
         }
     ">
         :root { 
@@ -809,7 +810,7 @@
         
         #columns-container { 
             display: flex; width: 96%; flex: 1 1 0; min-height: 0; justify-content: space-between; 
-            margin-top: clamp(6px, 12px, 18px); margin-bottom: clamp(4px, 6px, 10px); overflow: visible; position: relative; z-index: 6;
+            margin-top: clamp(28px, 38px, 42px); margin-bottom: clamp(4px, 6px, 10px); overflow: visible; position: relative; z-index: 6;
         }
         .column { width: 49%; height: 100%; display: flex; flex-direction: column; gap: clamp(4px, 6px, 10px); min-height: 0; }
         
@@ -919,16 +920,16 @@
         .glass-select option { background: #111; color: white; }
         #custom-footer { width: 96%; flex-shrink: 0; margin: 0 0 clamp(4px, 6px, 10px) 0; padding: clamp(2px, 3px, 6px) 8px; font-size: clamp(13px, 21px, 24px); color: white; text-align: center; border: 1px dashed transparent; border-radius: 10px; font-weight: 700; text-shadow: 0 0 10px rgba(255,183,3,0.3); box-sizing: border-box; position: relative; z-index: 6; }
         
-        #admin-menu-wrapper { position: fixed; bottom: 14px; left: 16px; top: auto; display: flex; flex-direction: column-reverse; align-items: flex-start; gap: 8px; z-index: 1000; opacity: 0.45; transition: opacity 0.2s; }
+        #admin-menu-wrapper { position: fixed; top: calc(clamp(54px, 112px, 105px) + 11px); left: 2%; bottom: auto; display: flex; flex-direction: column; align-items: flex-start; gap: 6px; z-index: 1000; opacity: 0.6; transition: opacity 0.2s; }
         #admin-menu-wrapper:hover, body.edit-mode #admin-menu-wrapper { opacity: 1; }
-        .btn-main-menu { background: #1a1a1a; color: #fff; border: 1px solid #444; padding: 6px 12px; border-radius: 8px; cursor: pointer; font-family: inherit; font-size: clamp(11px, 12px, 15px); font-weight: 600; transition: 0.2s; box-shadow: 0 4px 15px rgba(0,0,0,0.5); }
+        .btn-main-menu { background: #1a1a1a; color: #fff; border: 1px solid #444; padding: 4px 10px; border-radius: 6px; cursor: pointer; font-family: inherit; font-size: clamp(10px, 11px, 13px); font-weight: 600; transition: 0.2s; box-shadow: 0 4px 15px rgba(0,0,0,0.5); }
         .btn-main-menu:hover { background: #2a2a2a; border-color: #666; }
         .btn-main-menu.active { background: var(--accent-color); border-color: #fff; box-shadow: 0 0 15px rgba(128, 0, 32, 0.8); }
         
         #admin-actions-list { 
             display: none; flex-direction: column; gap: 6px; background: rgba(20,20,20,0.95); 
             padding: 10px; border-radius: 8px; border: 1px solid #333; backdrop-filter: blur(5px); 
-            box-shadow: 0 8px 25px rgba(0,0,0,0.7); position: absolute; bottom: 110%; top: auto; left: 0; 
+            box-shadow: 0 8px 25px rgba(0,0,0,0.7); position: absolute; top: calc(100% + 6px); bottom: auto; left: 0; 
         }
         #admin-actions-list.show { display: flex; }
         .btn-control { background: #222; color: #aaa; border: 1px solid #444; padding: 8px 14px; border-radius: 4px; cursor: pointer; font-family: inherit; font-size: 13px; transition: 0.15s; min-width: 200px; text-align: left; display: flex; align-items: center; gap: 8px; }
@@ -1353,7 +1354,8 @@
             .modal-content-box { width: 90vw !important; height: 819px !important; padding: 20px !important; }
             .logo-grid { grid-template-columns: repeat(2, 1fr); }
             
-            #admin-menu-wrapper { bottom: 15px; left: 15px; opacity: 0.85; }
+            #admin-menu-wrapper { top: auto; bottom: 15px; left: 15px; flex-direction: column-reverse; opacity: 0.85; }
+            #admin-actions-list { top: auto; bottom: 110%; }
         }
     </style>
 </head>
