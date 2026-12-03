@@ -2,22 +2,36 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>ValhallaDEC Tap</title>
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
-    <style data-stitch-css-vh="509eb60b94f43ecd===
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
         :root { 
             --accent-color: #800020;
             --led-glow: #ffb703;
             --muted-gold: #a67c00;
-            --gray-text: #999; 
+            --gray-text: #999;
+            --u: 1vh;
+        }
+
+        html {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
         }
         
         body { 
+            position: fixed;
+            inset: 0;
             margin: 0; padding: 0; 
+            width: 100%;
+            height: 100%;
             background: linear-gradient(to top, #2a2a2a 0%, #111111 40%, #050505 100%); 
             color: white; 
-            font-family: &#39;Montserrat&#39;, sans-serif; font-weight: 600; 
+            font-family: 'Montserrat', sans-serif; font-weight: 600; 
             display: flex; flex-direction: column; align-items: center; 
-            overflow: hidden; height: 100vh; height: 100dvh; 
+            overflow: hidden;
+            box-sizing: border-box;
             -webkit-font-smoothing: antialiased;
             -moz-osx-font-smoothing: grayscale;
             text-rendering: optimizeLegibility;
@@ -27,10 +41,10 @@
         
         header { 
             display: flex; justify-content: space-between; align-items: center; 
-            width: 96%; height: clamp(54px, 11vh, 105px); flex-shrink: 0; position: relative; margin-top: 0.8vh; 
+            width: 96%; height: calc(var(--u) * 9.5); flex-shrink: 0; position: relative; margin-top: calc(var(--u) * 0.5); 
             border-bottom: 1px solid rgba(166, 124, 0, 0.3); 
             box-shadow: 0 5px 15px -5px rgba(166, 124, 0, 0.2);
-            padding-bottom: 0.8vh; 
+            padding-bottom: calc(var(--u) * 0.5); 
             box-sizing: border-box;
             z-index: 10;
         }
@@ -38,23 +52,23 @@
             width: 25%; display: flex; align-items: center; justify-content: flex-start; z-index: 10; cursor: default; 
             transition: opacity 0.2s; position: relative;
         }
-        #rune-symbol { font-size: 4vh; color: var(--led-glow); margin-right: 1.5vh; text-shadow: 0 0 12px rgba(255, 183, 3, 0.7); font-weight: normal; }
-        #rune-info { display: flex; flex-direction: column; text-align: left; justify-content: center; }
-        #rune-label { font-size: 1vh; color: var(--gray-text); text-transform: uppercase; margin-bottom: 0.2vh; font-weight: 600; letter-spacing: 0.05em; }
-        #rune-name { font-size: 1.8vh; font-weight: 700; color: #fff; text-transform: uppercase; letter-spacing: 0.1em; text-shadow: 0 0 5px rgba(255,255,255,0.3); }
-        #rune-meaning { font-size: 1.1vh; color: #ddd; max-width: 22vh; line-height: 1.2; font-weight: 500; }
+        #rune-symbol { font-size: calc(var(--u) * 3.6); color: var(--led-glow); margin-right: calc(var(--u) * 1.2); text-shadow: 0 0 12px rgba(255, 183, 3, 0.7); font-weight: normal; line-height: 1; }
+        #rune-info { display: flex; flex-direction: column; text-align: left; justify-content: center; min-width: 0; }
+        #rune-label { font-size: calc(var(--u) * 0.9); color: var(--gray-text); text-transform: uppercase; margin-bottom: calc(var(--u) * 0.15); font-weight: 600; letter-spacing: 0.05em; }
+        #rune-name { font-size: calc(var(--u) * 1.65); font-weight: 700; color: #fff; text-transform: uppercase; letter-spacing: 0.1em; text-shadow: 0 0 5px rgba(255,255,255,0.3); }
+        #rune-meaning { font-size: calc(var(--u) * 1.0); color: #ddd; max-width: calc(var(--u) * 24); line-height: 1.15; font-weight: 500; }
         
         .logo { 
-            width: 25%; text-align: right; z-index: 10; display: flex; 
+            width: 25%; height: 100%; text-align: right; z-index: 10; display: flex; 
             justify-content: flex-end; align-items: center; cursor: pointer; transition: opacity 0.2s; 
         }
         .logo:hover { opacity: 0.8; }
-        #logo-text { font-weight: 700; font-size: 2.5vh; color: var(--accent-color); text-transform: uppercase; text-shadow: 0 0 10px rgba(128, 0, 32, 0.5); }
-        #logo-img { max-height: 10vh; max-width: 100%; object-fit: contain; display: none; }
+        #logo-text { font-weight: 700; font-size: calc(var(--u) * 2.4); color: var(--accent-color); text-transform: uppercase; text-shadow: 0 0 10px rgba(128, 0, 32, 0.5); }
+        #logo-img { max-height: calc(var(--u) * 8.4); max-width: 100%; object-fit: contain; display: none; }
         
         .main-title { 
             position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); 
-            text-transform: uppercase; font-size: 3.5vh; letter-spacing: 0.1em; 
+            text-transform: uppercase; font-size: calc(var(--u) * 3.2); letter-spacing: 0.1em; 
             font-weight: 700; text-align: center; white-space: nowrap; margin: 0; 
             cursor: pointer; user-select: none; z-index: 20; 
             color: #fffdf5;
@@ -96,8 +110,8 @@
             68% { opacity: 0.12; }
         }
         @keyframes letter-dangling {
-            0%   { transform: rotate(33deg) translate3d(0, 0.4vh, 0); }
-            100% { transform: rotate(43deg) translate3d(0, 0.4vh, 0); }
+            0%   { transform: rotate(33deg) translate3d(0, calc(var(--u) * 0.4), 0); }
+            100% { transform: rotate(43deg) translate3d(0, calc(var(--u) * 0.4), 0); }
         }
         @keyframes neon-sign-hum {
             0%, 100% { opacity: 0.9; }
@@ -133,34 +147,52 @@
         
         #columns-container { 
             display: flex; width: 96%; flex: 1 1 0; min-height: 0; justify-content: space-between; 
-            margin-top: clamp(6px, 1.2vh, 18px); margin-bottom: clamp(4px, 0.6vh, 10px); overflow: visible; position: relative; z-index: 6;
+            margin-top: calc(var(--u) * 0.7); margin-bottom: calc(var(--u) * 0.5); overflow: hidden; position: relative; z-index: 6;
         }
         body.edit-mode #columns-container {
-            margin-top: clamp(28px, 3.8vh, 42px);
+            margin-top: calc(var(--u) * 3.6);
+            overflow: visible;
         }
-        .column { width: 49%; height: 100%; display: flex; flex-direction: column; gap: clamp(4px, 0.6vh, 10px); min-height: 0; }
+        .column {
+            width: 49%;
+            height: 100%;
+            display: grid;
+            grid-template-rows: repeat(7, minmax(0, 1fr));
+            gap: calc(var(--u) * 0.65);
+            min-height: 0;
+            min-width: 0;
+        }
         
-        .tap-item { position: relative; display: flex; align-items: center; flex: 0 1 calc((100% - 6 * clamp(4px, 0.6vh, 10px)) / 7); min-height: 0; margin-bottom: 0; transition: opacity 0.2s; }
+        .tap-item {
+            position: relative;
+            display: flex;
+            align-items: center;
+            height: 100%;
+            min-height: 0;
+            min-width: 0;
+            margin-bottom: 0;
+            transition: opacity 0.2s;
+        }
         .tap-item.dragging { opacity: 0.4; z-index: 50; }
         .tap-item.drag-over .tap-content { border-top: 3px solid var(--led-glow); box-shadow: 0 -5px 15px rgba(255, 183, 3, 0.3); }
         
         .circled-number { 
             position: relative;
             display: flex; align-items: center; justify-content: center; 
-            width: 5vh; height: 5vh; border-radius: 50%; 
+            width: calc(var(--u) * 4.8); height: calc(var(--u) * 4.8); border-radius: 50%; 
             background: rgba(140, 115, 53, 0.15); border: 2px solid #8c7335; 
-            color: #bfa872; font-size: clamp(14px, 2.4vh, 28px); font-weight: 700; margin-right: 1.5vh; flex-shrink: 0; 
+            color: #bfa872; font-size: calc(var(--u) * 2.2); font-weight: 700; margin-right: calc(var(--u) * 1.2); flex-shrink: 0; 
             overflow: visible;
             text-shadow: 0 0 6px rgba(255, 220, 140, 0.45), 0 0 12px rgba(191, 168, 114, 0.45);
         }
         
         .tap-content { 
             position: relative; display: flex; justify-content: space-between; align-items: center; 
-            background: rgba(20, 20, 20, 0.95); border: 1px solid rgba(140, 115, 53, 0.25); border-radius: 1.2vh; 
-            padding: clamp(3px, 0.4vh, 8px) clamp(10px, 1.4vh, 22px); height: 100%; min-height: 0; box-sizing: border-box; flex-grow: 1; 
-            transition: border 0.2s, transform 0.2s; box-shadow: 0 6px 15px rgba(0,0,0,0.9); overflow: visible;
-            transform: translateY(-1px);
+            background: rgba(20, 20, 20, 0.95); border: 1px solid rgba(140, 115, 53, 0.25); border-radius: calc(var(--u) * 1.0); 
+            padding: calc(var(--u) * 0.3) calc(var(--u) * 1.2); height: 100%; min-height: 0; min-width: 0; box-sizing: border-box; flex: 1 1 0; 
+            transition: border 0.2s, transform 0.2s; box-shadow: 0 6px 15px rgba(0,0,0,0.9); overflow: hidden;
         }
+        body.edit-mode .tap-content { overflow: visible; }
 
         /* Логотип пивоварни на фоне плашки в стиле liquid glass (во всех темах) */
         .tap-logo-bg {
@@ -169,15 +201,15 @@
         .brewery-logo-bg {
             position: absolute; left: 0; top: 0; width: 32%; height: 100%;
             object-fit: contain; object-position: left center;
-            padding: 0.4vh 0 0.4vh 1vh; box-sizing: border-box;
+            padding: calc(var(--u) * 0.4) 0 calc(var(--u) * 0.4) calc(var(--u) * 1); box-sizing: border-box;
             filter: blur(3.5px) saturate(1.25); opacity: 0.46;
             -webkit-mask-image: linear-gradient(90deg, rgba(0,0,0,0.96) 0%, rgba(0,0,0,0.72) 55%, rgba(0,0,0,0) 100%);
             mask-image: linear-gradient(90deg, rgba(0,0,0,0.96) 0%, rgba(0,0,0,0.72) 55%, rgba(0,0,0,0) 100%);
         }
         
-        .tap-menu-container { position: absolute; top: 0.5vh; right: 0.8vh; z-index: 35; display: none; }
+        .tap-menu-container { position: absolute; top: calc(var(--u) * 0.4); right: calc(var(--u) * 0.7); z-index: 35; display: none; }
         body.edit-mode .tap-menu-container { display: block; }
-        .tap-menu-btn { color: #555; font-size: 2.8vh; cursor: pointer; transition: color 0.2s; line-height: 1; padding: 0 5px; user-select: none; }
+        .tap-menu-btn { color: #555; font-size: calc(var(--u) * 2.5); cursor: pointer; transition: color 0.2s; line-height: 1; padding: 0 5px; user-select: none; }
         .tap-menu-btn:hover { color: #fff; }
         .tap-context-menu { 
             position: absolute; top: calc(100% + 5px); right: 0; background: #1a1a1a; 
@@ -186,69 +218,74 @@
             z-index: 1000; overflow: hidden; 
         }
         .tap-context-menu.show { display: flex; }
-        .tap-context-menu button { background: transparent; border: none; color: #eee; padding: 10px 12px; text-align: left; cursor: pointer; font-family: inherit; font-size: 1.3vh; transition: background 0.2s; white-space: nowrap; }
+        .tap-context-menu button { background: transparent; border: none; color: #eee; padding: 10px 12px; text-align: left; cursor: pointer; font-family: inherit; font-size: calc(var(--u) * 1.3); transition: background 0.2s; white-space: nowrap; }
         .tap-context-menu button:hover { background: #333; }
         .btn-menu-danger { color: #ffadad !important; border-top: 1px solid #333 !important; }
         
         .stop-overlay { 
             position: absolute; top: 0; left: 0; width: 100%; height: 100%; 
             display: flex; align-items: center; justify-content: center; 
-            background: rgba(0,0,0,0.65); z-index: 10; pointer-events: none; border-radius: 1vh; 
+            background: rgba(0,0,0,0.65); z-index: 10; pointer-events: none; border-radius: calc(var(--u) * 1); 
         }
-        .stop-text { color: #fff; font-size: 2.2vh; font-weight: 800; letter-spacing: 0.1em; text-align: center; text-transform: uppercase; text-shadow: 0 2px 4px rgba(0,0,0,0.5); }
+        .stop-text { color: #fff; font-size: calc(var(--u) * 2.1); font-weight: 800; letter-spacing: 0.1em; text-align: center; text-transform: uppercase; text-shadow: 0 2px 4px rgba(0,0,0,0.5); }
         .blurred-content { opacity: 0.2; pointer-events: none; }
         
-        .beer-info { position: relative; z-index: 2; display: flex; flex-direction: row; width: 68%; align-items: center; height: 100%; overflow: hidden; }
+        .beer-info { position: relative; z-index: 2; display: flex; flex-direction: row; flex: 1 1 0; min-width: 0; padding-right: calc(var(--u) * 0.8); align-items: center; height: 100%; overflow: hidden; }
         
         .brewery-logo-wrapper { 
-            position: relative; width: 7.5vh; height: 7.5vh; margin-right: 1.5vh; 
+            position: relative; width: calc(var(--u) * 7.0); height: calc(var(--u) * 7.0); margin-right: calc(var(--u) * 1.2); 
             flex-shrink: 0; display: none; flex-direction: column; align-items: center; justify-content: center; 
         }
         body.edit-mode .brewery-logo-wrapper { display: flex; }
         
         .brewery-logo-select { 
-            position: relative; width: 9.5vh; font-size: 1.1vh; padding: 0.3vh; 
+            position: relative; width: calc(var(--u) * 9.0); font-size: calc(var(--u) * 1.1); padding: calc(var(--u) * 0.25); 
             display: none; background: #111; color: #fff; border: 1px solid #444; border-radius: 2px; 
         }
         body.edit-mode .brewery-logo-select { display: block; }
         
-        .text-col { display: flex; flex-direction: column; flex-grow: 1; justify-content: center; height: 100%; min-width: 0; }
+        .text-col { display: flex; flex-direction: column; flex: 1 1 0; justify-content: center; height: 100%; min-width: 0; overflow: hidden; }
         .editable-input { background: transparent; border: none; font-family: inherit; width: 100%; outline: none; padding: 0; margin: 0; }
         .editable-input[readonly] { cursor: default; pointer-events: none; }
         
-        .name-input { font-size: clamp(13px, 2.2vh, 26px); color: #fff; line-height: 1.1; font-weight: 700; margin-bottom: 0.25vh; text-transform: uppercase; letter-spacing: 0.01em; white-space: normal; overflow: hidden; }
-        .style-input { font-size: clamp(10px, 1.45vh, 17px); color: #a0a0a0; font-weight: 600; margin-bottom: 0.35vh; white-space: normal; line-height: 1.15; word-break: break-word; overflow: hidden; }
+        .name-input { font-size: calc(var(--u) * 1.95); color: #fff; line-height: 1.08; font-weight: 700; margin-bottom: calc(var(--u) * 0.2); text-transform: uppercase; letter-spacing: 0.01em; white-space: normal; overflow: hidden; }
+        body:not(.edit-mode) .name-input { white-space: nowrap; text-overflow: ellipsis; }
+        .style-input { font-size: calc(var(--u) * 1.3); color: #a0a0a0; font-weight: 600; margin-bottom: calc(var(--u) * 0.25); white-space: normal; line-height: 1.12; word-break: break-word; overflow: hidden; }
+        body:not(.edit-mode) .style-input { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
         .style-input:empty:before { content: attr(placeholder); color: #777; pointer-events: none; }
-        .beer-details-row { display: flex; align-items: center; font-size: clamp(10px, 1.3vh, 15px); color: #666; gap: 0.6vh; font-weight: 500; }
-        .brewery-input { font-size: clamp(10px, 1.4vh, 16px); color: #ccc; font-weight: 600; min-width: 10vh; max-width: 20vh; overflow: hidden; text-overflow: ellipsis; }
-        .val-highlight { font-size: clamp(11px, 1.5vh, 17px); color: #fff; font-weight: 700; text-shadow: 0 0 5px rgba(255, 183, 3, 0.3); }
+        .beer-details-row { display: flex; align-items: center; flex-wrap: nowrap; white-space: nowrap; font-size: calc(var(--u) * 1.2); color: #666; gap: calc(var(--u) * 0.5); font-weight: 500; overflow: hidden; line-height: 1.1; }
+        .brewery-input { font-size: calc(var(--u) * 1.3); color: #ccc; font-weight: 600; min-width: calc(var(--u) * 5); max-width: calc(var(--u) * 18); flex: 0 1 auto; overflow: hidden; text-overflow: ellipsis; }
+        .val-highlight { font-size: calc(var(--u) * 1.35); color: #fff; font-weight: 700; text-shadow: 0 0 5px rgba(255, 183, 3, 0.3); }
         .lbl-bold { font-weight: 700; color: #aaa; }
         
         .price-column { 
             position: relative; z-index: 2;
             display: flex; flex-direction: column; align-items: center; justify-content: center; 
-            width: 26%; min-width: 90px; text-align: center; border-left: 1px solid rgba(255,255,255,0.08); 
-            height: 100%; flex-shrink: 0; box-sizing: border-box; 
+            width: 26%; min-width: calc(var(--u) * 9); text-align: center; border-left: 1px solid rgba(255,255,255,0.08); 
+            height: 100%; flex-shrink: 0; box-sizing: border-box; overflow: hidden;
         }
         .price-column::before,
         .price-column::after {
-            content: &#39;&#39;;
+            content: '';
             flex: 1;
         }
-        .price-block { display: flex; flex-direction: column; align-items: center; gap: 0.4vh; }
-        .price-wrapper { display: flex; align-items: baseline; font-size: clamp(13px, 1.85vh, 22px); color: #fff; font-weight: 700; line-height: 1; text-shadow: 0 0 5px rgba(255, 183, 3, 0.2); }
-        .price-label-text { font-size: clamp(7px, 0.75vh, 10px); color: #a00028; text-transform: uppercase; font-weight: 800; letter-spacing: 0.03em; line-height: 1; -webkit-text-stroke: 1.5px #ffffff; paint-order: stroke fill; text-shadow: -0.5px -0.5px 0 #ffffff, 0.5px -0.5px 0 #ffffff, -0.5px 0.5px 0 #ffffff, 0.5px 0.5px 0 #ffffff; }
+        .price-block { display: flex; flex-direction: column; align-items: center; gap: calc(var(--u) * 0.25); }
+        .price-wrapper { display: flex; align-items: baseline; font-size: calc(var(--u) * 1.75); color: #fff; font-weight: 700; line-height: 1; text-shadow: 0 0 5px rgba(255, 183, 3, 0.2); }
+        .price-label-text { font-size: calc(var(--u) * 0.78); color: #a00028; text-transform: uppercase; font-weight: 800; letter-spacing: 0.03em; line-height: 1; -webkit-text-stroke: calc(var(--u) * 0.13) #ffffff; paint-order: stroke fill; text-shadow: -0.5px -0.5px 0 #ffffff, 0.5px -0.5px 0 #ffffff, -0.5px 0.5px 0 #ffffff, 0.5px 0.5px 0 #ffffff; }
         .glass-select { 
-            background: transparent; color: #777; border: none; font-family: inherit; 
-            font-size: clamp(6px, 0.55vh, 9px); font-weight: 700; cursor: pointer; appearance: none; 
-            outline: none; padding: 0; text-align: center; text-transform: uppercase; line-height: 1;
+            background: transparent; color: #777; border: 0; font-family: inherit; 
+            font-size: calc(var(--u) * 0.75); font-weight: 700; cursor: pointer;
+            -webkit-appearance: none; appearance: none;
+            outline: none; padding: 0; margin: 0; height: auto; min-height: 0;
+            text-align: center; text-transform: uppercase; line-height: 1;
         }
         .glass-select option { background: #111; color: white; }
-        #custom-footer { width: 96%; flex-shrink: 0; margin: 0 0 clamp(4px, 0.6vh, 10px) 0; padding: clamp(2px, 0.3vh, 6px) 0.8vh; font-size: clamp(13px, 2.1vh, 24px); color: white; text-align: center; border: 1px dashed transparent; border-radius: 1vh; font-weight: 700; text-shadow: 0 0 10px rgba(255,183,3,0.3); box-sizing: border-box; position: relative; z-index: 6; }
+        #custom-footer { width: 96%; flex-shrink: 0; margin: 0 0 calc(var(--u) * 0.45) 0; padding: calc(var(--u) * 0.25) calc(var(--u) * 0.8); font-size: calc(var(--u) * 1.9); line-height: 1.15; color: white; text-align: center; border: 1px dashed transparent; border-radius: calc(var(--u) * 0.8); font-weight: 700; text-shadow: 0 0 10px rgba(255,183,3,0.3); box-sizing: border-box; position: relative; z-index: 6; }
+        body:not(.edit-mode) #custom-footer { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
         
-        #admin-menu-wrapper { position: fixed; top: calc(clamp(54px, 11vh, 105px) + 1.1vh); left: 2%; bottom: auto; display: none; flex-direction: column; align-items: flex-start; gap: 6px; z-index: 1000; }
+        #admin-menu-wrapper { position: fixed; top: calc(var(--u) * 10.5); left: 2%; bottom: auto; display: none; flex-direction: column; align-items: flex-start; gap: 6px; z-index: 1000; }
         body.edit-mode #admin-menu-wrapper { display: flex; }
-        .btn-main-menu { background: #1a1a1a; color: #fff; border: 1px solid #444; padding: 4px 10px; border-radius: 6px; cursor: pointer; font-family: inherit; font-size: clamp(10px, 1.15vh, 13px); font-weight: 600; transition: 0.2s; box-shadow: 0 4px 15px rgba(0,0,0,0.5); }
+        .btn-main-menu { background: #1a1a1a; color: #fff; border: 1px solid #444; padding: 4px 10px; border-radius: 6px; cursor: pointer; font-family: inherit; font-size: 12px; font-weight: 600; transition: 0.2s; box-shadow: 0 4px 15px rgba(0,0,0,0.5); }
         .btn-main-menu:hover { background: #2a2a2a; border-color: #666; }
         .btn-main-menu.active { background: var(--accent-color); border-color: #fff; box-shadow: 0 0 15px rgba(128, 0, 32, 0.8); }
         
@@ -258,7 +295,7 @@
             box-shadow: 0 8px 25px rgba(0,0,0,0.7); position: absolute; top: calc(100% + 6px); bottom: auto; left: 0; 
         }
         #admin-actions-list.show { display: flex; }
-        .btn-control { background: #222; color: #aaa; border: 1px solid #444; padding: 8px 14px; border-radius: 4px; cursor: pointer; font-family: inherit; font-size: 1.3vh; transition: 0.15s; min-width: 200px; text-align: left; display: flex; align-items: center; gap: 8px; }
+        .btn-control { background: #222; color: #aaa; border: 1px solid #444; padding: 8px 14px; border-radius: 4px; cursor: pointer; font-family: inherit; font-size: 13px; transition: 0.15s; min-width: 200px; text-align: left; display: flex; align-items: center; gap: 8px; }
         .btn-control:hover { background: #333; color: #fff; border-color: #666; }
         .btn-danger { color: #ffadad; border-color: #600; }
         .btn-danger:hover { background: #500; color: #fff; border-color: #a00; }
@@ -269,7 +306,7 @@
         #themes-submenu.show { display: flex; }
         .btn-theme-option {
             background: #1e1e1e; color: #bbb; border: 1px solid #333; padding: 6px 10px;
-            border-radius: 4px; cursor: pointer; font-family: inherit; font-size: 1.2vh;
+            border-radius: 4px; cursor: pointer; font-family: inherit; font-size: 12px;
             text-align: left; display: flex; justify-content: space-between; align-items: center;
             transition: 0.15s;
         }
@@ -279,12 +316,12 @@
         body.edit-mode .editable { border-bottom: 1px dashed #444; min-width: 20px; padding: 0 4px; }
         body.edit-mode .editable-input { border-bottom: 1px dashed #444; }
         body.edit-mode #custom-footer { border-color: rgba(255, 255, 255, 0.2); }
-        body.edit-mode .glass-select { border-bottom: 1px dashed #444; appearance: auto; }
+        body.edit-mode .glass-select { border-bottom: 1px dashed #444; -webkit-appearance: auto; appearance: auto; }
         body.edit-mode .editable:focus, body.edit-mode .editable-input:focus { outline: none; background: rgba(255,255,255,0.05); border-radius: 3px; }
         body.edit-mode .tap-item { cursor: grab; }
         
         #save-status { 
-            position: fixed; bottom: 3vh; right: 220px; font-size: 1.2vh; color: #444; 
+            position: fixed; bottom: calc(var(--u) * 3); right: 220px; font-size: 12px; color: #444; 
             background: rgba(255, 255, 255, 0.9); padding: 5px 10px; border-radius: 4px; 
             opacity: 0; transition: 0.5s; z-index: 90; display: none; font-weight: 700; 
             box-shadow: 0 2px 10px rgba(0,0,0,0.5); 
@@ -292,16 +329,16 @@
         body.edit-mode #save-status { display: block; }
         
         .admin-modal { pointer-events: auto !important; z-index: 1000; display: none; }
-        .modal-content-box { position: relative; background: #1a1a1a; border-radius: 1vh; border: 1px solid #444; }
-        .btn-close-x { position: absolute; top: 10px; right: 15px; background: none; border: none; color: #666; font-size: 4vh; cursor: pointer; transition: color 0.2s; z-index: 10; }
+        .modal-content-box { position: relative; background: #1a1a1a; border-radius: calc(var(--u) * 1); border: 1px solid #444; }
+        .btn-close-x { position: absolute; top: 10px; right: 15px; background: none; border: none; color: #666; font-size: calc(var(--u) * 4); cursor: pointer; transition: color 0.2s; z-index: 10; }
         .btn-close-x:hover { color: #fff; }
         .btn-trash { background: none; border: none; cursor: pointer; filter: grayscale(1); transition: 0.2s; }
         
-        .logo-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2.5vh; overflow-y: auto; align-content: start; }
-        .logo-grid-item { position: relative; background: #222; border-radius: 8px; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; overflow: hidden; padding: 1.5vh; box-sizing: border-box; height: 14vh; }
-        .logo-grid-item img { max-width: 100%; max-height: 8vh; object-fit: contain; }
-        .logo-grid-name { font-size: 1.3vh; color: #ccc; text-align: center; margin-top: 1vh; width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-weight: 600; }
-        .logo-grid-item .btn-trash { position: absolute; inset: 0; background: rgba(0,0,0,0.7); display: none; align-items: center; justify-content: center; font-size: 4vh; color: #fff; width: 100%; height: 100%; margin: 0; border-radius: 0; }
+        .logo-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: calc(var(--u) * 2.5); overflow-y: auto; align-content: start; }
+        .logo-grid-item { position: relative; background: #222; border-radius: 8px; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; overflow: hidden; padding: calc(var(--u) * 1.5); box-sizing: border-box; height: calc(var(--u) * 14); }
+        .logo-grid-item img { max-width: 100%; max-height: calc(var(--u) * 8); object-fit: contain; }
+        .logo-grid-name { font-size: calc(var(--u) * 1.3); color: #ccc; text-align: center; margin-top: calc(var(--u) * 1); width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-weight: 600; }
+        .logo-grid-item .btn-trash { position: absolute; inset: 0; background: rgba(0,0,0,0.7); display: none; align-items: center; justify-content: center; font-size: calc(var(--u) * 4); color: #fff; width: 100%; height: 100%; margin: 0; border-radius: 0; }
         .logo-grid-item:hover .btn-trash { display: flex; }
         .logo-grid-item .btn-trash:hover { background: rgba(0,0,0,0.9); transform: scale(1.1); filter: grayscale(0); }
 
@@ -321,8 +358,8 @@
             bottom: 0;
             left: 50%;
             transform: translateX(-50%);
-            width: 100vw;
-            height: 88vh;
+            width: 100%;
+            height: 88%;
         }
         body.theme-halloween .tap-content {
             background: rgba(14, 11, 10, 0.95);
@@ -355,19 +392,19 @@
             }
         }
         body.theme-halloween .circled-number {
-            width: 5.6vh;
-            height: 5.6vh;
-            margin-right: 1.2vh;
+            width: calc(var(--u) * 5.2);
+            height: calc(var(--u) * 5.2);
+            margin-right: calc(var(--u) * 1.1);
             border: none;
             border-radius: 0;
             background-color: transparent;
             box-shadow: none;
-            background-image: url(&#34;data:image/svg+xml,%3Csvg xmlns=&#39;http://www.w3.org/2000/svg&#39; viewBox=&#39;0 0 100 100&#39;%3E%3Cdefs%3E%3CradialGradient id=&#39;g&#39; cx=&#39;50%25&#39; cy=&#39;54%25&#39; r=&#39;50%25&#39;%3E%3Cstop offset=&#39;0%25&#39; stop-color=&#39;%23ff7b00&#39; stop-opacity=&#39;0.38&#39;/%3E%3Cstop offset=&#39;100%25&#39; stop-color=&#39;%23ff5500&#39; stop-opacity=&#39;0&#39;/%3E%3C/radialGradient%3E%3CradialGradient id=&#39;b&#39; cx=&#39;50%25&#39; cy=&#39;55%25&#39; r=&#39;48%25&#39;%3E%3Cstop offset=&#39;0%25&#39; stop-color=&#39;%23290d02&#39;/%3E%3Cstop offset=&#39;78%25&#39; stop-color=&#39;%23471703&#39;/%3E%3Cstop offset=&#39;100%25&#39; stop-color=&#39;%23782904&#39;/%3E%3C/radialGradient%3E%3C/defs%3E%3Ccircle cx=&#39;50&#39; cy=&#39;54&#39; r=&#39;49&#39; fill=&#39;url(%23g)&#39;/%3E%3Cpath d=&#39;M46,21 C44,11 53,6 60,9 C55,13 53,16 54,21 Z&#39; fill=&#39;%232e4a14&#39; stroke=&#39;%23ffb703&#39; stroke-width=&#39;2&#39; stroke-linejoin=&#39;round&#39;/%3E%3Cellipse cx=&#39;27&#39; cy=&#39;56&#39; rx=&#39;18&#39; ry=&#39;30&#39; fill=&#39;url(%23b)&#39; stroke=&#39;%23ff7b00&#39; stroke-width=&#39;2.4&#39;/%3E%3Cellipse cx=&#39;73&#39; cy=&#39;56&#39; rx=&#39;18&#39; ry=&#39;30&#39; fill=&#39;url(%23b)&#39; stroke=&#39;%23ff7b00&#39; stroke-width=&#39;2.4&#39;/%3E%3Cellipse cx=&#39;38&#39; cy=&#39;57&#39; rx=&#39;18&#39; ry=&#39;33&#39; fill=&#39;url(%23b)&#39; stroke=&#39;%23ff9500&#39; stroke-width=&#39;2.2&#39;/%3E%3Cellipse cx=&#39;62&#39; cy=&#39;57&#39; rx=&#39;18&#39; ry=&#39;33&#39; fill=&#39;url(%23b)&#39; stroke=&#39;%23ff9500&#39; stroke-width=&#39;2.2&#39;/%3E%3Cellipse cx=&#39;50&#39; cy=&#39;58&#39; rx=&#39;19&#39; ry=&#39;34&#39; fill=&#39;url(%23b)&#39; stroke=&#39;%23ffb703&#39; stroke-width=&#39;2.4&#39;/%3E%3C/svg%3E&#34;);
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3CradialGradient id='g' cx='50%25' cy='54%25' r='50%25'%3E%3Cstop offset='0%25' stop-color='%23ff7b00' stop-opacity='0.38'/%3E%3Cstop offset='100%25' stop-color='%23ff5500' stop-opacity='0'/%3E%3C/radialGradient%3E%3CradialGradient id='b' cx='50%25' cy='55%25' r='48%25'%3E%3Cstop offset='0%25' stop-color='%23290d02'/%3E%3Cstop offset='78%25' stop-color='%23471703'/%3E%3Cstop offset='100%25' stop-color='%23782904'/%3E%3C/radialGradient%3E%3C/defs%3E%3Ccircle cx='50' cy='54' r='49' fill='url(%23g)'/%3E%3Cpath d='M46,21 C44,11 53,6 60,9 C55,13 53,16 54,21 Z' fill='%232e4a14' stroke='%23ffb703' stroke-width='2' stroke-linejoin='round'/%3E%3Cellipse cx='27' cy='56' rx='18' ry='30' fill='url(%23b)' stroke='%23ff7b00' stroke-width='2.4'/%3E%3Cellipse cx='73' cy='56' rx='18' ry='30' fill='url(%23b)' stroke='%23ff7b00' stroke-width='2.4'/%3E%3Cellipse cx='38' cy='57' rx='18' ry='33' fill='url(%23b)' stroke='%23ff9500' stroke-width='2.2'/%3E%3Cellipse cx='62' cy='57' rx='18' ry='33' fill='url(%23b)' stroke='%23ff9500' stroke-width='2.2'/%3E%3Cellipse cx='50' cy='58' rx='19' ry='34' fill='url(%23b)' stroke='%23ffb703' stroke-width='2.4'/%3E%3C/svg%3E");
             background-size: contain;
             background-repeat: no-repeat;
             background-position: center;
             color: #fffdf5;
-            padding-top: 0.5vh;
+            padding-top: calc(var(--u) * 0.45);
             box-sizing: border-box;
             text-shadow: 0 1px 2px #000, 0 0 6px rgba(255, 165, 0, 0.9);
         }
@@ -378,8 +415,8 @@
         body.theme-halloween #halloween-vignette { display: block; }
         #halloween-cobweb-layer {
             position: fixed; top: 0; left: 0;
-            width: calc(50vw - 17vh);
-            height: 36vh;
+            width: calc(50vw - var(--u) * 17);
+            height: calc(var(--u) * 36);
             z-index: 8;
             pointer-events: none;
             display: none;
@@ -424,691 +461,11 @@
         #spider-actor {
             position: absolute;
             top: 0;
-            left: -1.7vh;
-            width: 3.4vh;
-            height: 3.4vh;
+            left: calc(var(--u) * -1.7);
+            width: calc(var(--u) * 3.4);
+            height: calc(var(--u) * 3.4);
             transform-origin: center 20%;
             transform: translate3d(0, 10.6vh, 0);
-            will-change: transform;
-            transition: transform 0.85s ease-in-out;
-        }
-        #spider-actor.scurry .leg-group-a {
-            animation: spider-legs-a 0.16s infinite alternate ease-in-out;
-        }
-        #spider-actor.scurry .leg-group-b {
-            animation: spider-legs-b 0.16s infinite alternate ease-in-out;
-        }
-        .leg-group-a, .leg-group-b {
-            transform-origin: 50px 52px;
-        }
-        @keyframes spider-legs-a {
-            0% { transform: rotate(-6deg); }
-            100% { transform: rotate(7deg); }
-        }
-        @keyframes spider-legs-b {
-            0% { transform: rotate(7deg); }
-            100% { transform: rotate(-6deg); }
-        }
-
-        /* =========================================================
-           ТЕМА &#34;НОВОГОДНЯЯ&#34; (Тёмный натуралистичный лёд, для Mi TV Stick)
-           ========================================================= */
-        #newyear-bg, #newyear-garland, #newyear-snow-canvas { display: none; pointer-events: none; }
-
-        body.theme-newyear {
-            --accent-color: #3b8fb8;
-            --led-glow: #58b4e0;
-            --gray-text: #7292a8;
-            background: #01050c;
-        }
-
-        body.theme-newyear #newyear-bg {
-            display: block;
-            position: fixed;
-            inset: 0;
-            z-index: 1;
-            background:
-                radial-gradient(ellipse at 50% 58%, rgba(22, 68, 110, 0.16) 0%, rgba(8, 28, 52, 0.10) 45%, transparent 72%),
-                linear-gradient(180deg, #01040a 0%, #030d1b 58%, #01050c 100%);
-        }
-        #newyear-bg svg {
-            position: absolute;
-            bottom: 0;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 100%;
-            height: 88vh;
-        }
-
-        .tree-lights-g1 { animation: ny-twinkle-a 2.9s ease-in-out infinite; }
-        .tree-lights-g2 { animation: ny-twinkle-b 3.4s ease-in-out infinite 0.7s; }
-        .tree-lights-g3 { animation: ny-twinkle-a 2.6s ease-in-out infinite 1.3s; }
-        .tree-lights-g4 { animation: ny-twinkle-b 3.8s ease-in-out infinite 0.3s; }
-        #tree-star {
-            transform-box: fill-box;
-            transform-origin: center;
-            animation: ny-star-pulse 3.2s ease-in-out infinite;
-        }
-        @keyframes ny-twinkle-a {
-            0%, 100% { opacity: 0.95; }
-            50% { opacity: 0.35; }
-        }
-        @keyframes ny-twinkle-b {
-            0%, 100% { opacity: 0.38; }
-            50% { opacity: 0.95; }
-        }
-        @keyframes ny-star-pulse {
-            0%, 100% { opacity: 0.88; transform: scale(1); }
-            50% { opacity: 1; transform: scale(1.04); }
-        }
-
-        body.theme-newyear header {
-            border-bottom: 1px solid rgba(75, 145, 195, 0.22);
-            box-shadow: 0 5px 15px -5px rgba(59, 143, 184, 0.18);
-        }
-        body.theme-newyear .main-title {
-            color: #e6f4fc;
-            text-shadow: 0 0 6px rgba(170, 225, 255, 0.65), 0 0 16px rgba(59, 143, 184, 0.75), 0 2px 6px rgba(0, 6, 16, 0.95);
-            animation: none;
-        }
-        body.theme-newyear .main-title .neon-tube-main {
-            animation: none;
-        }
-        body.theme-newyear #rune-symbol {
-            color: #4ea5cf;
-            text-shadow: 0 0 10px rgba(59, 143, 184, 0.45);
-        }
-        body.theme-newyear #rune-name { color: #d6eaf7; text-shadow: 0 0 5px rgba(59, 143, 184, 0.3); }
-        body.theme-newyear #rune-meaning { color: #9ec0d6; }
-        body.theme-newyear #logo-text { color: #4ea5cf; text-shadow: 0 0 8px rgba(59, 143, 184, 0.35); }
-
-        body.theme-newyear #newyear-garland {
-            display: block;
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 15vh;
-            z-index: 18;
-        }
-        .garland-c1 { animation: garland-flash 2.6s ease-in-out infinite; }
-        .garland-c2 { animation: garland-flash 2.6s ease-in-out infinite 0.65s; }
-        .garland-c3 { animation: garland-flash 2.6s ease-in-out infinite 1.3s; }
-        .garland-c4 { animation: garland-flash 2.6s ease-in-out infinite 1.95s; }
-        @keyframes garland-flash {
-            0%, 100% { opacity: 0.95; }
-            48% { opacity: 0.28; }
-            65% { opacity: 0.82; }
-        }
-
-        body.theme-newyear .tap-content {
-            background:
-                linear-gradient(125deg, rgba(140, 200, 235, 0.05) 0%, rgba(60, 120, 165, 0.01) 45%, rgba(130, 190, 230, 0.04) 100%),
-                linear-gradient(180deg, rgba(2, 10, 22, 0.88) 0%, rgba(5, 21, 40, 0.80) 100%);
-            border: 1px solid rgba(75, 145, 195, 0.24);
-            border-top: 1px solid rgba(18, 55, 90, 0.78);
-            border-left: 1px solid rgba(28, 75, 115, 0.58);
-            border-bottom: 1px solid rgba(125, 190, 230, 0.34);
-            border-right: 1px solid rgba(105, 170, 210, 0.28);
-            box-shadow:
-                inset 0 4px 14px rgba(0, 4, 12, 0.94),
-                inset 0 -2px 5px rgba(100, 175, 220, 0.16),
-                0 1px 0 rgba(120, 185, 225, 0.14);
-        }
-
-        /* Номера кранов в бордово-красных ёлочных шариках */
-        body.theme-newyear .circled-number {
-            width: 5.8vh;
-            height: 6.2vh;
-            margin-right: 1.1vh;
-            border: none;
-            border-radius: 0;
-            background-color: transparent;
-            box-shadow: none;
-            padding-top: 0.9vh;
-            box-sizing: border-box;
-            font-size: 2.3vh;
-            font-weight: 800;
-            color: #f4faff;
-            text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9), 0 0 8px rgba(170, 225, 255, 0.55);
-            background-image: url(&#34;data:image/svg+xml,%3Csvg xmlns=&#39;http://www.w3.org/2000/svg&#39; viewBox=&#39;0 0 64 68&#39;%3E%3Cdefs%3E%3CradialGradient id=&#39;b&#39; cx=&#39;36%25&#39; cy=&#39;32%25&#39; r=&#39;68%25&#39;%3E%3Cstop offset=&#39;0%25&#39; stop-color=&#39;%23b52b45&#39;/%3E%3Cstop offset=&#39;45%25&#39; stop-color=&#39;%23780c22&#39;/%3E%3Cstop offset=&#39;100%25&#39; stop-color=&#39;%2336030d&#39;/%3E%3C/radialGradient%3E%3C/defs%3E%3Ccircle cx=&#39;32&#39; cy=&#39;7&#39; r=&#39;4&#39; fill=&#39;none&#39; stroke=&#39;%23d4af37&#39; stroke-width=&#39;2&#39;/%3E%3Crect x=&#39;25&#39; y=&#39;10&#39; width=&#39;14&#39; height=&#39;6&#39; rx=&#39;2&#39; fill=&#39;%23b89232&#39; stroke=&#39;%23e8cb6d&#39; stroke-width=&#39;0.8&#39;/%3E%3Ccircle cx=&#39;32&#39; cy=&#39;40&#39; r=&#39;24&#39; fill=&#39;url(%23b)&#39; stroke=&#39;rgba(255,215,220,0.28)&#39; stroke-width=&#39;1.2&#39;/%3E%3Cellipse cx=&#39;23&#39; cy=&#39;29&#39; rx=&#39;6&#39; ry=&#39;3.5&#39; transform=&#39;rotate(-30 23 29)&#39; fill=&#39;%23ffffff&#39; opacity=&#39;0.22&#39;/%3E%3C/svg%3E&#34;);
-            background-size: contain;
-            background-repeat: no-repeat;
-            background-position: center;
-        }
-
-        body.theme-newyear .name-input { color: #e2eff7; }
-        body.theme-newyear .style-input { color: #8ab0c7; }
-        body.theme-newyear .beer-details-row { color: #5e7f96; }
-        body.theme-newyear .brewery-input { color: #a9cee3; }
-        body.theme-newyear .val-highlight { color: #c2dfef; text-shadow: 0 0 5px rgba(59, 143, 184, 0.35); }
-        body.theme-newyear .price-column { border-left: 1px solid rgba(75, 145, 195, 0.18); }
-        body.theme-newyear .price-wrapper { color: #d8ebf7; text-shadow: 0 1px 3px rgba(0, 8, 20, 0.9); }
-        body.theme-newyear .price-label-text {
-            color: #4696bd;
-            -webkit-text-stroke: 0;
-            text-shadow: 0 0 4px rgba(59, 143, 184, 0.25);
-        }
-        body.theme-newyear .glass-select { color: #6e92a8; }
-        body.theme-newyear #custom-footer { color: #b5d2e6; text-shadow: 0 0 6px rgba(59, 143, 184, 0.25); }
-
-        body.theme-newyear #newyear-snow-canvas {
-            display: block;
-            position: fixed;
-            inset: 0;
-            width: 100%;
-            height: 100%;
-            z-index: 900;
-        }
-
-        @media screen and (max-width: 1024px) and (orientation: portrait), screen and (max-width: 650px) {
-            body { 
-                height: auto; 
-                min-height: 100vh; 
-                overflow-y: auto; 
-                overflow-x: hidden; 
-                display: flex; 
-                flex-direction: column;
-                justify-content: flex-start;
-            }
-            header { 
-                position: relative; height: auto; min-height: unset;
-                display: flex; flex-wrap: wrap;
-                padding: 2vh 4%; width: 100%; box-sizing: border-box; justify-content: space-between;
-                align-items: center; gap: 2vh;
-            }
-            .main-title { 
-                position: static; transform: none; 
-                width: 100%; text-align: center; order: 3; margin-top: 1vh; 
-                font-size: clamp(16px, 5.5vw, 26px); white-space: nowrap; line-height: 1.2;
-            }
-            .rune-container { width: auto !important; max-width: 48%; order: 1; justify-content: flex-start !important; }
-            .logo { width: auto !important; max-width: 48%; order: 2; justify-content: flex-end !important; }
-            
-            #rune-symbol { font-size: 32px; margin-right: 12px; }
-            #rune-name { font-size: 16px; }
-            #rune-meaning { font-size: 12px; max-width: 140px; }
-            #logo-text { font-size: 22px; }
-            #logo-img { max-height: 60px; }
-            #columns-container { 
-                flex-direction: column; width: 94%; margin: 2vh auto; 
-                overflow: visible; display: flex; flex: none;
-            }
-            .column { width: 100%; height: auto; gap: 0; }
-            
-            .tap-item { flex: none; margin-bottom: 15px; }
-            
-            .circled-number { 
-                width: 40px; height: 40px; font-size: 20px; margin-right: 12px; flex-shrink: 0; 
-            }
-            body.theme-halloween .circled-number,
-            body.theme-newyear .circled-number {
-                width: 44px; height: 44px; font-size: 18px; margin-right: 10px;
-            }
-            
-            .tap-content { 
-                flex-direction: column; align-items: stretch; height: auto; min-height: unset; 
-                padding: 15px; gap: 15px; 
-            }
-            
-            .beer-info { width: 100%; height: auto; align-items: flex-start; }
-            .brewery-logo-wrapper { width: 55px; height: 55px; margin-right: 15px; }
-            
-            .name-input { font-size: 18px; margin-bottom: 4px; white-space: normal; line-height: 1.2; }
-            .style-input { font-size: 15px; margin-bottom: 6px; white-space: normal; line-height: 1.2; word-break: break-word; }
-            .beer-details-row { font-size: 12px; gap: 6px; flex-wrap: wrap; }
-            .brewery-input { font-size: 13px; max-width: 140px; }
-            .val-highlight { font-size: 14px; }
-            
-            .price-column { 
-                width: 100%; flex-direction: row; justify-content: space-around; 
-                border-left: none; border-top: 1px dashed rgba(255, 183, 3, 0.3); 
-                padding-top: 15px; gap: 10px; height: auto;
-            }
-            .price-column::before,
-            .price-column::after {
-                display: none;
-            }
-            .price-column &gt; div[style*=&#34;border-top&#34;] { display: none !important; }
-            
-            .price-block { gap: 6px; }
-            .price-wrapper { font-size: 18px; }
-            .price-label-text { font-size: 12px; }
-            .glass-select { font-size: 10px; }
-            #custom-footer { font-size: 16px; padding: 15px; margin: 10px 0 30px 0; }
-            
-            .modal-content-box { width: 90vw !important; height: 80vh !important; padding: 20px !important; }
-            .logo-grid { grid-template-columns: repeat(2, 1fr); }
-            
-            #admin-menu-wrapper { top: auto; bottom: 15px; left: 15px; flex-direction: column-reverse; opacity: 0.85; }
-            #admin-actions-list { top: auto; bottom: 110%; }
-        }
-    ">
-        :root { 
-            --accent-color: #800020;
-            --led-glow: #ffb703;
-            --muted-gold: #a67c00;
-            --gray-text: #999; 
-        }
-        
-        body { 
-            margin: 0; padding: 0; 
-            background: linear-gradient(to top, #2a2a2a 0%, #111111 40%, #050505 100%); 
-            color: white; 
-            font-family: 'Montserrat', sans-serif; font-weight: 600; 
-            display: flex; flex-direction: column; align-items: center; 
-            overflow: hidden; height: 1024px; height: 1024px; 
-            -webkit-font-smoothing: antialiased;
-            -moz-osx-font-smoothing: grayscale;
-            text-rendering: optimizeLegibility;
-            -webkit-text-stroke: 0.2px rgba(255, 255, 255, 0.15);
-            transform: translateZ(0);
-        }
-        
-        header { 
-            display: flex; justify-content: space-between; align-items: center; 
-            width: 96%; height: clamp(54px, 112px, 105px); flex-shrink: 0; position: relative; margin-top: 8px; 
-            border-bottom: 1px solid rgba(166, 124, 0, 0.3); 
-            box-shadow: 0 5px 15px -5px rgba(166, 124, 0, 0.2);
-            padding-bottom: 8px; 
-            box-sizing: border-box;
-            z-index: 10;
-        }
-        .rune-container { 
-            width: 25%; display: flex; align-items: center; justify-content: flex-start; z-index: 10; cursor: default; 
-            transition: opacity 0.2s; position: relative;
-        }
-        #rune-symbol { font-size: 40px; color: var(--led-glow); margin-right: 15px; text-shadow: 0 0 12px rgba(255, 183, 3, 0.7); font-weight: normal; }
-        #rune-info { display: flex; flex-direction: column; text-align: left; justify-content: center; }
-        #rune-label { font-size: 10px; color: var(--gray-text); text-transform: uppercase; margin-bottom: 2px; font-weight: 600; letter-spacing: 0.05em; }
-        #rune-name { font-size: 18px; font-weight: 700; color: #fff; text-transform: uppercase; letter-spacing: 0.1em; text-shadow: 0 0 5px rgba(255,255,255,0.3); }
-        #rune-meaning { font-size: 11px; color: #ddd; max-width: 225px; line-height: 1.2; font-weight: 500; }
-        
-        .logo { 
-            width: 25%; text-align: right; z-index: 10; display: flex; 
-            justify-content: flex-end; align-items: center; cursor: pointer; transition: opacity 0.2s; 
-        }
-        .logo:hover { opacity: 0.8; }
-        #logo-text { font-weight: 700; font-size: 25px; color: var(--accent-color); text-transform: uppercase; text-shadow: 0 0 10px rgba(128, 0, 32, 0.5); }
-        #logo-img { max-height: 102px; max-width: 100%; object-fit: contain; display: none; }
-        
-        .main-title { 
-            position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); 
-            text-transform: uppercase; font-size: 35px; letter-spacing: 0.1em; 
-            font-weight: 700; text-align: center; white-space: nowrap; margin: 0; 
-            cursor: pointer; user-select: none; z-index: 20; 
-            color: #fffdf5;
-            text-shadow: 0 0 5px #fff, 0 0 15px #ff6600, 0 2px 4px rgba(0,0,0,0.9);
-            animation: neon-sign-hum 6s infinite alternate ease-in-out;
-        }
-        .main-title .neon-tube-main {
-            animation: neon-tube-flicker 9s infinite;
-        }
-        .main-title .neon-flicker-fast {
-            display: inline-block;
-            animation: neon-letter-blink 5.5s infinite;
-        }
-        .main-title .neon-flicker-slow {
-            display: inline-block;
-            animation: neon-letter-blink 11s infinite 1.7s;
-        }
-        .title-letter {
-            display: inline-block;
-            transform-origin: 22% 18%;
-            transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1), color 0.25s, text-shadow 0.25s;
-        }
-        .title-letter.char-neon-fault {
-            animation: neon-fault-blink 0.36s linear 1 !important;
-        }
-        .title-letter.hanging-letter {
-            color: #5c4028 !important;
-            text-shadow: 0 0 4px rgba(255, 120, 0, 0.25), 0 2px 4px rgba(0,0,0,0.9) !important;
-            animation: letter-dangling 1.5s ease-in-out infinite alternate !important;
-        }
-        .title-letter.just-fixed {
-            color: #ffffff !important;
-            text-shadow: 0 0 6px #fff, 0 0 20px #ff5500 !important;
-        }
-        @keyframes neon-fault-blink {
-            0%, 100% { opacity: 1; }
-            20% { opacity: 0.18; }
-            45% { opacity: 0.85; }
-            68% { opacity: 0.12; }
-        }
-        @keyframes letter-dangling {
-            0%   { transform: rotate(33deg) translate3d(0, 4px, 0); }
-            100% { transform: rotate(43deg) translate3d(0, 4px, 0); }
-        }
-        @keyframes neon-sign-hum {
-            0%, 100% { opacity: 0.9; }
-            50% { opacity: 1; }
-        }
-        @keyframes neon-tube-flicker {
-            0%, 18%, 20%, 52%, 54%, 100% {
-                opacity: 1;
-                text-shadow: 0 0 5px #fff, 0 0 15px #ff6600, 0 2px 4px rgba(0,0,0,0.9);
-            }
-            19%, 53% {
-                opacity: 0.8;
-                text-shadow: 0 0 2px rgba(255,255,255,0.6), 0 0 6px rgba(255, 120, 0, 0.4);
-            }
-        }
-        @keyframes neon-letter-blink {
-            0%, 34%, 36%, 38%, 40%, 78%, 80%, 100% {
-                color: #fffdf5;
-                opacity: 1;
-                text-shadow: 0 0 4px #fff, 0 0 12px #ff8800;
-            }
-            35%, 39%, 79% {
-                color: #4a3520;
-                opacity: 0.4;
-                text-shadow: none;
-            }
-            37% {
-                color: #ffffff;
-                opacity: 1;
-                text-shadow: 0 0 6px #fff, 0 0 20px #ff2200;
-            }
-        }
-        
-        #columns-container { 
-            display: flex; width: 96%; flex: 1 1 0; min-height: 0; justify-content: space-between; 
-            margin-top: clamp(6px, 12px, 18px); margin-bottom: clamp(4px, 6px, 10px); overflow: visible; position: relative; z-index: 6;
-        }
-        body.edit-mode #columns-container {
-            margin-top: clamp(28px, 38px, 42px);
-        }
-        .column { width: 49%; height: 100%; display: flex; flex-direction: column; gap: clamp(4px, 6px, 10px); min-height: 0; }
-        
-        .tap-item { position: relative; display: flex; align-items: center; flex: 0 1 calc((100% - 6 * clamp(4px, 6px, 10px)) / 7); min-height: 0; margin-bottom: 0; transition: opacity 0.2s; }
-        .tap-item.dragging { opacity: 0.4; z-index: 50; }
-        .tap-item.drag-over .tap-content { border-top: 3px solid var(--led-glow); box-shadow: 0 -5px 15px rgba(255, 183, 3, 0.3); }
-        
-        .circled-number { 
-            position: relative;
-            display: flex; align-items: center; justify-content: center; 
-            width: 51px; height: 51px; border-radius: 50%; 
-            background: rgba(140, 115, 53, 0.15); border: 2px solid #8c7335; 
-            color: #bfa872; font-size: clamp(14px, 24px, 28px); font-weight: 700; margin-right: 15px; flex-shrink: 0; 
-            overflow: visible;
-            text-shadow: 0 0 6px rgba(255, 220, 140, 0.45), 0 0 12px rgba(191, 168, 114, 0.45);
-        }
-        
-        .tap-content { 
-            position: relative; display: flex; justify-content: space-between; align-items: center; 
-            background: rgba(20, 20, 20, 0.95); border: 1px solid rgba(140, 115, 53, 0.25); border-radius: 12px; 
-            padding: clamp(3px, 4px, 8px) clamp(10px, 14px, 22px); height: 100%; min-height: 0; box-sizing: border-box; flex-grow: 1; 
-            transition: border 0.2s, transform 0.2s; box-shadow: 0 6px 15px rgba(0,0,0,0.9); overflow: visible;
-            transform: translateY(-1px);
-        }
-
-        /* Логотип пивоварни на фоне плашки в стиле liquid glass (во всех темах) */
-        .tap-logo-bg {
-            position: absolute; inset: 0; border-radius: inherit; overflow: hidden; pointer-events: none; z-index: 0;
-        }
-        .brewery-logo-bg {
-            position: absolute; left: 0; top: 0; width: 32%; height: 100%;
-            object-fit: contain; object-position: left center;
-            padding: 4px 0 4px 10px; box-sizing: border-box;
-            filter: blur(3.5px) saturate(1.25); opacity: 0.46;
-            -webkit-mask-image: linear-gradient(90deg, rgba(0,0,0,0.96) 0%, rgba(0,0,0,0.72) 55%, rgba(0,0,0,0) 100%);
-            mask-image: linear-gradient(90deg, rgba(0,0,0,0.96) 0%, rgba(0,0,0,0.72) 55%, rgba(0,0,0,0) 100%);
-        }
-        
-        .tap-menu-container { position: absolute; top: 5px; right: 8px; z-index: 35; display: none; }
-        body.edit-mode .tap-menu-container { display: block; }
-        .tap-menu-btn { color: #555; font-size: 28px; cursor: pointer; transition: color 0.2s; line-height: 1; padding: 0 5px; user-select: none; }
-        .tap-menu-btn:hover { color: #fff; }
-        .tap-context-menu { 
-            position: absolute; top: calc(100% + 5px); right: 0; background: #1a1a1a; 
-            border: 1px solid #444; border-radius: 6px; display: none; 
-            flex-direction: column; min-width: 120px; box-shadow: 0 8px 25px rgba(0,0,0,0.9); 
-            z-index: 1000; overflow: hidden; 
-        }
-        .tap-context-menu.show { display: flex; }
-        .tap-context-menu button { background: transparent; border: none; color: #eee; padding: 10px 12px; text-align: left; cursor: pointer; font-family: inherit; font-size: 13px; transition: background 0.2s; white-space: nowrap; }
-        .tap-context-menu button:hover { background: #333; }
-        .btn-menu-danger { color: #ffadad !important; border-top: 1px solid #333 !important; }
-        
-        .stop-overlay { 
-            position: absolute; top: 0; left: 0; width: 100%; height: 100%; 
-            display: flex; align-items: center; justify-content: center; 
-            background: rgba(0,0,0,0.65); z-index: 10; pointer-events: none; border-radius: 10px; 
-        }
-        .stop-text { color: #fff; font-size: 22px; font-weight: 800; letter-spacing: 0.1em; text-align: center; text-transform: uppercase; text-shadow: 0 2px 4px rgba(0,0,0,0.5); }
-        .blurred-content { opacity: 0.2; pointer-events: none; }
-        
-        .beer-info { position: relative; z-index: 2; display: flex; flex-direction: row; width: 68%; align-items: center; height: 100%; overflow: hidden; }
-        
-        .brewery-logo-wrapper { 
-            position: relative; width: 76px; height: 76px; margin-right: 15px; 
-            flex-shrink: 0; display: none; flex-direction: column; align-items: center; justify-content: center; 
-        }
-        body.edit-mode .brewery-logo-wrapper { display: flex; }
-        
-        .brewery-logo-select { 
-            position: relative; width: 97px; font-size: 11px; padding: 3px; 
-            display: none; background: #111; color: #fff; border: 1px solid #444; border-radius: 2px; 
-        }
-        body.edit-mode .brewery-logo-select { display: block; }
-        
-        .text-col { display: flex; flex-direction: column; flex-grow: 1; justify-content: center; height: 100%; min-width: 0; }
-        .editable-input { background: transparent; border: none; font-family: inherit; width: 100%; outline: none; padding: 0; margin: 0; }
-        .editable-input[readonly] { cursor: default; pointer-events: none; }
-        
-        .name-input { font-size: clamp(13px, 22px, 26px); color: #fff; line-height: 1.1; font-weight: 700; margin-bottom: 2px; text-transform: uppercase; letter-spacing: 0.01em; white-space: normal; overflow: hidden; }
-        .style-input { font-size: clamp(10px, 14px, 17px); color: #a0a0a0; font-weight: 600; margin-bottom: 3px; white-space: normal; line-height: 1.15; word-break: break-word; overflow: hidden; }
-        .style-input:empty:before { content: attr(placeholder); color: #777; pointer-events: none; }
-        .beer-details-row { display: flex; align-items: center; font-size: clamp(10px, 13px, 15px); color: #666; gap: 6px; font-weight: 500; }
-        .brewery-input { font-size: clamp(10px, 14px, 16px); color: #ccc; font-weight: 600; min-width: 102px; max-width: 204px; overflow: hidden; text-overflow: ellipsis; }
-        .val-highlight { font-size: clamp(11px, 15px, 17px); color: #fff; font-weight: 700; text-shadow: 0 0 5px rgba(255, 183, 3, 0.3); }
-        .lbl-bold { font-weight: 700; color: #aaa; }
-        
-        .price-column { 
-            position: relative; z-index: 2;
-            display: flex; flex-direction: column; align-items: center; justify-content: center; 
-            width: 26%; min-width: 90px; text-align: center; border-left: 1px solid rgba(255,255,255,0.08); 
-            height: 100%; flex-shrink: 0; box-sizing: border-box; 
-        }
-        .price-column::before,
-        .price-column::after {
-            content: '';
-            flex: 1;
-        }
-        .price-block { display: flex; flex-direction: column; align-items: center; gap: 4px; }
-        .price-wrapper { display: flex; align-items: baseline; font-size: clamp(13px, 18px, 22px); color: #fff; font-weight: 700; line-height: 1; text-shadow: 0 0 5px rgba(255, 183, 3, 0.2); }
-        .price-label-text { font-size: clamp(7px, 7px, 10px); color: #a00028; text-transform: uppercase; font-weight: 800; letter-spacing: 0.03em; line-height: 1; -webkit-text-stroke: 1.5px #ffffff; paint-order: stroke fill; text-shadow: -0.5px -0.5px 0 #ffffff, 0.5px -0.5px 0 #ffffff, -0.5px 0.5px 0 #ffffff, 0.5px 0.5px 0 #ffffff; }
-        .glass-select { 
-            background: transparent; color: #777; border: none; font-family: inherit; 
-            font-size: clamp(6px, 5px, 9px); font-weight: 700; cursor: pointer; appearance: none; 
-            outline: none; padding: 0; text-align: center; text-transform: uppercase; line-height: 1;
-        }
-        .glass-select option { background: #111; color: white; }
-        #custom-footer { width: 96%; flex-shrink: 0; margin: 0 0 clamp(4px, 6px, 10px) 0; padding: clamp(2px, 3px, 6px) 8px; font-size: clamp(13px, 21px, 24px); color: white; text-align: center; border: 1px dashed transparent; border-radius: 10px; font-weight: 700; text-shadow: 0 0 10px rgba(255,183,3,0.3); box-sizing: border-box; position: relative; z-index: 6; }
-        
-        #admin-menu-wrapper { position: fixed; top: calc(clamp(54px, 112px, 105px) + 11px); left: 2%; bottom: auto; display: none; flex-direction: column; align-items: flex-start; gap: 6px; z-index: 1000; }
-        body.edit-mode #admin-menu-wrapper { display: flex; }
-        .btn-main-menu { background: #1a1a1a; color: #fff; border: 1px solid #444; padding: 4px 10px; border-radius: 6px; cursor: pointer; font-family: inherit; font-size: clamp(10px, 11px, 13px); font-weight: 600; transition: 0.2s; box-shadow: 0 4px 15px rgba(0,0,0,0.5); }
-        .btn-main-menu:hover { background: #2a2a2a; border-color: #666; }
-        .btn-main-menu.active { background: var(--accent-color); border-color: #fff; box-shadow: 0 0 15px rgba(128, 0, 32, 0.8); }
-        
-        #admin-actions-list { 
-            display: none; flex-direction: column; gap: 6px; background: rgba(20,20,20,0.95); 
-            padding: 10px; border-radius: 8px; border: 1px solid #333; backdrop-filter: blur(5px); 
-            box-shadow: 0 8px 25px rgba(0,0,0,0.7); position: absolute; top: calc(100% + 6px); bottom: auto; left: 0; 
-        }
-        #admin-actions-list.show { display: flex; }
-        .btn-control { background: #222; color: #aaa; border: 1px solid #444; padding: 8px 14px; border-radius: 4px; cursor: pointer; font-family: inherit; font-size: 13px; transition: 0.15s; min-width: 200px; text-align: left; display: flex; align-items: center; gap: 8px; }
-        .btn-control:hover { background: #333; color: #fff; border-color: #666; }
-        .btn-danger { color: #ffadad; border-color: #600; }
-        .btn-danger:hover { background: #500; color: #fff; border-color: #a00; }
-        #themes-submenu {
-            display: none; flex-direction: column; gap: 4px; padding: 6px;
-            background: #141414; border: 1px solid #383838; border-radius: 4px;
-        }
-        #themes-submenu.show { display: flex; }
-        .btn-theme-option {
-            background: #1e1e1e; color: #bbb; border: 1px solid #333; padding: 6px 10px;
-            border-radius: 4px; cursor: pointer; font-family: inherit; font-size: 12px;
-            text-align: left; display: flex; justify-content: space-between; align-items: center;
-            transition: 0.15s;
-        }
-        .btn-theme-option:hover { background: #2c2c2c; color: #fff; }
-        .btn-theme-option.active-theme { border-color: var(--led-glow); color: #fff; background: rgba(255, 183, 3, 0.12); }
-        
-        body.edit-mode .editable { border-bottom: 1px dashed #444; min-width: 20px; padding: 0 4px; }
-        body.edit-mode .editable-input { border-bottom: 1px dashed #444; }
-        body.edit-mode #custom-footer { border-color: rgba(255, 255, 255, 0.2); }
-        body.edit-mode .glass-select { border-bottom: 1px dashed #444; appearance: auto; }
-        body.edit-mode .editable:focus, body.edit-mode .editable-input:focus { outline: none; background: rgba(255,255,255,0.05); border-radius: 3px; }
-        body.edit-mode .tap-item { cursor: grab; }
-        
-        #save-status { 
-            position: fixed; bottom: 30px; right: 220px; font-size: 12px; color: #444; 
-            background: rgba(255, 255, 255, 0.9); padding: 5px 10px; border-radius: 4px; 
-            opacity: 0; transition: 0.5s; z-index: 90; display: none; font-weight: 700; 
-            box-shadow: 0 2px 10px rgba(0,0,0,0.5); 
-        }
-        body.edit-mode #save-status { display: block; }
-        
-        .admin-modal { pointer-events: auto !important; z-index: 1000; display: none; }
-        .modal-content-box { position: relative; background: #1a1a1a; border-radius: 10px; border: 1px solid #444; }
-        .btn-close-x { position: absolute; top: 10px; right: 15px; background: none; border: none; color: #666; font-size: 40px; cursor: pointer; transition: color 0.2s; z-index: 10; }
-        .btn-close-x:hover { color: #fff; }
-        .btn-trash { background: none; border: none; cursor: pointer; filter: grayscale(1); transition: 0.2s; }
-        
-        .logo-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 25px; overflow-y: auto; align-content: start; }
-        .logo-grid-item { position: relative; background: #222; border-radius: 8px; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; overflow: hidden; padding: 15px; box-sizing: border-box; height: 143px; }
-        .logo-grid-item img { max-width: 100%; max-height: 81px; object-fit: contain; }
-        .logo-grid-name { font-size: 13px; color: #ccc; text-align: center; margin-top: 10px; width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-weight: 600; }
-        .logo-grid-item .btn-trash { position: absolute; inset: 0; background: rgba(0,0,0,0.7); display: none; align-items: center; justify-content: center; font-size: 40px; color: #fff; width: 100%; height: 100%; margin: 0; border-radius: 0; }
-        .logo-grid-item:hover .btn-trash { display: flex; }
-        .logo-grid-item .btn-trash:hover { background: rgba(0,0,0,0.9); transform: scale(1.1); filter: grayscale(0); }
-
-        #halloween-castle-bg {
-            position: fixed;
-            inset: 0;
-            pointer-events: none;
-            z-index: 1;
-            display: none;
-            background: 
-                radial-gradient(ellipse 58% 46% at 50% 62%, rgba(255, 145, 0, 0.28) 0%, rgba(190, 65, 0, 0.14) 48%, rgba(0, 0, 0, 0) 100%),
-                radial-gradient(ellipse at 50% 0%, #1c120c 0%, #090605 55%, #000000 100%);
-        }
-        body.theme-halloween #halloween-castle-bg { display: block; }
-        #halloween-castle-bg svg {
-            position: absolute;
-            bottom: 0;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 100vw;
-            height: 901px;
-        }
-        body.theme-halloween .tap-content {
-            background: rgba(14, 11, 10, 0.95);
-            border: 1px solid rgba(255, 140, 20, 0.36);
-            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.9), inset 0 0 4px rgba(255, 115, 0, 0.15);
-        }
-        body.theme-halloween .tap-content.gas-lamp-flicker {
-            animation: broken-gas-lamp 0.65s linear forwards;
-        }
-        @keyframes broken-gas-lamp {
-            0%, 100% {
-                border-color: rgba(255, 140, 20, 0.36);
-                box-shadow: 0 6px 15px rgba(0, 0, 0, 0.9), inset 0 0 4px rgba(255, 115, 0, 0.15);
-            }
-            12%, 42% {
-                border-color: rgba(80, 40, 10, 0.15);
-                box-shadow: 0 6px 15px rgba(0, 0, 0, 0.9);
-            }
-            24% {
-                border-color: rgba(255, 190, 70, 0.78);
-                box-shadow: 0 6px 15px rgba(0, 0, 0, 0.9), 0 0 10px rgba(255, 145, 0, 0.4), inset 0 0 8px rgba(255, 145, 0, 0.2);
-            }
-            65% {
-                border-color: rgba(90, 45, 10, 0.18);
-                box-shadow: 0 6px 15px rgba(0, 0, 0, 0.9);
-            }
-            82% {
-                border-color: rgba(255, 165, 40, 0.6);
-                box-shadow: 0 6px 15px rgba(0, 0, 0, 0.9), 0 0 8px rgba(255, 130, 0, 0.3);
-            }
-        }
-        body.theme-halloween .circled-number {
-            width: 57px;
-            height: 57px;
-            margin-right: 12px;
-            border: none;
-            border-radius: 0;
-            background-color: transparent;
-            box-shadow: none;
-            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3CradialGradient id='g' cx='50%25' cy='54%25' r='50%25'%3E%3Cstop offset='0%25' stop-color='%23ff7b00' stop-opacity='0.38'/%3E%3Cstop offset='100%25' stop-color='%23ff5500' stop-opacity='0'/%3E%3C/radialGradient%3E%3CradialGradient id='b' cx='50%25' cy='55%25' r='48%25'%3E%3Cstop offset='0%25' stop-color='%23290d02'/%3E%3Cstop offset='78%25' stop-color='%23471703'/%3E%3Cstop offset='100%25' stop-color='%23782904'/%3E%3C/radialGradient%3E%3C/defs%3E%3Ccircle cx='50' cy='54' r='49' fill='url(%23g)'/%3E%3Cpath d='M46,21 C44,11 53,6 60,9 C55,13 53,16 54,21 Z' fill='%232e4a14' stroke='%23ffb703' stroke-width='2' stroke-linejoin='round'/%3E%3Cellipse cx='27' cy='56' rx='18' ry='30' fill='url(%23b)' stroke='%23ff7b00' stroke-width='2.4'/%3E%3Cellipse cx='73' cy='56' rx='18' ry='30' fill='url(%23b)' stroke='%23ff7b00' stroke-width='2.4'/%3E%3Cellipse cx='38' cy='57' rx='18' ry='33' fill='url(%23b)' stroke='%23ff9500' stroke-width='2.2'/%3E%3Cellipse cx='62' cy='57' rx='18' ry='33' fill='url(%23b)' stroke='%23ff9500' stroke-width='2.2'/%3E%3Cellipse cx='50' cy='58' rx='19' ry='34' fill='url(%23b)' stroke='%23ffb703' stroke-width='2.4'/%3E%3C/svg%3E");
-            background-size: contain;
-            background-repeat: no-repeat;
-            background-position: center;
-            color: #fffdf5;
-            padding-top: 5px;
-            box-sizing: border-box;
-            text-shadow: 0 1px 2px #000, 0 0 6px rgba(255, 165, 0, 0.9);
-        }
-        #halloween-vignette {
-            position: fixed; inset: 0; pointer-events: none; z-index: 800; display: none;
-            background: radial-gradient(circle at 50% 50%, transparent 74%, rgba(50, 4, 0, 0.22) 89%, rgba(0, 0, 0, 0.62) 100%);
-        }
-        body.theme-halloween #halloween-vignette { display: block; }
-        #halloween-cobweb-layer {
-            position: fixed; top: 0; left: 0;
-            width: calc(50vw - 174px);
-            height: 368px;
-            z-index: 8;
-            pointer-events: none;
-            display: none;
-        }
-        body.theme-halloween #halloween-cobweb-layer { display: block; }
-        #cobweb-svg {
-            width: 100%; height: 100%;
-            overflow: visible;
-        }
-        #spider-rig {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 0;
-            height: 0;
-            z-index: 25;
-            pointer-events: none;
-            display: none;
-            will-change: transform;
-            transform: translate3d(24vw, 0, 0);
-            transition: transform 1.15s cubic-bezier(0.42, 0, 0.2, 1);
-        }
-        body.theme-halloween #spider-rig { display: block; }
-        #spider-pendulum-wrap {
-            transform-origin: top center;
-            animation: spider-pendulum 6s ease-in-out infinite;
-        }
-        @keyframes spider-pendulum {
-            0%, 100% { transform: rotate(-4deg); }
-            50%      { transform: rotate(4deg); }
-        }
-        #spider-thread {
-            width: 1.5px;
-            height: 225px;
-            background: rgba(235, 235, 235, 0.82);
-            margin-left: -0.75px;
-            transform-origin: top center;
-            transform: scaleY(0.5);
-            will-change: transform;
-            transition: transform 0.85s ease-in-out;
-        }
-        #spider-actor {
-            position: absolute;
-            top: 0;
-            left: -17px;
-            width: 34px;
-            height: 34px;
-            transform-origin: center 20%;
-            transform: translate3d(0, 108px, 0);
             will-change: transform;
             transition: transform 0.85s ease-in-out;
         }
@@ -1157,7 +514,7 @@
             left: 50%;
             transform: translateX(-50%);
             width: 100%;
-            height: 901px;
+            height: 88%;
         }
 
         .tree-lights-g1 { animation: ny-twinkle-a 2.9s ease-in-out infinite; }
@@ -1208,7 +565,7 @@
             top: 0;
             left: 0;
             width: 100%;
-            height: 153px;
+            height: calc(var(--u) * 13.5);
             z-index: 18;
         }
         .garland-c1 { animation: garland-flash 2.6s ease-in-out infinite; }
@@ -1238,16 +595,16 @@
 
         /* Номера кранов в бордово-красных ёлочных шариках */
         body.theme-newyear .circled-number {
-            width: 59px;
-            height: 63px;
-            margin-right: 11px;
+            width: calc(var(--u) * 5.4);
+            height: calc(var(--u) * 5.8);
+            margin-right: calc(var(--u) * 1.0);
             border: none;
             border-radius: 0;
             background-color: transparent;
             box-shadow: none;
-            padding-top: 9px;
+            padding-top: calc(var(--u) * 0.8);
             box-sizing: border-box;
-            font-size: 23px;
+            font-size: calc(var(--u) * 2.1);
             font-weight: 800;
             color: #f4faff;
             text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9), 0 0 8px rgba(170, 225, 255, 0.55);
@@ -1281,10 +638,15 @@
             z-index: 900;
         }
 
-        @media screen and (max-width: 1024px) and (orientation: portrait), screen and (max-width: 650px) {
+        @media screen and (max-width: 1024px) and (orientation: portrait) {
+            html {
+                height: auto;
+                overflow: auto;
+            }
             body { 
+                position: static;
                 height: auto; 
-                min-height: 1024px; 
+                min-height: 100vh; 
                 overflow-y: auto; 
                 overflow-x: hidden; 
                 display: flex; 
@@ -1294,29 +656,30 @@
             header { 
                 position: relative; height: auto; min-height: unset;
                 display: flex; flex-wrap: wrap;
-                padding: 20px 4%; width: 100%; box-sizing: border-box; justify-content: space-between;
-                align-items: center; gap: 20px;
+                padding: 2vh 4%; width: 100%; margin-top: 0; box-sizing: border-box; justify-content: space-between;
+                align-items: center; gap: 2vh;
             }
             .main-title { 
                 position: static; transform: none; 
-                width: 100%; text-align: center; order: 3; margin-top: 10px; 
-                font-size: clamp(16px, 5.5vw, 26px); white-space: nowrap; line-height: 1.2;
+                width: 100%; text-align: center; order: 3; margin-top: 1vh; 
+                font-size: 5.2vw; white-space: nowrap; line-height: 1.2;
             }
             .rune-container { width: auto !important; max-width: 48%; order: 1; justify-content: flex-start !important; }
-            .logo { width: auto !important; max-width: 48%; order: 2; justify-content: flex-end !important; }
+            .logo { width: auto !important; height: auto; max-width: 48%; order: 2; justify-content: flex-end !important; }
             
             #rune-symbol { font-size: 32px; margin-right: 12px; }
+            #rune-label { font-size: 10px; }
             #rune-name { font-size: 16px; }
             #rune-meaning { font-size: 12px; max-width: 140px; }
             #logo-text { font-size: 22px; }
             #logo-img { max-height: 60px; }
             #columns-container { 
-                flex-direction: column; width: 94%; margin: 20px auto; 
+                flex-direction: column; width: 94%; margin: 2vh auto; 
                 overflow: visible; display: flex; flex: none;
             }
-            .column { width: 100%; height: auto; gap: 0; }
+            .column { display: flex; flex-direction: column; width: 100%; height: auto; gap: 0; }
             
-            .tap-item { flex: none; margin-bottom: 15px; }
+            .tap-item { flex: none; height: auto; margin-bottom: 15px; }
             
             .circled-number { 
                 width: 40px; height: 40px; font-size: 20px; margin-right: 12px; flex-shrink: 0; 
@@ -1328,20 +691,22 @@
             
             .tap-content { 
                 flex-direction: column; align-items: stretch; height: auto; min-height: unset; 
-                padding: 15px; gap: 15px; 
+                padding: 15px; gap: 15px; border-radius: 12px; overflow: visible;
             }
             
-            .beer-info { width: 100%; height: auto; align-items: flex-start; }
+            .beer-info { width: 100%; flex: none; padding-right: 0; height: auto; align-items: flex-start; }
             .brewery-logo-wrapper { width: 55px; height: 55px; margin-right: 15px; }
             
-            .name-input { font-size: 18px; margin-bottom: 4px; white-space: normal; line-height: 1.2; }
-            .style-input { font-size: 15px; margin-bottom: 6px; white-space: normal; line-height: 1.2; word-break: break-word; }
-            .beer-details-row { font-size: 12px; gap: 6px; flex-wrap: wrap; }
-            .brewery-input { font-size: 13px; max-width: 140px; }
+            .name-input,
+            body:not(.edit-mode) .name-input { font-size: 18px; margin-bottom: 4px; white-space: normal; text-overflow: clip; line-height: 1.2; }
+            .style-input,
+            body:not(.edit-mode) .style-input { font-size: 15px; margin-bottom: 6px; white-space: normal; display: block; -webkit-line-clamp: unset; line-height: 1.2; word-break: break-word; }
+            .beer-details-row { font-size: 12px; gap: 6px; flex-wrap: wrap; white-space: normal; }
+            .brewery-input { font-size: 13px; min-width: 80px; max-width: 140px; }
             .val-highlight { font-size: 14px; }
             
             .price-column { 
-                width: 100%; flex-direction: row; justify-content: space-around; 
+                width: 100%; min-width: 0; flex-direction: row; justify-content: space-around; 
                 border-left: none; border-top: 1px dashed rgba(255, 183, 3, 0.3); 
                 padding-top: 15px; gap: 10px; height: auto;
             }
@@ -1353,11 +718,12 @@
             
             .price-block { gap: 6px; }
             .price-wrapper { font-size: 18px; }
-            .price-label-text { font-size: 12px; }
+            .price-label-text { font-size: 12px; -webkit-text-stroke: 1.5px #ffffff; }
             .glass-select { font-size: 10px; }
-            #custom-footer { font-size: 16px; padding: 15px; margin: 10px 0 30px 0; }
+            #custom-footer,
+            body:not(.edit-mode) #custom-footer { font-size: 16px; padding: 15px; margin: 10px 0 30px 0; white-space: normal; }
             
-            .modal-content-box { width: 90vw !important; height: 819px !important; padding: 20px !important; }
+            .modal-content-box { width: 90vw !important; height: 80vh !important; padding: 20px !important; }
             .logo-grid { grid-template-columns: repeat(2, 1fr); }
             
             #admin-menu-wrapper { top: auto; bottom: 15px; left: 15px; flex-direction: column-reverse; opacity: 0.85; }
@@ -1594,7 +960,7 @@
         <div class="main-title" id="title-trigger"><span class="neon-tube-main"><span class="title-letter">С</span><span class="title-letter">Е</span><span class="title-letter">Г</span><span class="title-letter neon-flicker-fast">О</span><span class="title-letter">Д</span><span class="title-letter">Н</span><span class="title-letter">Я</span> <span class="title-letter">Н</span><span class="title-letter">А</span> <span class="title-letter">К</span><span class="title-letter">Р</span><span class="title-letter neon-flicker-slow">А</span><span class="title-letter">Н</span><span class="title-letter">А</span><span class="title-letter">Х</span></span></div>
         <div class="logo" id="logo-container">
             <input type="file" id="logo-file-input" style="display:none" accept="image/*">
-            <img id="logo-img" src>
+            <img id="logo-img" src="">
             <div class="editable" contenteditable="false" id="logo-text">V&amp;V</div>
         </div>
     </header>
@@ -1660,9 +1026,9 @@
     </div>
     <div id="logo-modal" class="stop-overlay admin-modal" style="display: none;">
         <div class="modal-content-box" style="width: 70vh; height: 70vh; padding: 4vh; display: flex; flex-direction: column; box-sizing: border-box;">
-            <button class="btn-close-x" onclick="document.getElementById(&#39;logo-modal&#39;).style.display=&#39;none&#39;">×</button>
+            <button class="btn-close-x" onclick="document.getElementById('logo-modal').style.display='none'">×</button>
             <h3 style="margin-top:0; margin-bottom: 2vh;">Логотипы пивоварен</h3>
-            <button class="btn-control" onclick="document.getElementById(&#39;modal-logo-upload&#39;).click()" style="margin-bottom: 2vh; align-self: flex-start;">➕ Загрузить логотип</button>
+            <button class="btn-control" onclick="document.getElementById('modal-logo-upload').click()" style="margin-bottom: 2vh; align-self: flex-start;">➕ Загрузить логотип</button>
             <div id="logo-list" class="logo-grid" style="flex-grow: 1;"></div>
         </div>
     </div>
@@ -1716,6 +1082,18 @@
             { number: 13, name: "ЕЛОВЫЙ ЭЛЬ", brewery: "Bakunin", style: "Winter Ale", abv: "6.0", ibu: "28", glassPrice: "340", glassLabel: "Бокал 0,5", litrePrice: "545", isStopped: false, breweryLogoName: "" }
         ];
         let appData = { taps: previewTaps, footer: "Добро пожаловать!", logoText: "V&V", knownNames: [], knownBreweries: [], breweryLogos: {}, theme: isLocalPreview ? "newyear" : "standard" };
+
+        function updateViewportScale() {
+            const w = document.documentElement.clientWidth || window.innerWidth;
+            const h = document.documentElement.clientHeight || window.innerHeight;
+            if (!w || !h) return;
+            const u = Math.min(h / 100, (w * 0.5625) / 100);
+            document.documentElement.style.setProperty('--u', u.toFixed(3) + 'px');
+        }
+        updateViewportScale();
+        setTimeout(updateViewportScale, 300);
+        setTimeout(updateViewportScale, 1000);
+
         function updateRune() {
             const runes = [
                 { s: "ᚠ", n: "Fehu", m: "Богатство, изобилие, успех" },
@@ -2092,8 +1470,8 @@
 
             resize() {
                 if (!this.canvas) return;
-                this.width = window.innerWidth;
-                this.height = window.innerHeight;
+                this.width = document.documentElement.clientWidth || window.innerWidth;
+                this.height = document.documentElement.clientHeight || window.innerHeight;
                 this.canvas.width = this.width;
                 this.canvas.height = this.height;
                 const colCount = Math.max(10, Math.ceil(this.width / this.bottomBinSize));
@@ -2311,9 +1689,18 @@
             }
         };
 
-        window.addEventListener('resize', () => {
-            if (appData.theme === 'newyear') snowEngine.resize();
-        });
+        function handleViewportChange() {
+            updateViewportScale();
+            if (appData.theme === 'newyear') {
+                requestAnimationFrame(() => snowEngine.resize());
+            }
+        }
+        window.addEventListener('resize', handleViewportChange);
+        window.addEventListener('orientationchange', handleViewportChange);
+        document.addEventListener('fullscreenchange', handleViewportChange);
+        if (window.visualViewport) {
+            window.visualViewport.addEventListener('resize', handleViewportChange);
+        }
 
         function applyThemeState() {
             const currentTheme = appData.theme || 'standard';
@@ -2532,6 +1919,7 @@
         }
         const glassOptions = ["Бокал 0,33", "Бокал 0,4", "Бокал 0,5"];
         function render() {
+            updateViewportScale();
             applyThemeState();
             if (appData.logoBase64) { logoImg.src = appData.logoBase64; logoImg.style.display = 'block'; logoTxt.style.display = 'none'; }
             else { logoImg.style.display = 'none'; logoTxt.style.display = 'block'; logoTxt.innerText = appData.logoText || "V&V"; }
@@ -2581,7 +1969,7 @@
                                 <div class="price-wrapper"><span class="editable" contenteditable="${isEditMode}" data-i="${i}" data-f="glassPrice">${t.glassPrice||''}</span>₽</div>
                                 <select class="glass-select" data-i="${i}" data-f="glassLabel" ${!isEditMode?'style="pointer-events:none"':''}>${glassOptions.map(opt => `<option value="${opt}" ${currentGlass===opt?'selected':''}>${opt}</option>`).join('')}</select>
                             </div>
-                            <div style="border-top: 1px solid rgba(255,255,255,0.05); width: 60%; flex: 0 0 1px; margin: 0.8vh 0;"></div>
+                            <div style="border-top: 1px solid rgba(255,255,255,0.05); width: 60%; flex: 0 0 1px; margin: calc(var(--u) * 0.35) 0;"></div>
                             <div class="price-block">
                                 <div class="price-wrapper"><span class="editable" contenteditable="${isEditMode}" data-i="${i}" data-f="litrePrice">${t.litrePrice||''}</span>₽</div>
                                 <div class="price-label-text">1 Л. НАВЫНОС</div>
