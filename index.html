@@ -210,13 +210,12 @@
         }
         .brewery-logo-glow {
             position: absolute;
-            right: calc(var(--u) * 0.15);
+            right: calc(var(--u) * 5.2);
             top: 50%;
-            transform: translate3d(0, -50%, 0);
-            width: 36%;
-            max-width: calc(var(--u) * 16.5);
-            height: 115%;
-            background: radial-gradient(ellipse 52% 52% at 62% 50%, rgba(255, 246, 224, 0.24) 0%, rgba(255, 214, 140, 0.09) 46%, rgba(0, 0, 0, 0) 74%);
+            transform: translate3d(50%, -50%, 0);
+            width: calc(var(--u) * 12);
+            height: calc(var(--u) * 12);
+            background: radial-gradient(ellipse 50% 50% at 50% 50%, rgba(255, 246, 224, 0.28) 0%, rgba(255, 214, 140, 0.11) 48%, rgba(0, 0, 0, 0) 76%);
             pointer-events: none;
         }
         .brewery-logo-bg {
@@ -283,6 +282,7 @@
         
         .name-input { font-size: calc(var(--u) * 1.9); color: #fff; line-height: 1.15; font-weight: 700; margin-bottom: calc(var(--u) * 0.2); text-transform: uppercase; letter-spacing: 0.01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; word-break: normal; text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9); }
         .style-input { font-size: calc(var(--u) * 1.24); color: #b5b5b5; font-weight: 600; margin-bottom: calc(var(--u) * 0.22); white-space: normal; overflow: hidden; line-height: 1.12; word-break: normal; overflow-wrap: break-word; text-shadow: 0 1px 3px rgba(0, 0, 0, 0.85); }
+        .beer-info.has-logo .style-input { width: calc(100% - var(--logo-reserve, 0px)); max-width: calc(100% - var(--logo-reserve, 0px)); }
         body:not(.edit-mode) .style-input { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
         body.edit-mode .name-input { text-overflow: clip; overflow-x: auto; scrollbar-width: none; }
         .style-input:empty:before { content: attr(placeholder); color: #777; pointer-events: none; }
@@ -779,7 +779,7 @@
             
             .beer-info { width: 100%; flex: none; padding-right: 0; height: auto; align-items: center; }
             body.edit-mode .beer-info { flex-direction: column; align-items: stretch; gap: 8px; }
-            .brewery-logo-glow { right: 0; width: 40%; max-width: 128px; height: 115%; }
+            .brewery-logo-glow { right: 42px; width: 96px; height: 96px; }
             .brewery-logo-bg { right: 2px; width: auto; height: auto; max-width: 115px; max-height: 88%; }
 
             .brewery-logo-wrapper { width: 100%; height: auto; margin-right: 0; margin-bottom: 2px; }
@@ -1192,8 +1192,8 @@
             document.documentElement.style.setProperty('--u', u.toFixed(3) + 'px');
         }
         updateViewportScale();
-        setTimeout(updateViewportScale, 300);
-        setTimeout(updateViewportScale, 1000);
+        setTimeout(() => { updateViewportScale(); syncAllLogosLayout(); }, 300);
+        setTimeout(() => { updateViewportScale(); syncAllLogosLayout(); }, 1000);
 
         function updateRune() {
             const runes = [
@@ -1755,53 +1755,53 @@
 
                 for (let i = this.bottomParticles.length - 1; i >= 0; i--) {
                     const bp = this.bottomParticles[i];
-                    bp.life -= dt;
-                    if (bp.life < 4) {
-                        bp.alpha = Math.max(0, (bp.life / 4) * 0.7);
-                        bp.y += dt * 1.6 * s;
-                    }
-                    if (bp.life <= 0) {
-                        this.bottomCols[bp.col] = Math.max(0, this.bottomCols[bp.col] - bp.r * 0.45);
-                        this.bottomParticles.splice(i, 1);
-                    }
-                }
-            },
-
-            draw() {
-                const ctx = this.ctx;
-                const sp = this.sprite;
-                if (!ctx || !sp) return;
-                ctx.clearRect(0, 0, this.width, this.height);
-
-                for (let c = 0; c < this.targetCards.length; c++) {
-                    const pts = this.targetCards[c].particles;
-                    for (let i = 0; i < pts.length; i++) {
-                        const p = pts[i];
-                        const sz = (p.r * 2.6) | 0;
-                        ctx.globalAlpha = p.alpha;
-                        ctx.drawImage(sp, (p.x - sz * 0.5) | 0, (p.y - sz * 0.5) | 0, sz, sz);
-                    }
-                }
-
-                for (let i = 0; i < this.bottomParticles.length; i++) {
-                    const bp = this.bottomParticles[i];
-                    const sz = (bp.r * 2.8) | 0;
-                    ctx.globalAlpha = bp.alpha;
-                    ctx.drawImage(sp, (bp.x - sz * 0.5) | 0, (bp.y - sz * 0.5) | 0, sz, sz);
-                }
-
-                for (let i = 0; i < this.flakes.length; i++) {
-                    const f = this.flakes[i];
-                    const sz = (f.r * 2.6) | 0;
-                    ctx.globalAlpha = f.alpha;
-                    ctx.drawImage(sp, (f.x - sz * 0.5) | 0, (f.y - sz * 0.5) | 0, sz, sz);
-                }
-                ctx.globalAlpha = 1;
+        function syncCardLogoLayout(beerInfo) {
+            if (!beerInfo) return;
+            const img = beerInfo.querySelector('.brewery-logo-bg');
+            const glow = beerInfo.querySelector('.brewery-logo-glow');
+            const logoBg = beerInfo.querySelector('.tap-logo-bg');
+            const textCol = beerInfo.querySelector('.text-col');
+            if (!img || !logoBg || !textCol) {
+                beerInfo.style.removeProperty('--logo-reserve');
+                return;
             }
-        };
+            const uVal = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--u')) || 10;
+            const gap = Math.max(6, Math.round(uVal * 0.7));
+
+            const applyMetrics = (prevReserve = 0) => {
+                const logoRect = img.getBoundingClientRect();
+                const bgRect = logoBg.getBoundingClientRect();
+                const textColRect = textCol.getBoundingClientRect();
+                if (!logoRect.width || !logoRect.height || !bgRect.width || !textColRect.width) return prevReserve;
+
+                const maxReserve = Math.max(0, Math.floor(textColRect.width * 0.55));
+                const nextReserve = Math.min(maxReserve, Math.max(prevReserve, Math.ceil(textColRect.right - logoRect.left + gap)));
+                beerInfo.style.setProperty('--logo-reserve', nextReserve + 'px');
+
+                if (glow) {
+                    const rightCenter = bgRect.right - (logoRect.left + logoRect.width * 0.5);
+                    glow.style.left = 'auto';
+                    glow.style.right = rightCenter.toFixed(1) + 'px';
+                    glow.style.top = '50%';
+                    glow.style.width = Math.round(logoRect.width * 1.45) + 'px';
+                    glow.style.height = Math.round(logoRect.height * 1.45) + 'px';
+                    glow.style.transform = 'translate3d(50%, -50%, 0)';
+                }
+                return nextReserve;
+            };
+
+            beerInfo.style.setProperty('--logo-reserve', '0px');
+            const r1 = applyMetrics(0);
+            applyMetrics(r1);
+        }
+
+        function syncAllLogosLayout() {
+            document.querySelectorAll('.beer-info.has-logo').forEach(beerInfo => syncCardLogoLayout(beerInfo));
+        }
 
         function handleViewportChange() {
             updateViewportScale();
+            requestAnimationFrame(syncAllLogosLayout);
             if (appData.theme === 'newyear') {
                 requestAnimationFrame(() => snowEngine.resize());
             }
@@ -2094,7 +2094,7 @@
                                 <button class="btn-menu-danger" data-i="${i}">🧹 Очистить</button>
                             </div>
                         </div>
-                        <div class="beer-info ${isStopped ? 'blurred-content' : ''}">
+                        <div class="beer-info ${isStopped ? 'blurred-content' : ''} ${logoSrc ? 'has-logo' : ''}">
                             <div class="tap-logo-bg">${logoBgHtml}</div>
                             <div class="brewery-logo-wrapper">
                                 ${isEditMode ? `<select class="brewery-logo-select" data-i="${i}" data-f="breweryLogoName">${logoOptions}</select>` : ''}
@@ -2124,6 +2124,17 @@
                 </div>`;
                 if (i < 7) lCol.innerHTML += html; else rCol.innerHTML += html;
             });
+            document.querySelectorAll('.beer-info.has-logo').forEach(beerInfo => {
+                const img = beerInfo.querySelector('.brewery-logo-bg');
+                if (img) {
+                    if (img.complete && img.naturalWidth) {
+                        syncCardLogoLayout(beerInfo);
+                    } else {
+                        img.addEventListener('load', () => syncCardLogoLayout(beerInfo), { once: true });
+                    }
+                }
+            });
+            requestAnimationFrame(syncAllLogosLayout);
             if (appData.theme === 'newyear') {
                 requestAnimationFrame(() => snowEngine.refreshCardBounds());
             }
