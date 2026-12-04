@@ -41,7 +41,7 @@
         
         header { 
             display: flex; justify-content: space-between; align-items: center; 
-            width: 96%; height: calc(var(--u) * 9.5); flex-shrink: 0; position: relative; margin-top: calc(var(--u) * 0.5); 
+            width: 96%; height: calc(var(--u) * 9.2); flex-shrink: 0; position: relative; margin-top: calc(var(--u) * 0.5); 
             border-bottom: 1px solid rgba(166, 124, 0, 0.3); 
             box-shadow: 0 5px 15px -5px rgba(166, 124, 0, 0.2);
             padding-bottom: calc(var(--u) * 0.5); 
@@ -49,59 +49,67 @@
             z-index: 10;
         }
         .rune-container { 
-            width: 25%; display: flex; align-items: center; justify-content: flex-start; z-index: 10; cursor: default; 
-            transition: opacity 0.2s; position: relative;
+            width: 26%; min-width: 0; display: flex; align-items: center; justify-content: flex-start; z-index: 10; cursor: default; 
+            transition: opacity 0.2s; position: relative; overflow: hidden;
         }
-        #rune-symbol { font-size: calc(var(--u) * 3.6); color: var(--led-glow); margin-right: calc(var(--u) * 1.2); text-shadow: 0 0 12px rgba(255, 183, 3, 0.7); font-weight: normal; line-height: 1; }
-        #rune-info { display: flex; flex-direction: column; text-align: left; justify-content: center; min-width: 0; }
-        #rune-label { font-size: calc(var(--u) * 0.9); color: var(--gray-text); text-transform: uppercase; margin-bottom: calc(var(--u) * 0.15); font-weight: 600; letter-spacing: 0.05em; }
-        #rune-name { font-size: calc(var(--u) * 1.65); font-weight: 700; color: #fff; text-transform: uppercase; letter-spacing: 0.1em; text-shadow: 0 0 5px rgba(255,255,255,0.3); }
-        #rune-meaning { font-size: calc(var(--u) * 1.0); color: #ddd; max-width: calc(var(--u) * 24); line-height: 1.15; font-weight: 500; }
+        #rune-symbol { font-size: calc(var(--u) * 3.6); color: var(--led-glow); margin-right: calc(var(--u) * 1.1); text-shadow: 0 0 12px rgba(255, 183, 3, 0.7); font-weight: normal; line-height: 1; flex-shrink: 0; }
+        #rune-info { display: flex; flex-direction: column; text-align: left; justify-content: center; min-width: 0; overflow: hidden; }
+        #rune-label { font-size: calc(var(--u) * 0.9); color: var(--gray-text); text-transform: uppercase; margin-bottom: calc(var(--u) * 0.15); font-weight: 600; letter-spacing: 0.05em; white-space: nowrap; }
+        #rune-name { font-size: calc(var(--u) * 1.65); font-weight: 700; color: #fff; text-transform: uppercase; letter-spacing: 0.1em; text-shadow: 0 0 5px rgba(255,255,255,0.3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        #rune-meaning { font-size: calc(var(--u) * 1.0); color: #ddd; max-width: calc(var(--u) * 26); line-height: 1.15; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
         
         .logo { 
-            width: 25%; height: 100%; text-align: right; z-index: 10; display: flex; 
+            width: 26%; min-width: 0; height: 100%; text-align: right; z-index: 10; display: flex; 
             justify-content: flex-end; align-items: center; cursor: pointer; transition: opacity 0.2s; 
         }
         .logo:hover { opacity: 0.8; }
-        #logo-text { font-weight: 700; font-size: calc(var(--u) * 2.4); color: var(--accent-color); text-transform: uppercase; text-shadow: 0 0 10px rgba(128, 0, 32, 0.5); }
-        #logo-img { max-height: calc(var(--u) * 8.4); max-width: 100%; object-fit: contain; display: none; }
+        #logo-text { font-weight: 700; font-size: calc(var(--u) * 2.4); color: var(--accent-color); text-transform: uppercase; text-shadow: 0 0 10px rgba(128, 0, 32, 0.5); white-space: nowrap; }
+        #logo-img { max-height: calc(var(--u) * 8.2); max-width: 100%; object-fit: contain; display: none; }
         
+        /* Оптимизированная GPU-анимация заголовка без перерисовки text-shadow на каждом кадре */
         .main-title { 
-            position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); 
-            text-transform: uppercase; font-size: calc(var(--u) * 3.2); letter-spacing: 0.1em; 
+            position: absolute; left: 50%; top: 50%; transform: translate3d(-50%, -50%, 0); 
+            text-transform: uppercase; font-size: calc(var(--u) * 3.1); letter-spacing: 0.1em; 
             font-weight: 700; text-align: center; white-space: nowrap; margin: 0; 
             cursor: pointer; user-select: none; z-index: 20; 
             color: #fffdf5;
-            text-shadow: 0 0 5px #fff, 0 0 15px #ff6600, 0 2px 4px rgba(0,0,0,0.9);
+            text-shadow: 0 0 5px #fff, 0 0 14px #ff6600, 0 2px 4px rgba(0,0,0,0.9);
+            will-change: opacity;
             animation: neon-sign-hum 6s infinite alternate ease-in-out;
         }
         .main-title .neon-tube-main {
+            display: inline-block;
+            will-change: opacity;
             animation: neon-tube-flicker 9s infinite;
         }
         .main-title .neon-flicker-fast {
             display: inline-block;
+            will-change: opacity;
             animation: neon-letter-blink 5.5s infinite;
         }
         .main-title .neon-flicker-slow {
             display: inline-block;
+            will-change: opacity;
             animation: neon-letter-blink 11s infinite 1.7s;
         }
         .title-letter {
             display: inline-block;
             transform-origin: 22% 18%;
-            transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1), color 0.25s, text-shadow 0.25s;
+            transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.25s;
         }
         .title-letter.char-neon-fault {
+            will-change: opacity;
             animation: neon-fault-blink 0.36s linear 1 !important;
         }
         .title-letter.hanging-letter {
             color: #5c4028 !important;
             text-shadow: 0 0 4px rgba(255, 120, 0, 0.25), 0 2px 4px rgba(0,0,0,0.9) !important;
+            will-change: transform;
             animation: letter-dangling 1.5s ease-in-out infinite alternate !important;
         }
         .title-letter.just-fixed {
             color: #ffffff !important;
-            text-shadow: 0 0 6px #fff, 0 0 20px #ff5500 !important;
+            text-shadow: 0 0 6px #fff, 0 0 18px #ff5500 !important;
         }
         @keyframes neon-fault-blink {
             0%, 100% { opacity: 1; }
@@ -114,47 +122,29 @@
             100% { transform: rotate(43deg) translate3d(0, calc(var(--u) * 0.4), 0); }
         }
         @keyframes neon-sign-hum {
-            0%, 100% { opacity: 0.9; }
+            0%, 100% { opacity: 0.92; }
             50% { opacity: 1; }
         }
         @keyframes neon-tube-flicker {
-            0%, 18%, 20%, 52%, 54%, 100% {
-                opacity: 1;
-                text-shadow: 0 0 5px #fff, 0 0 15px #ff6600, 0 2px 4px rgba(0,0,0,0.9);
-            }
-            19%, 53% {
-                opacity: 0.8;
-                text-shadow: 0 0 2px rgba(255,255,255,0.6), 0 0 6px rgba(255, 120, 0, 0.4);
-            }
+            0%, 18%, 20%, 52%, 54%, 100% { opacity: 1; }
+            19%, 53% { opacity: 0.72; }
         }
         @keyframes neon-letter-blink {
-            0%, 34%, 36%, 38%, 40%, 78%, 80%, 100% {
-                color: #fffdf5;
-                opacity: 1;
-                text-shadow: 0 0 4px #fff, 0 0 12px #ff8800;
-            }
-            35%, 39%, 79% {
-                color: #4a3520;
-                opacity: 0.4;
-                text-shadow: none;
-            }
-            37% {
-                color: #ffffff;
-                opacity: 1;
-                text-shadow: 0 0 6px #fff, 0 0 20px #ff2200;
-            }
+            0%, 34%, 36%, 38%, 40%, 78%, 80%, 100% { opacity: 1; }
+            35%, 39%, 79% { opacity: 0.28; }
+            37% { opacity: 0.95; }
         }
         
         #columns-container { 
             display: flex; width: 96%; flex: 1 1 0; min-height: 0; justify-content: space-between; 
-            margin-top: calc(var(--u) * 0.7); margin-bottom: calc(var(--u) * 0.5); overflow: hidden; position: relative; z-index: 6;
+            margin-top: calc(var(--u) * 0.7); margin-bottom: calc(var(--u) * 0.55); overflow: hidden; position: relative; z-index: 6;
         }
         body.edit-mode #columns-container {
-            margin-top: calc(var(--u) * 3.6);
+            margin-top: max(54px, calc(var(--u) * 5.2));
             overflow: visible;
         }
         .column {
-            width: 49%;
+            width: 49.2%;
             height: 100%;
             display: grid;
             grid-template-rows: repeat(7, minmax(0, 1fr));
@@ -173,6 +163,9 @@
             margin-bottom: 0;
             transition: opacity 0.2s;
         }
+        body:not(.edit-mode) .tap-item {
+            contain: layout style;
+        }
         .tap-item.dragging { opacity: 0.4; z-index: 50; }
         .tap-item.drag-over .tap-content { border-top: 3px solid var(--led-glow); box-shadow: 0 -5px 15px rgba(255, 183, 3, 0.3); }
         
@@ -180,164 +173,232 @@
             position: relative;
             display: flex; align-items: center; justify-content: center; 
             width: calc(var(--u) * 4.8); height: calc(var(--u) * 4.8); border-radius: 50%; 
-            background: rgba(140, 115, 53, 0.15); border: 2px solid #8c7335; 
-            color: #bfa872; font-size: calc(var(--u) * 2.2); font-weight: 700; margin-right: calc(var(--u) * 1.2); flex-shrink: 0; 
+            background: rgba(140, 115, 53, 0.16); border: 2px solid #8c7335; 
+            color: #bfa872; font-size: calc(var(--u) * 2.2); font-weight: 700; margin-right: calc(var(--u) * 1.15); flex-shrink: 0; 
             overflow: visible;
             text-shadow: 0 0 6px rgba(255, 220, 140, 0.45), 0 0 12px rgba(191, 168, 114, 0.45);
         }
         
+        /* Затемнённые тонированные плашки в стиле liquid glass для чёткого отделения от фона */
         .tap-content { 
             position: relative; display: flex; justify-content: space-between; align-items: center; 
-            background: rgba(20, 20, 20, 0.95); border: 1px solid rgba(140, 115, 53, 0.25); border-radius: calc(var(--u) * 1.0); 
-            padding: calc(var(--u) * 0.3) calc(var(--u) * 1.2); height: 100%; min-height: 0; min-width: 0; box-sizing: border-box; flex: 1 1 0; 
-            transition: border 0.2s, transform 0.2s; box-shadow: 0 6px 15px rgba(0,0,0,0.9); overflow: hidden;
+            background: linear-gradient(155deg, rgba(22, 22, 26, 0.88) 0%, rgba(10, 10, 13, 0.94) 55%, rgba(5, 5, 7, 0.97) 100%);
+            border: 1px solid rgba(191, 168, 114, 0.34);
+            border-radius: calc(var(--u) * 1.0); 
+            padding: calc(var(--u) * 0.3) calc(var(--u) * 1.15); height: 100%; min-height: 0; min-width: 0; box-sizing: border-box; flex: 1 1 0; 
+            transition: opacity 0.2s, transform 0.2s;
+            box-shadow:
+                0 8px 22px rgba(0, 0, 0, 0.88),
+                inset 0 1px 0 rgba(255, 255, 255, 0.14),
+                inset 0 -1px 0 rgba(191, 168, 114, 0.12);
+            overflow: hidden;
+        }
+        .tap-content::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: inherit;
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.06) 0%, rgba(255, 255, 255, 0.0) 42%);
+            pointer-events: none;
+            z-index: 1;
         }
         body.edit-mode .tap-content { overflow: visible; }
 
-        /* Логотип пивоварни на фоне плашки в стиле liquid glass (во всех темах) */
+        /* Логотип пивоварни в правом углу зоны пива (до вертикального разделителя цен), стиль liquid glass с мягким размытием */
         .tap-logo-bg {
-            position: absolute; inset: 0; border-radius: inherit; overflow: hidden; pointer-events: none; z-index: 0;
+            position: absolute; inset: 0; pointer-events: none; z-index: 0; overflow: hidden;
         }
         .brewery-logo-bg {
-            position: absolute; left: 0; top: 0; width: 32%; height: 100%;
-            object-fit: contain; object-position: left center;
-            padding: calc(var(--u) * 0.4) 0 calc(var(--u) * 0.4) calc(var(--u) * 1); box-sizing: border-box;
-            filter: blur(3.5px) saturate(1.25); opacity: 0.46;
-            -webkit-mask-image: linear-gradient(90deg, rgba(0,0,0,0.96) 0%, rgba(0,0,0,0.72) 55%, rgba(0,0,0,0) 100%);
-            mask-image: linear-gradient(90deg, rgba(0,0,0,0.96) 0%, rgba(0,0,0,0.72) 55%, rgba(0,0,0,0) 100%);
+            position: absolute;
+            right: calc(var(--u) * 0.65);
+            top: 50%;
+            transform: translate3d(0, -50%, 0);
+            width: 34%;
+            max-width: calc(var(--u) * 14.5);
+            height: 86%;
+            object-fit: contain;
+            object-position: right center;
+            box-sizing: border-box;
+            filter: blur(1.1px) saturate(1.18) contrast(1.06);
+            opacity: 0.64;
+            -webkit-mask-image: linear-gradient(270deg, rgba(0,0,0,0.98) 0%, rgba(0,0,0,0.88) 58%, rgba(0,0,0,0.24) 88%, rgba(0,0,0,0) 100%);
+            mask-image: linear-gradient(270deg, rgba(0,0,0,0.98) 0%, rgba(0,0,0,0.88) 58%, rgba(0,0,0,0.24) 88%, rgba(0,0,0,0) 100%);
         }
         
-        .tap-menu-container { position: absolute; top: calc(var(--u) * 0.4); right: calc(var(--u) * 0.7); z-index: 35; display: none; }
+        .tap-menu-container { position: absolute; top: calc(var(--u) * 0.35); right: calc(var(--u) * 0.6); z-index: 35; display: none; }
         body.edit-mode .tap-menu-container { display: block; }
-        .tap-menu-btn { color: #555; font-size: calc(var(--u) * 2.5); cursor: pointer; transition: color 0.2s; line-height: 1; padding: 0 5px; user-select: none; }
+        .tap-menu-btn { color: #999; font-size: max(22px, calc(var(--u) * 2.8)); cursor: pointer; transition: color 0.2s; line-height: 1; padding: 2px 8px; user-select: none; }
         .tap-menu-btn:hover { color: #fff; }
         .tap-context-menu { 
             position: absolute; top: calc(100% + 5px); right: 0; background: #1a1a1a; 
-            border: 1px solid #444; border-radius: 6px; display: none; 
-            flex-direction: column; min-width: 120px; box-shadow: 0 8px 25px rgba(0,0,0,0.9); 
+            border: 1px solid #555; border-radius: 8px; display: none; 
+            flex-direction: column; min-width: max(165px, calc(var(--u) * 16)); box-shadow: 0 8px 25px rgba(0,0,0,0.95); 
             z-index: 1000; overflow: hidden; 
         }
         .tap-context-menu.show { display: flex; }
-        .tap-context-menu button { background: transparent; border: none; color: #eee; padding: 10px 12px; text-align: left; cursor: pointer; font-family: inherit; font-size: calc(var(--u) * 1.3); transition: background 0.2s; white-space: nowrap; }
+        .tap-context-menu button { background: transparent; border: none; color: #eee; padding: max(11px, calc(var(--u) * 0.95)) max(16px, calc(var(--u) * 1.4)); text-align: left; cursor: pointer; font-family: inherit; font-size: max(15px, calc(var(--u) * 1.6)); transition: background 0.2s; white-space: nowrap; }
         .tap-context-menu button:hover { background: #333; }
         .btn-menu-danger { color: #ffadad !important; border-top: 1px solid #333 !important; }
         
         .stop-overlay { 
             position: absolute; top: 0; left: 0; width: 100%; height: 100%; 
             display: flex; align-items: center; justify-content: center; 
-            background: rgba(0,0,0,0.65); z-index: 10; pointer-events: none; border-radius: calc(var(--u) * 1); 
+            background: rgba(0,0,0,0.68); z-index: 10; pointer-events: none; border-radius: calc(var(--u) * 1); 
         }
-        .stop-text { color: #fff; font-size: calc(var(--u) * 2.1); font-weight: 800; letter-spacing: 0.1em; text-align: center; text-transform: uppercase; text-shadow: 0 2px 4px rgba(0,0,0,0.5); }
+        .stop-text { color: #fff; font-size: calc(var(--u) * 2.1); font-weight: 800; letter-spacing: 0.1em; text-align: center; text-transform: uppercase; text-shadow: 0 2px 4px rgba(0,0,0,0.5); white-space: nowrap; }
         .blurred-content { opacity: 0.2; pointer-events: none; }
         
-        .beer-info { position: relative; z-index: 2; display: flex; flex-direction: row; flex: 1 1 0; min-width: 0; padding-right: calc(var(--u) * 0.8); align-items: center; height: 100%; overflow: hidden; }
+        .beer-info { position: relative; z-index: 2; display: flex; flex-direction: row; flex: 1 1 0; min-width: 0; padding-right: calc(var(--u) * 0.9); align-items: center; height: 100%; overflow: hidden; }
         
         .brewery-logo-wrapper { 
-            position: relative; width: calc(var(--u) * 7.0); height: calc(var(--u) * 7.0); margin-right: calc(var(--u) * 1.2); 
+            position: relative; z-index: 2; width: max(115px, calc(var(--u) * 12.5)); height: auto; margin-right: calc(var(--u) * 1.1); 
             flex-shrink: 0; display: none; flex-direction: column; align-items: center; justify-content: center; 
         }
         body.edit-mode .brewery-logo-wrapper { display: flex; }
         
         .brewery-logo-select { 
-            position: relative; width: calc(var(--u) * 9.0); font-size: calc(var(--u) * 1.1); padding: calc(var(--u) * 0.25); 
-            display: none; background: #111; color: #fff; border: 1px solid #444; border-radius: 2px; 
+            position: relative; width: 100%; font-size: max(14px, calc(var(--u) * 1.45)); padding: max(5px, calc(var(--u) * 0.45)) max(6px, calc(var(--u) * 0.6)); 
+            min-height: max(32px, calc(var(--u) * 3.2));
+            display: none; background: #161616; color: #fff; border: 1px solid #666; border-radius: 6px; font-family: inherit; font-weight: 600;
+            box-sizing: border-box;
         }
+        .brewery-logo-select option { background: #141414; color: #fff; font-size: 16px; }
         body.edit-mode .brewery-logo-select { display: block; }
         
-        .text-col { display: flex; flex-direction: column; flex: 1 1 0; justify-content: center; height: 100%; min-width: 0; overflow: hidden; }
-        .editable-input { background: transparent; border: none; font-family: inherit; width: 100%; outline: none; padding: 0; margin: 0; }
+        .text-col { position: relative; z-index: 2; display: flex; flex-direction: column; flex: 1 1 0; justify-content: center; height: 100%; min-width: 0; overflow: hidden; }
+        .editable-input { background: transparent; border: none; font-family: inherit; width: 100%; outline: none; padding: 0; margin: 0; box-sizing: border-box; }
         .editable-input[readonly] { cursor: default; pointer-events: none; }
         
-        .name-input { font-size: calc(var(--u) * 1.95); color: #fff; line-height: 1.08; font-weight: 700; margin-bottom: calc(var(--u) * 0.2); text-transform: uppercase; letter-spacing: 0.01em; white-space: normal; overflow: hidden; }
-        body:not(.edit-mode) .name-input { white-space: nowrap; text-overflow: ellipsis; }
-        .style-input { font-size: calc(var(--u) * 1.3); color: #a0a0a0; font-weight: 600; margin-bottom: calc(var(--u) * 0.25); white-space: normal; line-height: 1.12; word-break: break-word; overflow: hidden; }
-        body:not(.edit-mode) .style-input { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+        .name-input { font-size: calc(var(--u) * 1.9); color: #fff; line-height: 1.15; font-weight: 700; margin-bottom: calc(var(--u) * 0.2); text-transform: uppercase; letter-spacing: 0.01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; word-break: normal; text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9); }
+        .style-input { font-size: calc(var(--u) * 1.28); color: #b5b5b5; font-weight: 600; margin-bottom: calc(var(--u) * 0.25); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; line-height: 1.15; word-break: normal; text-shadow: 0 1px 3px rgba(0, 0, 0, 0.85); }
+        body.edit-mode .name-input,
+        body.edit-mode .style-input { text-overflow: clip; overflow-x: auto; scrollbar-width: none; }
         .style-input:empty:before { content: attr(placeholder); color: #777; pointer-events: none; }
-        .beer-details-row { display: flex; align-items: center; flex-wrap: nowrap; white-space: nowrap; font-size: calc(var(--u) * 1.2); color: #666; gap: calc(var(--u) * 0.5); font-weight: 500; overflow: hidden; line-height: 1.1; }
-        .brewery-input { font-size: calc(var(--u) * 1.3); color: #ccc; font-weight: 600; min-width: calc(var(--u) * 5); max-width: calc(var(--u) * 18); flex: 0 1 auto; overflow: hidden; text-overflow: ellipsis; }
-        .val-highlight { font-size: calc(var(--u) * 1.35); color: #fff; font-weight: 700; text-shadow: 0 0 5px rgba(255, 183, 3, 0.3); }
-        .lbl-bold { font-weight: 700; color: #aaa; }
+        .beer-details-row { display: flex; align-items: center; flex-wrap: nowrap; white-space: nowrap; font-size: calc(var(--u) * 1.2); color: #888; gap: calc(var(--u) * 0.45); font-weight: 500; overflow: hidden; line-height: 1.15; text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9); }
+        .beer-details-row > span { flex-shrink: 0; }
+        .brewery-input { font-size: calc(var(--u) * 1.28); color: #d8d8d8; font-weight: 600; text-transform: uppercase; min-width: calc(var(--u) * 4); max-width: calc(var(--u) * 20); width: auto; flex: 0 1 auto; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+        .val-highlight { font-size: calc(var(--u) * 1.32); color: #fff; font-weight: 700; text-shadow: 0 0 5px rgba(255, 183, 3, 0.3); flex-shrink: 0; }
+        .lbl-bold { font-weight: 700; color: #aaa; flex-shrink: 0; }
         
         .price-column { 
             position: relative; z-index: 2;
             display: flex; flex-direction: column; align-items: center; justify-content: center; 
-            width: 26%; min-width: calc(var(--u) * 9); text-align: center; border-left: 1px solid rgba(255,255,255,0.08); 
-            height: 100%; flex-shrink: 0; box-sizing: border-box; overflow: hidden;
+            width: 24.5%; min-width: calc(var(--u) * 10.5); text-align: center; border-left: 1px solid rgba(255,255,255,0.12); 
+            height: 100%; flex-shrink: 0; box-sizing: border-box; overflow: hidden; padding-left: calc(var(--u) * 0.6);
         }
         .price-column::before,
         .price-column::after {
             content: '';
             flex: 1;
         }
-        .price-block { display: flex; flex-direction: column; align-items: center; gap: calc(var(--u) * 0.25); }
-        .price-wrapper { display: flex; align-items: baseline; font-size: calc(var(--u) * 1.75); color: #fff; font-weight: 700; line-height: 1; text-shadow: 0 0 5px rgba(255, 183, 3, 0.2); }
-        .price-label-text { font-size: calc(var(--u) * 0.78); color: #a00028; text-transform: uppercase; font-weight: 800; letter-spacing: 0.03em; line-height: 1; -webkit-text-stroke: calc(var(--u) * 0.13) #ffffff; paint-order: stroke fill; text-shadow: -0.5px -0.5px 0 #ffffff, 0.5px -0.5px 0 #ffffff, -0.5px 0.5px 0 #ffffff, 0.5px 0.5px 0 #ffffff; }
+        .price-block { display: flex; flex-direction: column; align-items: center; gap: calc(var(--u) * 0.22); white-space: nowrap; }
+        .price-wrapper { display: flex; align-items: baseline; font-size: calc(var(--u) * 1.75); color: #fff; font-weight: 700; line-height: 1; text-shadow: 0 0 5px rgba(255, 183, 3, 0.2); white-space: nowrap; }
+        .price-label-text { font-size: calc(var(--u) * 0.78); color: #a00028; text-transform: uppercase; font-weight: 800; letter-spacing: 0.03em; line-height: 1; white-space: nowrap; -webkit-text-stroke: calc(var(--u) * 0.13) #ffffff; paint-order: stroke fill; text-shadow: -0.5px -0.5px 0 #ffffff, 0.5px -0.5px 0 #ffffff, -0.5px 0.5px 0 #ffffff, 0.5px 0.5px 0 #ffffff; }
         .glass-select { 
-            background: transparent; color: #777; border: 0; font-family: inherit; 
-            font-size: calc(var(--u) * 0.75); font-weight: 700; cursor: pointer;
+            background: transparent; color: #8c8c8c; border: 0; font-family: inherit; 
+            font-size: calc(var(--u) * 0.82); font-weight: 700; cursor: pointer;
             -webkit-appearance: none; appearance: none;
             outline: none; padding: 0; margin: 0; height: auto; min-height: 0;
-            text-align: center; text-transform: uppercase; line-height: 1;
+            text-align: center; text-transform: uppercase; line-height: 1; white-space: nowrap;
         }
-        .glass-select option { background: #111; color: white; }
-        #custom-footer { width: 96%; flex-shrink: 0; margin: 0 0 calc(var(--u) * 0.45) 0; padding: calc(var(--u) * 0.25) calc(var(--u) * 0.8); font-size: calc(var(--u) * 1.9); line-height: 1.15; color: white; text-align: center; border: 1px dashed transparent; border-radius: calc(var(--u) * 0.8); font-weight: 700; text-shadow: 0 0 10px rgba(255,183,3,0.3); box-sizing: border-box; position: relative; z-index: 6; }
+        .glass-select option { background: #141414; color: #fff; font-size: 16px; }
+
+        /* Футер на полупрозрачной затемнённой подложке liquid glass, как плашки кранов */
+        #custom-footer { 
+            width: 96%; flex-shrink: 0; margin: 0 0 calc(var(--u) * 0.55) 0;
+            padding: calc(var(--u) * 0.55) calc(var(--u) * 1.4);
+            font-size: calc(var(--u) * 1.85); line-height: 1.2;
+            color: #f6f2e8;
+            text-align: center;
+            background: linear-gradient(155deg, rgba(22, 22, 26, 0.88) 0%, rgba(10, 10, 13, 0.94) 55%, rgba(5, 5, 7, 0.97) 100%);
+            border: 1px solid rgba(191, 168, 114, 0.34);
+            border-radius: calc(var(--u) * 0.9);
+            box-shadow:
+                0 6px 18px rgba(0, 0, 0, 0.85),
+                inset 0 1px 0 rgba(255, 255, 255, 0.14),
+                inset 0 -1px 0 rgba(191, 168, 114, 0.12);
+            font-weight: 700;
+            text-shadow: 0 1px 4px rgba(0, 0, 0, 0.92);
+            box-sizing: border-box; position: relative; z-index: 6;
+            overflow: hidden;
+        }
+        #custom-footer::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: inherit;
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.06) 0%, rgba(255, 255, 255, 0.0) 48%);
+            pointer-events: none;
+        }
         body:not(.edit-mode) #custom-footer { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        body:not(.edit-mode) #custom-footer:empty { display: none; }
         
-        #admin-menu-wrapper { position: fixed; top: calc(var(--u) * 10.5); left: 2%; bottom: auto; display: none; flex-direction: column; align-items: flex-start; gap: 6px; z-index: 1000; }
+        /* Крупные и удобные элементы управления в режиме редактирования */
+        #admin-menu-wrapper { position: fixed; top: calc(var(--u) * 10.2); left: 2%; bottom: auto; display: none; flex-direction: column; align-items: flex-start; gap: 8px; z-index: 1000; }
         body.edit-mode #admin-menu-wrapper { display: flex; }
-        .btn-main-menu { background: #1a1a1a; color: #fff; border: 1px solid #444; padding: 4px 10px; border-radius: 6px; cursor: pointer; font-family: inherit; font-size: 12px; font-weight: 600; transition: 0.2s; box-shadow: 0 4px 15px rgba(0,0,0,0.5); }
-        .btn-main-menu:hover { background: #2a2a2a; border-color: #666; }
+        .btn-main-menu { background: #1a1a1a; color: #fff; border: 1px solid #555; padding: max(8px, calc(var(--u) * 0.7)) max(14px, calc(var(--u) * 1.4)); border-radius: 8px; cursor: pointer; font-family: inherit; font-size: max(15px, calc(var(--u) * 1.65)); font-weight: 600; transition: 0.2s; box-shadow: 0 4px 15px rgba(0,0,0,0.65); }
+        .btn-main-menu:hover { background: #2a2a2a; border-color: #777; }
         .btn-main-menu.active { background: var(--accent-color); border-color: #fff; box-shadow: 0 0 15px rgba(128, 0, 32, 0.8); }
         
         #admin-actions-list { 
-            display: none; flex-direction: column; gap: 6px; background: rgba(20,20,20,0.95); 
-            padding: 10px; border-radius: 8px; border: 1px solid #333; backdrop-filter: blur(5px); 
-            box-shadow: 0 8px 25px rgba(0,0,0,0.7); position: absolute; top: calc(100% + 6px); bottom: auto; left: 0; 
+            display: none; flex-direction: column; gap: max(7px, calc(var(--u) * 0.65)); background: rgba(20,20,20,0.97); 
+            padding: max(12px, calc(var(--u) * 1.1)); border-radius: 10px; border: 1px solid #444; 
+            box-shadow: 0 8px 28px rgba(0,0,0,0.85); position: absolute; top: calc(100% + 8px); bottom: auto; left: 0; 
         }
         #admin-actions-list.show { display: flex; }
-        .btn-control { background: #222; color: #aaa; border: 1px solid #444; padding: 8px 14px; border-radius: 4px; cursor: pointer; font-family: inherit; font-size: 13px; transition: 0.15s; min-width: 200px; text-align: left; display: flex; align-items: center; gap: 8px; }
-        .btn-control:hover { background: #333; color: #fff; border-color: #666; }
-        .btn-danger { color: #ffadad; border-color: #600; }
+        .btn-control { background: #222; color: #ddd; border: 1px solid #555; padding: max(10px, calc(var(--u) * 0.85)) max(16px, calc(var(--u) * 1.5)); border-radius: 6px; cursor: pointer; font-family: inherit; font-size: max(15px, calc(var(--u) * 1.6)); font-weight: 600; transition: 0.15s; min-width: max(250px, calc(var(--u) * 26)); text-align: left; display: flex; align-items: center; gap: 10px; white-space: nowrap; }
+        .btn-control:hover { background: #333; color: #fff; border-color: #777; }
+        .btn-danger { color: #ffadad; border-color: #700; }
         .btn-danger:hover { background: #500; color: #fff; border-color: #a00; }
         #themes-submenu {
-            display: none; flex-direction: column; gap: 4px; padding: 6px;
-            background: #141414; border: 1px solid #383838; border-radius: 4px;
+            display: none; flex-direction: column; gap: 6px; padding: 8px;
+            background: #141414; border: 1px solid #444; border-radius: 6px;
         }
         #themes-submenu.show { display: flex; }
         .btn-theme-option {
-            background: #1e1e1e; color: #bbb; border: 1px solid #333; padding: 6px 10px;
-            border-radius: 4px; cursor: pointer; font-family: inherit; font-size: 12px;
+            background: #1e1e1e; color: #ddd; border: 1px solid #444; padding: max(9px, calc(var(--u) * 0.75)) max(12px, calc(var(--u) * 1.2));
+            border-radius: 6px; cursor: pointer; font-family: inherit; font-size: max(14px, calc(var(--u) * 1.5)); font-weight: 600;
             text-align: left; display: flex; justify-content: space-between; align-items: center;
             transition: 0.15s;
         }
         .btn-theme-option:hover { background: #2c2c2c; color: #fff; }
-        .btn-theme-option.active-theme { border-color: var(--led-glow); color: #fff; background: rgba(255, 183, 3, 0.12); }
+        .btn-theme-option.active-theme { border-color: var(--led-glow); color: #fff; background: rgba(255, 183, 3, 0.14); }
         
-        body.edit-mode .editable { border-bottom: 1px dashed #444; min-width: 20px; padding: 0 4px; }
-        body.edit-mode .editable-input { border-bottom: 1px dashed #444; }
-        body.edit-mode #custom-footer { border-color: rgba(255, 255, 255, 0.2); }
-        body.edit-mode .glass-select { border-bottom: 1px dashed #444; -webkit-appearance: auto; appearance: auto; }
-        body.edit-mode .editable:focus, body.edit-mode .editable-input:focus { outline: none; background: rgba(255,255,255,0.05); border-radius: 3px; }
+        body.edit-mode .editable { border-bottom: 1px dashed #666; min-width: 24px; padding: 0 5px; font-size: max(14px, inherit); }
+        body.edit-mode .editable-input { border-bottom: 1px dashed #666; }
+        body.edit-mode .name-input { font-size: max(16px, calc(var(--u) * 1.9)); }
+        body.edit-mode .style-input { font-size: max(14px, calc(var(--u) * 1.4)); }
+        body.edit-mode .brewery-input { font-size: max(14px, calc(var(--u) * 1.4)); min-width: max(85px, calc(var(--u) * 8)); }
+        body.edit-mode .beer-details-row { font-size: max(13px, calc(var(--u) * 1.3)); }
+        body.edit-mode .val-highlight { font-size: max(14px, calc(var(--u) * 1.4)); }
+        body.edit-mode #custom-footer { border-style: dashed; border-color: rgba(255, 255, 255, 0.35); min-height: max(38px, calc(var(--u) * 3.8)); font-size: max(16px, calc(var(--u) * 1.85)); }
+        body.edit-mode .glass-select { 
+            border: 1px solid #666; border-radius: 5px; background: #161616; color: #fff;
+            font-size: max(13px, calc(var(--u) * 1.3)); padding: max(3px, calc(var(--u) * 0.25)) max(6px, calc(var(--u) * 0.5));
+            min-height: max(26px, calc(var(--u) * 2.4));
+            -webkit-appearance: auto; appearance: auto; 
+        }
+        body.edit-mode .editable:focus, body.edit-mode .editable-input:focus { outline: none; background: rgba(255,255,255,0.08); border-radius: 4px; border-bottom-color: var(--led-glow); }
         body.edit-mode .tap-item { cursor: grab; }
         
         #save-status { 
-            position: fixed; bottom: calc(var(--u) * 3); right: 220px; font-size: 12px; color: #444; 
-            background: rgba(255, 255, 255, 0.9); padding: 5px 10px; border-radius: 4px; 
-            opacity: 0; transition: 0.5s; z-index: 90; display: none; font-weight: 700; 
-            box-shadow: 0 2px 10px rgba(0,0,0,0.5); 
+            position: fixed; bottom: calc(var(--u) * 3); right: 2%; font-size: max(14px, calc(var(--u) * 1.45)); color: #111; 
+            background: rgba(255, 255, 255, 0.94); padding: max(7px, calc(var(--u) * 0.6)) max(14px, calc(var(--u) * 1.2)); border-radius: 6px; 
+            opacity: 0; transition: opacity 0.4s; z-index: 1050; display: none; font-weight: 700; 
+            box-shadow: 0 4px 14px rgba(0,0,0,0.6); pointer-events: none;
         }
         body.edit-mode #save-status { display: block; }
         
         .admin-modal { pointer-events: auto !important; z-index: 1000; display: none; }
         .modal-content-box { position: relative; background: #1a1a1a; border-radius: calc(var(--u) * 1); border: 1px solid #444; }
-        .btn-close-x { position: absolute; top: 10px; right: 15px; background: none; border: none; color: #666; font-size: calc(var(--u) * 4); cursor: pointer; transition: color 0.2s; z-index: 10; }
+        .btn-close-x { position: absolute; top: 10px; right: 15px; background: none; border: none; color: #888; font-size: max(28px, calc(var(--u) * 4)); cursor: pointer; transition: color 0.2s; z-index: 10; }
         .btn-close-x:hover { color: #fff; }
         .btn-trash { background: none; border: none; cursor: pointer; filter: grayscale(1); transition: 0.2s; }
         
         .logo-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: calc(var(--u) * 2.5); overflow-y: auto; align-content: start; }
         .logo-grid-item { position: relative; background: #222; border-radius: 8px; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; overflow: hidden; padding: calc(var(--u) * 1.5); box-sizing: border-box; height: calc(var(--u) * 14); }
         .logo-grid-item img { max-width: 100%; max-height: calc(var(--u) * 8); object-fit: contain; }
-        .logo-grid-name { font-size: calc(var(--u) * 1.3); color: #ccc; text-align: center; margin-top: calc(var(--u) * 1); width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-weight: 600; }
+        .logo-grid-name { font-size: max(13px, calc(var(--u) * 1.35)); color: #ccc; text-align: center; margin-top: calc(var(--u) * 1); width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-weight: 600; }
         .logo-grid-item .btn-trash { position: absolute; inset: 0; background: rgba(0,0,0,0.7); display: none; align-items: center; justify-content: center; font-size: calc(var(--u) * 4); color: #fff; width: 100%; height: 100%; margin: 0; border-radius: 0; }
         .logo-grid-item:hover .btn-trash { display: flex; }
         .logo-grid-item .btn-trash:hover { background: rgba(0,0,0,0.9); transform: scale(1.1); filter: grayscale(0); }
@@ -348,6 +409,7 @@
             pointer-events: none;
             z-index: 1;
             display: none;
+            transform: translateZ(0);
             background: 
                 radial-gradient(ellipse 58% 46% at 50% 62%, rgba(255, 145, 0, 0.28) 0%, rgba(190, 65, 0, 0.14) 48%, rgba(0, 0, 0, 0) 100%),
                 radial-gradient(ellipse at 50% 0%, #1c120c 0%, #090605 55%, #000000 100%);
@@ -361,35 +423,30 @@
             width: 100%;
             height: 88%;
         }
-        body.theme-halloween .tap-content {
-            background: rgba(14, 11, 10, 0.95);
-            border: 1px solid rgba(255, 140, 20, 0.36);
-            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.9), inset 0 0 4px rgba(255, 115, 0, 0.15);
+        body.theme-halloween .tap-content,
+        body.theme-halloween #custom-footer {
+            background: linear-gradient(155deg, rgba(22, 13, 9, 0.88) 0%, rgba(11, 7, 5, 0.94) 55%, rgba(6, 4, 3, 0.97) 100%);
+            border: 1px solid rgba(255, 145, 30, 0.42);
+            box-shadow:
+                0 8px 22px rgba(0, 0, 0, 0.9),
+                inset 0 1px 0 rgba(255, 195, 110, 0.16),
+                inset 0 -1px 0 rgba(255, 115, 0, 0.14);
         }
+        body.theme-halloween #custom-footer {
+            color: #fff2dc;
+            text-shadow: 0 1px 4px rgba(0, 0, 0, 0.95), 0 0 8px rgba(255, 145, 0, 0.25);
+        }
+        /* GPU-композитная анимация мерцания газовой лампы без перерисовки теней */
         body.theme-halloween .tap-content.gas-lamp-flicker {
+            will-change: opacity;
             animation: broken-gas-lamp 0.65s linear forwards;
         }
         @keyframes broken-gas-lamp {
-            0%, 100% {
-                border-color: rgba(255, 140, 20, 0.36);
-                box-shadow: 0 6px 15px rgba(0, 0, 0, 0.9), inset 0 0 4px rgba(255, 115, 0, 0.15);
-            }
-            12%, 42% {
-                border-color: rgba(80, 40, 10, 0.15);
-                box-shadow: 0 6px 15px rgba(0, 0, 0, 0.9);
-            }
-            24% {
-                border-color: rgba(255, 190, 70, 0.78);
-                box-shadow: 0 6px 15px rgba(0, 0, 0, 0.9), 0 0 10px rgba(255, 145, 0, 0.4), inset 0 0 8px rgba(255, 145, 0, 0.2);
-            }
-            65% {
-                border-color: rgba(90, 45, 10, 0.18);
-                box-shadow: 0 6px 15px rgba(0, 0, 0, 0.9);
-            }
-            82% {
-                border-color: rgba(255, 165, 40, 0.6);
-                box-shadow: 0 6px 15px rgba(0, 0, 0, 0.9), 0 0 8px rgba(255, 130, 0, 0.3);
-            }
+            0%, 100% { opacity: 1; }
+            12%, 42% { opacity: 0.66; }
+            24% { opacity: 0.98; }
+            65% { opacity: 0.72; }
+            82% { opacity: 0.96; }
         }
         body.theme-halloween .circled-number {
             width: calc(var(--u) * 5.2);
@@ -442,11 +499,12 @@
         body.theme-halloween #spider-rig { display: block; }
         #spider-pendulum-wrap {
             transform-origin: top center;
+            will-change: transform;
             animation: spider-pendulum 6s ease-in-out infinite;
         }
         @keyframes spider-pendulum {
-            0%, 100% { transform: rotate(-4deg); }
-            50%      { transform: rotate(4deg); }
+            0%, 100% { transform: rotate(-4deg) translateZ(0); }
+            50%      { transform: rotate(4deg) translateZ(0); }
         }
         #spider-thread {
             width: 1.5px;
@@ -488,7 +546,7 @@
         }
 
         /* =========================================================
-           ТЕМА "НОВОГОДНЯЯ" (Тёмный натуралистичный лёд, для Mi TV Stick)
+           ТЕМА "НОВОГОДНЯЯ" (Тёмный натуралистичный лёд, оптимизировано для Mi TV Stick)
            ========================================================= */
         #newyear-bg, #newyear-garland, #newyear-snow-canvas { display: none; pointer-events: none; }
 
@@ -504,6 +562,7 @@
             position: fixed;
             inset: 0;
             z-index: 1;
+            transform: translateZ(0);
             background:
                 radial-gradient(ellipse at 50% 58%, rgba(22, 68, 110, 0.16) 0%, rgba(8, 28, 52, 0.10) 45%, transparent 72%),
                 linear-gradient(180deg, #01040a 0%, #030d1b 58%, #01050c 100%);
@@ -517,13 +576,14 @@
             height: 88%;
         }
 
-        .tree-lights-g1 { animation: ny-twinkle-a 2.9s ease-in-out infinite; }
-        .tree-lights-g2 { animation: ny-twinkle-b 3.4s ease-in-out infinite 0.7s; }
-        .tree-lights-g3 { animation: ny-twinkle-a 2.6s ease-in-out infinite 1.3s; }
-        .tree-lights-g4 { animation: ny-twinkle-b 3.8s ease-in-out infinite 0.3s; }
+        .tree-lights-g1 { will-change: opacity; animation: ny-twinkle-a 2.9s ease-in-out infinite; }
+        .tree-lights-g2 { will-change: opacity; animation: ny-twinkle-b 3.4s ease-in-out infinite 0.7s; }
+        .tree-lights-g3 { will-change: opacity; animation: ny-twinkle-a 2.6s ease-in-out infinite 1.3s; }
+        .tree-lights-g4 { will-change: opacity; animation: ny-twinkle-b 3.8s ease-in-out infinite 0.3s; }
         #tree-star {
             transform-box: fill-box;
             transform-origin: center;
+            will-change: transform, opacity;
             animation: ny-star-pulse 3.2s ease-in-out infinite;
         }
         @keyframes ny-twinkle-a {
@@ -567,30 +627,27 @@
             width: 100%;
             height: calc(var(--u) * 13.5);
             z-index: 18;
+            transform: translateZ(0);
         }
-        .garland-c1 { animation: garland-flash 2.6s ease-in-out infinite; }
-        .garland-c2 { animation: garland-flash 2.6s ease-in-out infinite 0.65s; }
-        .garland-c3 { animation: garland-flash 2.6s ease-in-out infinite 1.3s; }
-        .garland-c4 { animation: garland-flash 2.6s ease-in-out infinite 1.95s; }
+        .garland-c1 { will-change: opacity; animation: garland-flash 2.6s ease-in-out infinite; }
+        .garland-c2 { will-change: opacity; animation: garland-flash 2.6s ease-in-out infinite 0.65s; }
+        .garland-c3 { will-change: opacity; animation: garland-flash 2.6s ease-in-out infinite 1.3s; }
+        .garland-c4 { will-change: opacity; animation: garland-flash 2.6s ease-in-out infinite 1.95s; }
         @keyframes garland-flash {
             0%, 100% { opacity: 0.95; }
             48% { opacity: 0.28; }
             65% { opacity: 0.82; }
         }
 
-        body.theme-newyear .tap-content {
+        body.theme-newyear .tap-content,
+        body.theme-newyear #custom-footer {
             background:
-                linear-gradient(125deg, rgba(140, 200, 235, 0.05) 0%, rgba(60, 120, 165, 0.01) 45%, rgba(130, 190, 230, 0.04) 100%),
-                linear-gradient(180deg, rgba(2, 10, 22, 0.88) 0%, rgba(5, 21, 40, 0.80) 100%);
-            border: 1px solid rgba(75, 145, 195, 0.24);
-            border-top: 1px solid rgba(18, 55, 90, 0.78);
-            border-left: 1px solid rgba(28, 75, 115, 0.58);
-            border-bottom: 1px solid rgba(125, 190, 230, 0.34);
-            border-right: 1px solid rgba(105, 170, 210, 0.28);
+                linear-gradient(155deg, rgba(8, 22, 42, 0.88) 0%, rgba(3, 11, 24, 0.94) 55%, rgba(2, 7, 16, 0.97) 100%);
+            border: 1px solid rgba(110, 185, 230, 0.34);
             box-shadow:
-                inset 0 4px 14px rgba(0, 4, 12, 0.94),
-                inset 0 -2px 5px rgba(100, 175, 220, 0.16),
-                0 1px 0 rgba(120, 185, 225, 0.14);
+                0 8px 22px rgba(0, 4, 12, 0.9),
+                inset 0 1px 0 rgba(195, 235, 255, 0.18),
+                inset 0 -1px 0 rgba(90, 170, 220, 0.14);
         }
 
         /* Номера кранов в бордово-красных ёлочных шариках */
@@ -614,20 +671,24 @@
             background-position: center;
         }
 
-        body.theme-newyear .name-input { color: #d62828; text-shadow: 0 0 8px rgba(214, 40, 40, 0.35), 0 1px 3px rgba(0, 0, 0, 0.9); }
-        body.theme-newyear .style-input { color: #8ab0c7; }
-        body.theme-newyear .beer-details-row { color: #5e7f96; }
-        body.theme-newyear .brewery-input { color: #37b24d; text-shadow: 0 1px 2px rgba(0, 0, 0, 0.9); }
-        body.theme-newyear .val-highlight { color: #c2dfef; text-shadow: 0 0 5px rgba(59, 143, 184, 0.35); }
-        body.theme-newyear .price-column { border-left: 1px solid rgba(75, 145, 195, 0.18); }
-        body.theme-newyear .price-wrapper { color: #d8ebf7; text-shadow: 0 1px 3px rgba(0, 8, 20, 0.9); }
+        body.theme-newyear .name-input { color: #e03131; text-shadow: 0 0 8px rgba(214, 40, 40, 0.35), 0 1px 3px rgba(0, 0, 0, 0.95); }
+        body.theme-newyear .style-input { color: #9ec2d8; }
+        body.theme-newyear .beer-details-row { color: #7498b0; }
+        body.theme-newyear .brewery-input { color: #40c057; text-shadow: 0 1px 2px rgba(0, 0, 0, 0.95); }
+        body.theme-newyear .val-highlight { color: #d0eaf8; text-shadow: 0 0 5px rgba(59, 143, 184, 0.35); }
+        body.theme-newyear .price-column { border-left: 1px solid rgba(110, 185, 230, 0.24); }
+        body.theme-newyear .price-wrapper { color: #e2f1fa; text-shadow: 0 1px 3px rgba(0, 8, 20, 0.95); }
         body.theme-newyear .price-label-text {
-            color: #4696bd;
+            color: #5cb5e0;
             -webkit-text-stroke: 0;
-            text-shadow: 0 0 4px rgba(59, 143, 184, 0.25);
+            text-shadow: 0 0 4px rgba(59, 143, 184, 0.3);
         }
-        body.theme-newyear .glass-select { color: #6e92a8; }
-        body.theme-newyear #custom-footer { color: #ffd166; -webkit-text-stroke: calc(var(--u) * 0.1) #ffffff; paint-order: stroke fill; text-shadow: 0 0 12px rgba(255, 209, 102, 0.5); }
+        body.theme-newyear .glass-select { color: #8cb2c9; }
+        body.theme-newyear #custom-footer {
+            color: #eef8ff;
+            -webkit-text-stroke: 0;
+            text-shadow: 0 1px 4px rgba(0, 8, 20, 0.95), 0 0 10px rgba(130, 210, 255, 0.32);
+        }
 
         body.theme-newyear #newyear-snow-canvas {
             display: block;
@@ -636,12 +697,18 @@
             width: 100%;
             height: 100%;
             z-index: 900;
+            transform: translateZ(0);
+            will-change: transform;
         }
 
-        @media screen and (max-width: 1024px) and (orientation: portrait) {
+        /* Адаптивная верстка для мобильных устройств (портрет и альбом) и портретных планшетов, без влияния на 4K/FullHD/HD ТВ */
+        @media screen and (max-width: 1024px) and (orientation: portrait),
+               screen and (max-width: 767px),
+               screen and (max-height: 500px) and (pointer: coarse) {
             html {
                 height: auto;
-                overflow: auto;
+                overflow-y: auto;
+                overflow-x: hidden;
             }
             body { 
                 position: static;
@@ -656,59 +723,75 @@
             header { 
                 position: relative; height: auto; min-height: unset;
                 display: flex; flex-wrap: wrap;
-                padding: 2vh 4%; width: 100%; margin-top: 0; box-sizing: border-box; justify-content: space-between;
-                align-items: center; gap: 2vh;
+                padding: 12px 4%; width: 100%; margin-top: 0; box-sizing: border-box; justify-content: space-between;
+                align-items: center; gap: 10px;
             }
             .main-title { 
                 position: static; transform: none; 
-                width: 100%; text-align: center; order: 3; margin-top: 1vh; 
-                font-size: 5.2vw; white-space: nowrap; line-height: 1.2;
+                width: 100%; text-align: center; order: 3; margin-top: 4px; 
+                font-size: clamp(18px, 5.2vw, 30px); white-space: nowrap; line-height: 1.2;
+                letter-spacing: 0.06em;
             }
-            .rune-container { width: auto !important; max-width: 48%; order: 1; justify-content: flex-start !important; }
-            .logo { width: auto !important; height: auto; max-width: 48%; order: 2; justify-content: flex-end !important; }
+            .rune-container { width: auto !important; max-width: 62%; order: 1; justify-content: flex-start !important; }
+            .logo { width: auto !important; height: auto; max-width: 34%; order: 2; justify-content: flex-end !important; }
             
-            #rune-symbol { font-size: 32px; margin-right: 12px; }
+            #rune-symbol { font-size: 28px; margin-right: 10px; }
             #rune-label { font-size: 10px; }
-            #rune-name { font-size: 16px; }
-            #rune-meaning { font-size: 12px; max-width: 140px; }
-            #logo-text { font-size: 22px; }
-            #logo-img { max-height: 60px; }
-            #columns-container { 
-                flex-direction: column; width: 94%; margin: 2vh auto; 
+            #rune-name { font-size: 15px; }
+            #rune-meaning { font-size: 11px; max-width: 48vw; white-space: normal; line-height: 1.2; }
+            #logo-text { font-size: 20px; }
+            #logo-img { max-height: 52px; }
+            #columns-container,
+            body.edit-mode #columns-container { 
+                flex-direction: column; width: 94%; margin: 14px auto; 
                 overflow: visible; display: flex; flex: none;
             }
             .column { display: flex; flex-direction: column; width: 100%; height: auto; gap: 0; }
             
-            .tap-item { flex: none; height: auto; margin-bottom: 15px; }
+            .tap-item { flex: none; height: auto; margin-bottom: 12px; align-items: stretch; }
             
             .circled-number { 
-                width: 40px; height: 40px; font-size: 20px; margin-right: 12px; flex-shrink: 0; 
+                width: 38px; height: 38px; font-size: 18px; margin-right: 10px; flex-shrink: 0; align-self: center;
             }
             body.theme-halloween .circled-number,
             body.theme-newyear .circled-number {
-                width: 44px; height: 44px; font-size: 18px; margin-right: 10px;
+                width: 42px; height: 42px; font-size: 17px; margin-right: 10px;
+                padding-top: 4px;
             }
             
             .tap-content { 
                 flex-direction: column; align-items: stretch; height: auto; min-height: unset; 
-                padding: 15px; gap: 15px; border-radius: 12px; overflow: visible;
+                padding: 13px 14px; gap: 11px; border-radius: 12px; overflow: hidden;
             }
+            body.edit-mode .tap-content { overflow: visible; }
             
-            .beer-info { width: 100%; flex: none; padding-right: 0; height: auto; align-items: flex-start; }
-            .brewery-logo-wrapper { width: 55px; height: 55px; margin-right: 15px; }
+            .beer-info { width: 100%; flex: none; padding-right: 0; height: auto; align-items: center; }
+            body.edit-mode .beer-info { flex-direction: column; align-items: stretch; gap: 8px; }
+            .brewery-logo-bg { right: 2px; width: 36%; max-width: 115px; height: 88%; }
+
+            .brewery-logo-wrapper { width: 100%; height: auto; margin-right: 0; margin-bottom: 2px; }
+            .brewery-logo-select { font-size: 15px; padding: 8px 10px; min-height: 40px; }
             
-            .name-input,
-            body:not(.edit-mode) .name-input { font-size: 18px; margin-bottom: 4px; white-space: normal; text-overflow: clip; line-height: 1.2; }
-            .style-input,
-            body:not(.edit-mode) .style-input { font-size: 15px; margin-bottom: 6px; white-space: normal; display: block; -webkit-line-clamp: unset; line-height: 1.2; word-break: break-word; }
-            .beer-details-row { font-size: 12px; gap: 6px; flex-wrap: wrap; white-space: normal; }
-            .brewery-input { font-size: 13px; min-width: 80px; max-width: 140px; }
-            .val-highlight { font-size: 14px; }
+            .name-input { font-size: clamp(16px, 4.5vw, 20px); margin-bottom: 4px; white-space: normal; text-overflow: clip; line-height: 1.2; word-break: normal; overflow-wrap: break-word; }
+            .style-input { font-size: clamp(13px, 3.6vw, 15px); margin-bottom: 6px; white-space: normal; text-overflow: clip; line-height: 1.25; word-break: normal; overflow-wrap: break-word; }
+            .beer-details-row { font-size: 12px; gap: 6px; flex-wrap: nowrap; white-space: nowrap; }
+            .brewery-input { font-size: 13px; min-width: 0; max-width: none; flex: 1 1 auto; }
+            .val-highlight { font-size: 13px; }
+
+            body.edit-mode .name-input { font-size: 17px; padding: 4px 2px; }
+            body.edit-mode .style-input { font-size: 15px; padding: 4px 2px; }
+            body.edit-mode .brewery-input { font-size: 15px; padding: 4px 2px; }
+            body.edit-mode .beer-details-row { font-size: 14px; flex-wrap: wrap; row-gap: 6px; }
+            body.edit-mode .val-highlight { font-size: 15px; }
             
             .price-column { 
-                width: 100%; min-width: 0; flex-direction: row; justify-content: space-around; 
-                border-left: none; border-top: 1px dashed rgba(255, 183, 3, 0.3); 
-                padding-top: 15px; gap: 10px; height: auto;
+                width: 100%; min-width: 0; flex-direction: row; justify-content: space-around; align-items: center;
+                border-left: none; border-top: 1px solid rgba(255, 255, 255, 0.14); 
+                padding-left: 0; padding-top: 11px; gap: 10px; height: auto;
+            }
+            body.theme-newyear .price-column {
+                border-left: none;
+                border-top: 1px solid rgba(110, 185, 230, 0.24);
             }
             .price-column::before,
             .price-column::after {
@@ -716,18 +799,22 @@
             }
             .price-column > div[style*="border-top"] { display: none !important; }
             
-            .price-block { gap: 6px; }
+            .price-block { gap: 5px; }
             .price-wrapper { font-size: 18px; }
-            .price-label-text { font-size: 12px; -webkit-text-stroke: 1.5px #ffffff; }
-            .glass-select { font-size: 10px; }
+            .price-label-text { font-size: 11px; -webkit-text-stroke: 1.2px #ffffff; }
+            .glass-select { font-size: 11px; }
+            body.edit-mode .glass-select { font-size: 14px; padding: 5px 8px; min-height: 34px; }
             #custom-footer,
-            body:not(.edit-mode) #custom-footer { font-size: 16px; padding: 15px; margin: 10px 0 30px 0; white-space: normal; }
+            body:not(.edit-mode) #custom-footer { font-size: 15px; padding: 12px 14px; margin: 6px 0 72px 0; white-space: normal; word-break: normal; border-radius: 12px; width: 94%; }
             
-            .modal-content-box { width: 90vw !important; height: 80vh !important; padding: 20px !important; }
-            .logo-grid { grid-template-columns: repeat(2, 1fr); }
+            .modal-content-box { width: 92vw !important; height: 82vh !important; padding: 20px !important; }
+            .logo-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+            .logo-grid-item { height: 130px; padding: 10px; }
+            .logo-grid-item img { max-height: 75px; }
             
-            #admin-menu-wrapper { top: auto; bottom: 15px; left: 15px; flex-direction: column-reverse; opacity: 0.85; }
-            #admin-actions-list { top: auto; bottom: 110%; }
+            #admin-menu-wrapper { top: auto; bottom: 14px; left: 14px; flex-direction: column-reverse; }
+            #admin-actions-list { top: auto; bottom: calc(100% + 8px); }
+            #save-status { bottom: 16px; right: 14px; }
         }
     </style>
 </head>
@@ -961,7 +1048,7 @@
         <div class="logo" id="logo-container">
             <input type="file" id="logo-file-input" style="display:none" accept="image/*">
             <img id="logo-img" src="">
-            <div class="editable" contenteditable="false" id="logo-text">V&amp;V</div>
+            <div class="editable" contenteditable="false" id="logo-text" enterkeyhint="done">V&amp;V</div>
         </div>
     </header>
 
@@ -1000,7 +1087,7 @@
         <div id="left-column" class="column"></div>
         <div id="right-column" class="column"></div>
     </div>
-    <div id="custom-footer" class="editable" contenteditable="false"></div>
+    <div id="custom-footer" class="editable" contenteditable="false" enterkeyhint="done"></div>
 
     <!-- СЛОЙ СНЕГА -->
     <canvas id="newyear-snow-canvas"></canvas>
@@ -1067,19 +1154,19 @@
         let hasToggledThemeLocally = false;
         const isLocalPreview = location.protocol === 'file:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1';
         const previewTaps = [
-            { number: 1, name: "VALHALLA WINTER PILS", brewery: "Nordic Brew", style: "German Pilsner", abv: "4.9", ibu: "32", glassPrice: "320", glassLabel: "Бокал 0,5", litrePrice: "510", isStopped: false, breweryLogoName: "" },
-            { number: 2, name: "FROSTBITE TRIPEL", brewery: "Abbey North", style: "Belgian Tripel", abv: "8.2", ibu: "26", glassPrice: "390", glassLabel: "Бокал 0,4", litrePrice: "620", isStopped: false, breweryLogoName: "" },
-            { number: 3, name: "СИБИРСКИЙ МОРОЗ", brewery: "Jaws Brewery", style: "American IPA", abv: "6.5", ibu: "58", glassPrice: "350", glassLabel: "Бокал 0,5", litrePrice: "560", isStopped: false, breweryLogoName: "" },
-            { number: 4, name: "BOHEMIAN SNOW", brewery: "Zatec", style: "Czech Pilsner", abv: "4.7", ibu: "30", glassPrice: "310", glassLabel: "Бокал 0,5", litrePrice: "495", isStopped: false, breweryLogoName: "" },
-            { number: 5, name: "MIDNIGHT VELVET", brewery: "O'Hara's", style: "Irish Dry Stout", abv: "4.3", ibu: "36", glassPrice: "370", glassLabel: "Бокал 0,5", litrePrice: "590", isStopped: false, breweryLogoName: "" },
-            { number: 6, name: "GLACIER HAZE", brewery: "Sierra Frost", style: "New England IPA", abv: "6.8", ibu: "45", glassPrice: "410", glassLabel: "Бокал 0,4", litrePrice: "655", isStopped: false, breweryLogoName: "" },
-            { number: 7, name: "МАНДАРИНОВЫЙ САУР", brewery: "Zagovor", style: "Fruited Sour Ale", abv: "5.2", ibu: "10", glassPrice: "380", glassLabel: "Бокал 0,4", litrePrice: "610", isStopped: false, breweryLogoName: "" },
-            { number: 8, name: "ПРЯНЫЙ ПОРТЕР", brewery: "AF Brew", style: "Baltic Porter", abv: "7.8", ibu: "34", glassPrice: "390", glassLabel: "Бокал 0,4", litrePrice: "620", isStopped: false, breweryLogoName: "" },
-            { number: 9, name: "ЗИМНИЙ СИДР", brewery: "Minsk Cider", style: "Semi-Sweet Cider", abv: "4.8", ibu: "0", glassPrice: "290", glassLabel: "Бокал 0,5", litrePrice: "465", isStopped: false, breweryLogoName: "" },
-            { number: 10, name: "ТОМАТНЫЙ ГОЗЕ", brewery: "Salden's", style: "Tomato Gose", abv: "5.0", ibu: "12", glassPrice: "360", glassLabel: "Бокал 0,4", litrePrice: "575", isStopped: false, breweryLogoName: "" },
-            { number: 11, name: "KRIEK DE NOEL", brewery: "Liefmans", style: "Fruit Lambic", abv: "4.2", ibu: "11", glassPrice: "420", glassLabel: "Бокал 0,33", litrePrice: "670", isStopped: false, breweryLogoName: "" },
-            { number: 12, name: "ИМПЕРСКИЙ СТАУТ", brewery: "Stamm", style: "Imperial Stout", abv: "11.0", ibu: "60", glassPrice: "460", glassLabel: "Бокал 0,33", litrePrice: "735", isStopped: false, breweryLogoName: "" },
-            { number: 13, name: "ЕЛОВЫЙ ЭЛЬ", brewery: "Bakunin", style: "Winter Ale", abv: "6.0", ibu: "28", glassPrice: "340", glassLabel: "Бокал 0,5", litrePrice: "545", isStopped: false, breweryLogoName: "" }
+            { number: 1, name: "VALHALLA WINTER PILS", brewery: "NORDIC BREW", style: "German Pilsner", abv: "4.9", ibu: "32", glassPrice: "320", glassLabel: "Бокал 0,5", litrePrice: "510", isStopped: false, breweryLogoName: "" },
+            { number: 2, name: "FROSTBITE TRIPEL", brewery: "ABBEY NORTH", style: "Belgian Tripel", abv: "8.2", ibu: "26", glassPrice: "390", glassLabel: "Бокал 0,4", litrePrice: "620", isStopped: false, breweryLogoName: "" },
+            { number: 3, name: "СИБИРСКИЙ МОРОЗ", brewery: "JAWS BREWERY", style: "American IPA", abv: "6.5", ibu: "58", glassPrice: "350", glassLabel: "Бокал 0,5", litrePrice: "560", isStopped: false, breweryLogoName: "" },
+            { number: 4, name: "BOHEMIAN SNOW", brewery: "ZATEC", style: "Czech Pilsner", abv: "4.7", ibu: "30", glassPrice: "310", glassLabel: "Бокал 0,5", litrePrice: "495", isStopped: false, breweryLogoName: "" },
+            { number: 5, name: "MIDNIGHT VELVET", brewery: "O'HARA'S", style: "Irish Dry Stout", abv: "4.3", ibu: "36", glassPrice: "370", glassLabel: "Бокал 0,5", litrePrice: "590", isStopped: false, breweryLogoName: "" },
+            { number: 6, name: "GLACIER HAZE", brewery: "SIERRA FROST", style: "New England IPA", abv: "6.8", ibu: "45", glassPrice: "410", glassLabel: "Бокал 0,4", litrePrice: "655", isStopped: false, breweryLogoName: "" },
+            { number: 7, name: "МАНДАРИНОВЫЙ САУР", brewery: "ZAGOVOR", style: "Fruited Sour Ale", abv: "5.2", ibu: "10", glassPrice: "380", glassLabel: "Бокал 0,4", litrePrice: "610", isStopped: false, breweryLogoName: "" },
+            { number: 8, name: "ПРЯНЫЙ ПОРТЕР", brewery: "AF BREW", style: "Baltic Porter", abv: "7.8", ibu: "34", glassPrice: "390", glassLabel: "Бокал 0,4", litrePrice: "620", isStopped: false, breweryLogoName: "" },
+            { number: 9, name: "ЗИМНИЙ СИДР", brewery: "MINSK CIDER", style: "Semi-Sweet Cider", abv: "4.8", ibu: "0", glassPrice: "290", glassLabel: "Бокал 0,5", litrePrice: "465", isStopped: false, breweryLogoName: "" },
+            { number: 10, name: "ТОМАТНЫЙ ГОЗЕ", brewery: "SALDEN'S", style: "Tomato Gose", abv: "5.0", ibu: "12", glassPrice: "360", glassLabel: "Бокал 0,4", litrePrice: "575", isStopped: false, breweryLogoName: "" },
+            { number: 11, name: "KRIEK DE NOEL", brewery: "LIEFMANS", style: "Fruit Lambic", abv: "4.2", ibu: "11", glassPrice: "420", glassLabel: "Бокал 0,33", litrePrice: "670", isStopped: false, breweryLogoName: "" },
+            { number: 12, name: "ИМПЕРСКИЙ СТАУТ", brewery: "STAMM", style: "Imperial Stout", abv: "11.0", ibu: "60", glassPrice: "460", glassLabel: "Бокал 0,33", litrePrice: "735", isStopped: false, breweryLogoName: "" },
+            { number: 13, name: "ЕЛОВЫЙ ЭЛЬ", brewery: "BAKUNIN", style: "Winter Ale", abv: "6.0", ibu: "28", glassPrice: "340", glassLabel: "Бокал 0,5", litrePrice: "545", isStopped: false, breweryLogoName: "" }
         ];
         let appData = { taps: previewTaps, footer: "Добро пожаловать!", logoText: "V&V", knownNames: [], knownBreweries: [], breweryLogos: {}, theme: isLocalPreview ? "newyear" : "standard" };
 
@@ -1294,7 +1381,7 @@
         }
 
         // =========================================================
-        // ЛОГИКА НОВОГОДНЕЙ ТЕМЫ (Ёлка по дате, гирлянда, натуральный снег)
+        // ЛОГИКА НОВОГОДНЕЙ ТЕМЫ (Ёлка по дате, гирлянда, оптимизированный снег)
         // =========================================================
         function buildNewYearGarland() {
             const layer = document.getElementById('garland-bulbs-layer');
@@ -1327,7 +1414,7 @@
                     svgHtml += `
                         <g class="${c.cls}">
                             <rect x="${(x - 1.5).toFixed(1)}" y="${(y - 0.5).toFixed(1)}" width="3" height="4.5" rx="0.8" fill="#0c1f16"/>
-                            <circle cx="${x.toFixed(1)}" cy="${(y + 9).toFixed(1)}" r="18" fill="${c.glow}"/>
+                            <circle cx="${x.toFixed(1)}" cy="${(y + 9).toFixed(1)}" r="15" fill="${c.glow}"/>
                             <ellipse cx="${x.toFixed(1)}" cy="${(y + 8.5).toFixed(1)}" rx="2.8" ry="4.5" fill="${c.fill}"/>
                             <circle cx="${x.toFixed(1)}" cy="${(y + 7.5).toFixed(1)}" r="1.2" fill="${c.core}" opacity="0.9"/>
                         </g>`;
@@ -1426,13 +1513,13 @@
             lights.forEach((l, i) => {
                 if (l.d <= activeDay) {
                     const gIdx = i % 4;
-                    groups[gIdx] += `<circle cx="${l.x}" cy="${l.y}" r="10" fill="${l.c}" opacity="0.16"/><circle cx="${l.x}" cy="${l.y}" r="2.8" fill="${l.c}" opacity="0.92"/>`;
+                    groups[gIdx] += `<circle cx="${l.x}" cy="${l.y}" r="9" fill="${l.c}" opacity="0.16"/><circle cx="${l.x}" cy="${l.y}" r="2.8" fill="${l.c}" opacity="0.92"/>`;
                 }
             });
             lightsLayer.innerHTML = groups.map((g, i) => `<g class="tree-lights-g${i + 1}">${g}</g>`).join('');
         }
 
-        // Натуралистичный движок снега: только на верхних плашках (1 кран i=0 и 8 кран i=7) + низ страницы с таянием
+        // Оптимизированный движок снега с пониженным разрешением буфера и переиспользованием объектов для плавности на Xiaomi Mi TV Stick
         const snowEngine = {
             canvas: null,
             ctx: null,
@@ -1445,6 +1532,9 @@
             bottomCols: [],
             bottomBinSize: 8,
             lastTime: 0,
+            cssWidth: 0,
+            cssHeight: 0,
+            scale: 1,
             width: 0,
             height: 0,
 
@@ -1470,10 +1560,14 @@
 
             resize() {
                 if (!this.canvas) return;
-                this.width = document.documentElement.clientWidth || window.innerWidth;
-                this.height = document.documentElement.clientHeight || window.innerHeight;
+                this.cssWidth = document.documentElement.clientWidth || window.innerWidth;
+                this.cssHeight = document.documentElement.clientHeight || window.innerHeight;
+                this.scale = Math.min(1, 960 / Math.max(1, this.cssWidth));
+                this.width = Math.max(1, Math.round(this.cssWidth * this.scale));
+                this.height = Math.max(1, Math.round(this.cssHeight * this.scale));
                 this.canvas.width = this.width;
                 this.canvas.height = this.height;
+                this.bottomBinSize = Math.max(5, Math.round(8 * this.scale));
                 const colCount = Math.max(10, Math.ceil(this.width / this.bottomBinSize));
                 this.bottomCols = new Array(colCount).fill(0);
                 this.bottomParticles = [];
@@ -1481,24 +1575,24 @@
             },
 
             refreshCardBounds() {
-                // Верхние плашки обеих колонок (i=0 и i=7)
                 const indices = [0, 7];
                 const next = [];
+                const s = this.scale;
                 indices.forEach((tapIdx, slot) => {
                     const el = document.querySelector(`.tap-item[data-i="${tapIdx}"] .tap-content`);
                     if (el) {
                         const r = el.getBoundingClientRect();
                         if (r.width > 0 && r.height > 0) {
                             const old = this.targetCards[slot];
-                            const left = r.left + 8;
-                            const width = Math.max(20, r.width - 16);
-                            const binSize = 6;
+                            const left = (r.left + 8) * s;
+                            const width = Math.max(16, (r.width - 16) * s);
+                            const binSize = Math.max(4, Math.round(6 * s));
                             const colCount = Math.max(8, Math.ceil(width / binSize));
                             next.push({
                                 left,
                                 right: left + width,
                                 width,
-                                top: r.top,
+                                top: r.top * s,
                                 binSize,
                                 cols: old && old.cols.length === colCount ? old.cols : new Array(colCount).fill(0),
                                 particles: old ? old.particles : [],
@@ -1510,18 +1604,18 @@
                 this.targetCards = next;
             },
 
-            spawnFlake(randomY = false) {
-                const r = 1.6 + Math.random() * 2.8;
-                return {
-                    x: Math.random() * (this.width || 1280),
-                    y: randomY ? Math.random() * (this.height || 720) : -12,
-                    r,
-                    vy: 22 + r * 9 + Math.random() * 14,
-                    vx: (Math.random() - 0.5) * 12,
-                    swayPhase: Math.random() * Math.PI * 2,
-                    alpha: 0.35 + Math.random() * 0.55,
-                    fromShed: false
-                };
+            resetFlake(f, randomY = false) {
+                const s = this.scale;
+                const r = (1.6 + Math.random() * 2.6) * s;
+                f.x = Math.random() * (this.width || 960);
+                f.y = randomY ? Math.random() * (this.height || 540) : -10 * s;
+                f.r = r;
+                f.vy = (22 * s) + r * 9 + (Math.random() * 14 * s);
+                f.vx = (Math.random() - 0.5) * 12 * s;
+                f.swayPhase = Math.random() * Math.PI * 2;
+                f.alpha = 0.35 + Math.random() * 0.55;
+                f.fromShed = false;
+                return f;
             },
 
             start() {
@@ -1529,8 +1623,8 @@
                 if (!this.canvas) this.init();
                 this.resize();
                 if (this.flakes.length === 0) {
-                    const count = Math.min(72, Math.max(42, Math.floor(this.width / 22)));
-                    for (let i = 0; i < count; i++) this.flakes.push(this.spawnFlake(true));
+                    const count = Math.min(54, Math.max(32, Math.floor(this.cssWidth / 30)));
+                    for (let i = 0; i < count; i++) this.flakes.push(this.resetFlake({}, true));
                 }
                 this.running = true;
                 this.lastTime = performance.now();
@@ -1557,15 +1651,18 @@
             step(dt) {
                 const w = this.width;
                 const h = this.height;
+                const s = this.scale;
+                const maxCardPile = 10 * s;
+                const maxBottomPile = 32 * s;
 
                 for (let i = 0; i < this.flakes.length; i++) {
                     const f = this.flakes[i];
                     f.swayPhase += dt * 1.3;
-                    f.x += (f.vx + Math.sin(f.swayPhase) * 9) * dt;
+                    f.x += (f.vx + Math.sin(f.swayPhase) * 9 * s) * dt;
                     f.y += f.vy * dt;
 
-                    if (f.x < -12) f.x = w + 12;
-                    if (f.x > w + 12) f.x = -12;
+                    if (f.x < -10 * s) f.x = w + 10 * s;
+                    if (f.x > w + 10 * s) f.x = -10 * s;
 
                     let landed = false;
                     if (!f.fromShed) {
@@ -1574,17 +1671,17 @@
                             if (f.x >= card.left && f.x <= card.right) {
                                 const colIdx = Math.min(card.cols.length - 1, Math.max(0, Math.floor((f.x - card.left) / card.binSize)));
                                 const surfaceY = card.top - card.cols[colIdx];
-                                if (f.y >= surfaceY - 2 && f.y <= card.top + 4 && card.cols[colIdx] < 11) {
-                                    if (card.particles.length < 220) {
+                                if (f.y >= surfaceY - 2 && f.y <= card.top + 4 && card.cols[colIdx] < maxCardPile) {
+                                    if (card.particles.length < 95) {
                                         card.particles.push({
-                                            x: f.x + (Math.random() - 0.5) * 2,
+                                            x: f.x + (Math.random() - 0.5) * 2 * s,
                                             y: surfaceY - f.r * 0.35,
-                                            r: f.r * 0.9,
+                                            r: f.r * 1.05,
                                             alpha: Math.min(0.88, f.alpha + 0.15)
                                         });
-                                        card.cols[colIdx] = Math.min(11, card.cols[colIdx] + f.r * 0.42);
+                                        card.cols[colIdx] = Math.min(maxCardPile, card.cols[colIdx] + f.r * 0.48);
                                     }
-                                    this.flakes[i] = this.spawnFlake(false);
+                                    this.resetFlake(f, false);
                                     landed = true;
                                     break;
                                 }
@@ -1596,36 +1693,36 @@
                     const bCol = Math.min(this.bottomCols.length - 1, Math.max(0, Math.floor(f.x / this.bottomBinSize)));
                     const bSurfaceY = h - this.bottomCols[bCol];
                     if (f.y >= bSurfaceY - 2) {
-                        if (this.bottomCols[bCol] < 38 && this.bottomParticles.length < 340) {
+                        if (this.bottomCols[bCol] < maxBottomPile && this.bottomParticles.length < 140) {
                             this.bottomParticles.push({
                                 x: f.x,
                                 y: bSurfaceY - f.r * 0.3,
-                                r: f.r,
+                                r: f.r * 1.15,
                                 alpha: Math.min(0.82, f.alpha + 0.1),
                                 col: bCol,
                                 life: 14 + Math.random() * 12
                             });
-                            this.bottomCols[bCol] = Math.min(38, this.bottomCols[bCol] + f.r * 0.45);
+                            this.bottomCols[bCol] = Math.min(maxBottomPile, this.bottomCols[bCol] + f.r * 0.5);
                         }
-                        this.flakes[i] = this.spawnFlake(false);
+                        this.resetFlake(f, false);
                     }
                 }
 
                 for (let c = 0; c < this.targetCards.length; c++) {
                     const card = this.targetCards[c];
                     card.shedTimer -= dt * 1000;
-                    if (card.shedTimer <= 0 && card.particles.length > 18) {
-                        const dropCount = Math.min(24, Math.floor(card.particles.length * 0.45));
+                    if (card.shedTimer <= 0 && card.particles.length > 14) {
+                        const dropCount = Math.min(18, Math.floor(card.particles.length * 0.45));
                         for (let k = 0; k < dropCount; k++) {
                             const idx = Math.floor(Math.random() * card.particles.length);
                             const p = card.particles.splice(idx, 1)[0];
-                            if (p && this.flakes.length < 110) {
+                            if (p && this.flakes.length < 76) {
                                 this.flakes.push({
                                     x: p.x,
-                                    y: p.y + 3,
+                                    y: p.y + 3 * s,
                                     r: p.r,
-                                    vy: 42 + Math.random() * 35,
-                                    vx: (Math.random() - 0.5) * 18,
+                                    vy: (42 + Math.random() * 35) * s,
+                                    vx: (Math.random() - 0.5) * 18 * s,
                                     swayPhase: Math.random() * Math.PI * 2,
                                     alpha: p.alpha,
                                     fromShed: true
@@ -1636,7 +1733,7 @@
                         for (let j = 0; j < card.particles.length; j++) {
                             const p = card.particles[j];
                             const colIdx = Math.min(card.cols.length - 1, Math.max(0, Math.floor((p.x - card.left) / card.binSize)));
-                            card.cols[colIdx] = Math.min(11, Math.max(card.cols[colIdx], card.top - p.y));
+                            card.cols[colIdx] = Math.min(maxCardPile, Math.max(card.cols[colIdx], card.top - p.y));
                         }
                         card.shedTimer = 11000 + Math.random() * 12000;
                     }
@@ -1647,7 +1744,7 @@
                     bp.life -= dt;
                     if (bp.life < 4) {
                         bp.alpha = Math.max(0, (bp.life / 4) * 0.7);
-                        bp.y += dt * 1.6;
+                        bp.y += dt * 1.6 * s;
                     }
                     if (bp.life <= 0) {
                         this.bottomCols[bp.col] = Math.max(0, this.bottomCols[bp.col] - bp.r * 0.45);
@@ -1666,24 +1763,24 @@
                     const pts = this.targetCards[c].particles;
                     for (let i = 0; i < pts.length; i++) {
                         const p = pts[i];
-                        const sz = p.r * 2.6;
+                        const sz = (p.r * 2.6) | 0;
                         ctx.globalAlpha = p.alpha;
-                        ctx.drawImage(sp, p.x - sz * 0.5, p.y - sz * 0.5, sz, sz);
+                        ctx.drawImage(sp, (p.x - sz * 0.5) | 0, (p.y - sz * 0.5) | 0, sz, sz);
                     }
                 }
 
                 for (let i = 0; i < this.bottomParticles.length; i++) {
                     const bp = this.bottomParticles[i];
-                    const sz = bp.r * 2.8;
+                    const sz = (bp.r * 2.8) | 0;
                     ctx.globalAlpha = bp.alpha;
-                    ctx.drawImage(sp, bp.x - sz * 0.5, bp.y - sz * 0.5, sz, sz);
+                    ctx.drawImage(sp, (bp.x - sz * 0.5) | 0, (bp.y - sz * 0.5) | 0, sz, sz);
                 }
 
                 for (let i = 0; i < this.flakes.length; i++) {
                     const f = this.flakes[i];
-                    const sz = f.r * 2.6;
+                    const sz = (f.r * 2.6) | 0;
                     ctx.globalAlpha = f.alpha;
-                    ctx.drawImage(sp, f.x - sz * 0.5, f.y - sz * 0.5, sz, sz);
+                    ctx.drawImage(sp, (f.x - sz * 0.5) | 0, (f.y - sz * 0.5) | 0, sz, sz);
                 }
                 ctx.globalAlpha = 1;
             }
@@ -1917,6 +2014,39 @@
             saveStatus.style.opacity = 1;
             set(dbRef, appData).then(() => setTimeout(() => saveStatus.style.opacity = 0, 1000));
         }
+
+        function commitEditableField(el) {
+            const i = el.dataset.i, f = el.dataset.f;
+            let val = (el.tagName === 'INPUT') ? el.value : el.innerText;
+            val = val.replace(/\r?\n/g, ' ').trim();
+            if ((f === 'name' || f === 'brewery') && val) val = val.toUpperCase();
+            else if (f === 'style' && val) val = val.charAt(0).toUpperCase() + val.slice(1);
+            if (i !== undefined) {
+                if (f === 'litrePrice') {
+                    const trimmed = val.trim();
+                    if (trimmed !== String(appData.taps[i].litrePrice || '').trim()) {
+                        const basePrice = parseFloat(trimmed.replace(',', '.'));
+                        if (!isNaN(basePrice)) {
+                            const volMatch = (appData.taps[i].glassLabel || "Бокал 0,5").match(/(\d+[.,]\d+)/);
+                            const volCoeff = volMatch ? parseFloat(volMatch[1].replace(',', '.')) : 0.5;
+                            appData.taps[i].baseLitrePrice = basePrice;
+                            appData.taps[i].litrePrice = Math.round(basePrice * 0.8).toString();
+                            appData.taps[i].glassPrice = Math.round(basePrice * volCoeff).toString();
+                        } else {
+                            appData.taps[i].litrePrice = val;
+                            delete appData.taps[i].baseLitrePrice;
+                        }
+                    }
+                } else {
+                    appData.taps[i][f] = val;
+                }
+            }
+            else if (el.id === 'logo-text') appData.logoText = val;
+            else if (el.id === 'custom-footer') appData.footer = val;
+            save();
+            render();
+        }
+
         const glassOptions = ["Бокал 0,33", "Бокал 0,4", "Бокал 0,5"];
         function render() {
             updateViewportScale();
@@ -1927,7 +2057,7 @@
             footerEl.innerText = appData.footer || "";
             footerEl.contentEditable = isEditMode;
             document.getElementById('dl-names').innerHTML = (appData.knownNames || []).map(n => `<option value="${n}">`).join('');
-            document.getElementById('dl-breweries').innerHTML = (appData.knownBreweries || []).map(b => `<option value="${b}">`).join('');
+            document.getElementById('dl-breweries').innerHTML = (appData.knownBreweries || []).map(b => `<option value="${b.toUpperCase()}">`).join('');
             const lCol = document.getElementById('left-column'), rCol = document.getElementById('right-column');
             lCol.innerHTML = ''; rCol.innerHTML = '';
             (appData.taps || []).slice(0, 13).forEach((t, i) => {
@@ -1938,10 +2068,10 @@
                 Object.keys(appData.breweryLogos || {}).forEach(k => logoOptions += `<option value="${k}" ${t.breweryLogoName===k?'selected':''}>${k}</option>`);
                 logoOptions += `<option value="__UPLOAD__">➕ Загрузить...</option>`;
                 const currentGlass = t.glassLabel || "Бокал 0,5";
+                const breweryUpper = (t.brewery || '').toUpperCase();
                 const html = `<div class="tap-item" data-i="${i}" draggable="${isEditMode && !isStopped}">
                     <div class="circled-number">${t.number}</div>
                     <div class="tap-content">
-                        <div class="tap-logo-bg ${isStopped ? 'blurred-content' : ''}">${logoBgHtml}</div>
                         ${isStopped ? '<div class="stop-overlay"><div class="stop-text">КЕГ ПАЛ В БОЮ</div></div>' : ''}
                         <div class="tap-menu-container">
                             <div class="tap-menu-btn" data-i="${i}">⋮</div>
@@ -1951,27 +2081,28 @@
                             </div>
                         </div>
                         <div class="beer-info ${isStopped ? 'blurred-content' : ''}">
+                            <div class="tap-logo-bg">${logoBgHtml}</div>
                             <div class="brewery-logo-wrapper">
                                 ${isEditMode ? `<select class="brewery-logo-select" data-i="${i}" data-f="breweryLogoName">${logoOptions}</select>` : ''}
                             </div>
                             <div class="text-col">
-                                <div class="editable-input name-input" data-i="${i}" data-f="name" contenteditable="${isEditMode}">${t.name||''}</div>
-                                <div class="editable-input style-input" data-i="${i}" data-f="style" contenteditable="${isEditMode}" placeholder="Описание">${t.style||''}</div>
+                                <div class="editable-input name-input" data-i="${i}" data-f="name" contenteditable="${isEditMode}" enterkeyhint="done">${t.name||''}</div>
+                                <div class="editable-input style-input" data-i="${i}" data-f="style" contenteditable="${isEditMode}" enterkeyhint="done" placeholder="Описание">${t.style||''}</div>
                                 <div class="beer-details-row">
-                                    <input type="text" class="editable-input brewery-input" data-i="${i}" data-f="brewery" list="dl-breweries" value="${t.brewery||''}" placeholder="Пивоварня" ${!isEditMode?'readonly':''}>
-                                    <span>|</span> <span class="lbl-bold">ABV</span> <span class="editable val-highlight" contenteditable="${isEditMode}" data-i="${i}" data-f="abv">${t.abv||'0'}</span>%
-                                    <span>|</span> <span class="lbl-bold">IBU</span> <span class="editable val-highlight" contenteditable="${isEditMode}" data-i="${i}" data-f="ibu">${t.ibu||'0'}</span>
+                                    <input type="text" class="editable-input brewery-input" data-i="${i}" data-f="brewery" list="dl-breweries" value="${breweryUpper}" placeholder="ПИВОВАРНЯ" enterkeyhint="done" ${!isEditMode?'readonly':''}>
+                                    <span>|</span> <span class="lbl-bold">ABV</span> <span class="editable val-highlight" contenteditable="${isEditMode}" enterkeyhint="done" data-i="${i}" data-f="abv">${t.abv||'0'}</span><span>%</span>
+                                    <span>|</span> <span class="lbl-bold">IBU</span> <span class="editable val-highlight" contenteditable="${isEditMode}" enterkeyhint="done" data-i="${i}" data-f="ibu">${t.ibu||'0'}</span>
                                 </div>
                             </div>
                         </div>
                         <div class="price-column ${isStopped ? 'blurred-content' : ''}">
                             <div class="price-block">
-                                <div class="price-wrapper"><span class="editable" contenteditable="${isEditMode}" data-i="${i}" data-f="glassPrice">${t.glassPrice||''}</span>₽</div>
+                                <div class="price-wrapper"><span class="editable" contenteditable="${isEditMode}" enterkeyhint="done" data-i="${i}" data-f="glassPrice">${t.glassPrice||''}</span>₽</div>
                                 <select class="glass-select" data-i="${i}" data-f="glassLabel" ${!isEditMode?'style="pointer-events:none"':''}>${glassOptions.map(opt => `<option value="${opt}" ${currentGlass===opt?'selected':''}>${opt}</option>`).join('')}</select>
                             </div>
-                            <div style="border-top: 1px solid rgba(255,255,255,0.05); width: 60%; flex: 0 0 1px; margin: calc(var(--u) * 0.35) 0;"></div>
+                            <div style="border-top: 1px solid rgba(255,255,255,0.08); width: 60%; flex: 0 0 1px; margin: calc(var(--u) * 0.32) 0;"></div>
                             <div class="price-block">
-                                <div class="price-wrapper"><span class="editable" contenteditable="${isEditMode}" data-i="${i}" data-f="litrePrice">${t.litrePrice||''}</span>₽</div>
+                                <div class="price-wrapper"><span class="editable" contenteditable="${isEditMode}" enterkeyhint="done" data-i="${i}" data-f="litrePrice">${t.litrePrice||''}</span>₽</div>
                                 <div class="price-label-text">1 Л. НАВЫНОС</div>
                             </div>
                         </div>
@@ -1983,34 +2114,26 @@
                 requestAnimationFrame(() => snowEngine.refreshCardBounds());
             }
             document.querySelectorAll('.editable, .editable-input').forEach(el => {
-                el.onblur = () => {
-                    const i = el.dataset.i, f = el.dataset.f;
-                    let val = (el.tagName === 'INPUT') ? el.value : el.innerText;
-                    if (f === 'name' && val) val = val.toUpperCase();
-                    else if ((f === 'style' || f === 'brewery') && val) val = val.charAt(0).toUpperCase() + val.slice(1);
-                    if (i !== undefined) {
-                        if (f === 'litrePrice') {
-                            const trimmed = val.trim();
-                            if (trimmed !== String(appData.taps[i].litrePrice || '').trim()) {
-                                const basePrice = parseFloat(trimmed.replace(',', '.'));
-                                if (!isNaN(basePrice)) {
-                                    const volMatch = (appData.taps[i].glassLabel || "Бокал 0,5").match(/(\d+[.,]\d+)/);
-                                    const volCoeff = volMatch ? parseFloat(volMatch[1].replace(',', '.')) : 0.5;
-                                    appData.taps[i].baseLitrePrice = basePrice;
-                                    appData.taps[i].litrePrice = Math.round(basePrice * 0.8).toString();
-                                    appData.taps[i].glassPrice = Math.round(basePrice * volCoeff).toString();
-                                } else {
-                                    appData.taps[i].litrePrice = val;
-                                    delete appData.taps[i].baseLitrePrice;
-                                }
+                if (el.dataset.f === 'brewery') {
+                    el.oninput = () => {
+                        const start = el.selectionStart;
+                        const end = el.selectionEnd;
+                        const upper = el.value.toUpperCase();
+                        if (el.value !== upper) {
+                            el.value = upper;
+                            if (start !== null && end !== null) {
+                                el.setSelectionRange(start, end);
                             }
-                        } else {
-                            appData.taps[i][f] = val;
                         }
+                    };
+                }
+                el.onkeydown = (e) => {
+                    if (!isEditMode) return;
+                    if (e.key === 'Enter' || e.keyCode === 13) {
+                        e.preventDefault();
+                        commitEditableField(el);
+                        el.blur();
                     }
-                    else if (el.id === 'logo-text') appData.logoText = val;
-                    else if (el.id === 'custom-footer') appData.footer = val;
-                    save(); render();
                 };
             });
             document.querySelectorAll('select.glass-select').forEach(sel => sel.onchange = () => {
