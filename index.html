@@ -1755,6 +1755,51 @@
 
                 for (let i = this.bottomParticles.length - 1; i >= 0; i--) {
                     const bp = this.bottomParticles[i];
+                    bp.life -= dt;
+                    if (bp.life < 4) {
+                        bp.alpha = Math.max(0, (bp.life / 4) * 0.7);
+                        bp.y += dt * 1.6 * s;
+                    }
+                    if (bp.life <= 0) {
+                        this.bottomCols[bp.col] = Math.max(0, this.bottomCols[bp.col] - bp.r * 0.44);
+                        this.bottomParticles.splice(i, 1);
+                    }
+                }
+            },
+
+            draw() {
+                const ctx = this.ctx;
+                const sp = this.sprite;
+                if (!ctx || !sp) return;
+                ctx.clearRect(0, 0, this.width, this.height);
+
+                for (let c = 0; c < this.targetCards.length; c++) {
+                    const pts = this.targetCards[c].particles;
+                    for (let i = 0; i < pts.length; i++) {
+                        const p = pts[i];
+                        const sz = p.r * 2.6;
+                        ctx.globalAlpha = p.alpha;
+                        ctx.drawImage(sp, p.x - sz * 0.5, p.y - sz * 0.5, sz, sz);
+                    }
+                }
+
+                for (let i = 0; i < this.bottomParticles.length; i++) {
+                    const bp = this.bottomParticles[i];
+                    const sz = bp.r * 2.8;
+                    ctx.globalAlpha = bp.alpha;
+                    ctx.drawImage(sp, bp.x - sz * 0.5, bp.y - sz * 0.5, sz, sz);
+                }
+
+                for (let i = 0; i < this.flakes.length; i++) {
+                    const f = this.flakes[i];
+                    const sz = f.r * 2.6;
+                    ctx.globalAlpha = f.alpha;
+                    ctx.drawImage(sp, f.x - sz * 0.5, f.y - sz * 0.5, sz, sz);
+                }
+                ctx.globalAlpha = 1;
+            }
+        };
+
         function syncCardLogoLayout(beerInfo) {
             if (!beerInfo) return;
             const img = beerInfo.querySelector('.brewery-logo-bg');
