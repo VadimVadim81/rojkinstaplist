@@ -22,7 +22,7 @@
         
         body { 
             position: fixed;
-            inset: 0;
+            top: 0; right: 0; bottom: 0; left: 0;
             margin: 0; padding: 0; 
             width: 100%;
             height: 100%;
@@ -36,7 +36,6 @@
             -moz-osx-font-smoothing: grayscale;
             text-rendering: optimizeLegibility;
             -webkit-text-stroke: 0.2px rgba(255, 255, 255, 0.15);
-            transform: translateZ(0);
         }
         
         header { 
@@ -196,7 +195,7 @@
         .tap-content::before {
             content: '';
             position: absolute;
-            inset: 0;
+            top: 0; right: 0; bottom: 0; left: 0;
             border-radius: inherit;
             background: linear-gradient(180deg, rgba(255, 255, 255, 0.06) 0%, rgba(255, 255, 255, 0.0) 42%);
             pointer-events: none;
@@ -207,7 +206,7 @@
         /* Фоновая картинка пива / этикетки в размытии в левой стороне плашки */
         .tap-flag-bg {
             position: absolute;
-            inset: 0;
+            top: 0; right: 0; bottom: 0; left: 0;
             border-radius: inherit;
             overflow: hidden;
             pointer-events: none;
@@ -344,7 +343,7 @@
         .guest-info-card::before {
             content: '';
             position: absolute;
-            inset: 0;
+            top: 0; right: 0; bottom: 0; left: 0;
             border-radius: inherit;
             background: linear-gradient(180deg, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0) 45%);
             pointer-events: none;
@@ -460,7 +459,7 @@
         #custom-footer::before {
             content: '';
             position: absolute;
-            inset: 0;
+            top: 0; right: 0; bottom: 0; left: 0;
             border-radius: inherit;
             background: linear-gradient(180deg, rgba(255, 255, 255, 0.06) 0%, rgba(255, 255, 255, 0.0) 48%);
             pointer-events: none;
@@ -559,7 +558,7 @@
         #edit-cabinet {
             display: none;
             position: fixed;
-            inset: 0;
+            top: 0; right: 0; bottom: 0; left: 0;
             z-index: 1800;
             background: #0c0e12;
             color: #f1f3f5;
@@ -974,13 +973,13 @@
         .logo-grid-item { position: relative; background: #222; border-radius: 8px; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; overflow: hidden; padding: calc(var(--u) * 1.5); box-sizing: border-box; height: calc(var(--u) * 14); }
         .logo-grid-item img { max-width: 100%; max-height: calc(var(--u) * 8); object-fit: contain; }
         .logo-grid-name { font-size: max(13px, calc(var(--u) * 1.35)); color: #ccc; text-align: center; margin-top: calc(var(--u) * 1); width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-weight: 600; }
-        .logo-grid-item .btn-trash { position: absolute; inset: 0; background: rgba(0,0,0,0.7); display: none; align-items: center; justify-content: center; font-size: calc(var(--u) * 4); color: #fff; width: 100%; height: 100%; margin: 0; border-radius: 0; }
+        .logo-grid-item .btn-trash { position: absolute; top: 0; right: 0; bottom: 0; left: 0; background: rgba(0,0,0,0.7); display: none; align-items: center; justify-content: center; font-size: calc(var(--u) * 4); color: #fff; width: 100%; height: 100%; margin: 0; border-radius: 0; }
         .logo-grid-item:hover .btn-trash { display: flex; }
         .logo-grid-item .btn-trash:hover { background: rgba(0,0,0,0.9); transform: scale(1.1); filter: grayscale(0); }
 
         #halloween-castle-bg {
             position: fixed;
-            inset: 0;
+            top: 0; right: 0; bottom: 0; left: 0;
             pointer-events: none;
             z-index: 1;
             display: none;
@@ -1056,7 +1055,7 @@
             text-shadow: 0 1px 2px #000, 0 0 6px rgba(255, 165, 0, 0.9);
         }
         #halloween-vignette {
-            position: fixed; inset: 0; pointer-events: none; z-index: 800; display: none;
+            position: fixed; top: 0; right: 0; bottom: 0; left: 0; pointer-events: none; z-index: 800; display: none;
             background: radial-gradient(circle at 50% 50%, transparent 74%, rgba(50, 4, 0, 0.22) 89%, rgba(0, 0, 0, 0.62) 100%);
         }
         body.theme-halloween #halloween-vignette { display: block; }
@@ -1139,6 +1138,7 @@
            ТЕМА "НОВОГОДНЯЯ" (Тёмный натуралистичный лёд, оптимизировано для Mi TV Stick)
            ========================================================= */
         #newyear-bg, #newyear-garland, #newyear-snow-canvas, #newyear-frost-frame { display: none; pointer-events: none; }
+
         body.theme-newyear {
             --accent-color: #3b8fb8;
             --led-glow: #58b4e0;
@@ -1149,7 +1149,9 @@
         body.theme-newyear #newyear-bg {
             display: block;
             position: fixed;
-            inset: 0;
+            top: 0; right: 0; bottom: 0; left: 0;
+            width: 100%;
+            height: 100%;
             z-index: 1;
             transform: translateZ(0);
             background:
@@ -1307,37 +1309,54 @@
         }
 
         body.theme-newyear #newyear-snow-canvas {
-           body.theme-newyear #newyear-snow-canvas {
             display: block;
             position: fixed;
-            inset: 0;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            width: 100vw;
+            height: 100vh;
             width: 100%;
             height: 100%;
             z-index: 900;
-            transform: translateZ(0);
-            will-change: transform;
+            pointer-events: none;
         }
         body.theme-newyear #newyear-frost-frame {
             display: block;
             position: fixed;
-            inset: 0;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            width: 100%;
+            height: 100%;
             z-index: 905;
             pointer-events: none;
-            transform: translateZ(0);
+            overflow: hidden;
             box-shadow:
-                inset 0 0 calc(var(--u) * 3.8) rgba(175, 226, 255, 0.34),
-                inset 0 0 calc(var(--u) * 1.2) rgba(235, 248, 255, 0.45);
-            background:
-                radial-gradient(circle at 0% 0%, rgba(230, 247, 255, 0.44) 0%, rgba(165, 218, 250, 0.16) 7%, transparent 15%),
-                radial-gradient(circle at 100% 0%, rgba(230, 247, 255, 0.44) 0%, rgba(165, 218, 250, 0.16) 7%, transparent 15%),
-                radial-gradient(circle at 0% 100%, rgba(230, 247, 255, 0.44) 0%, rgba(165, 218, 250, 0.16) 7%, transparent 15%),
-                radial-gradient(circle at 100% 100%, rgba(230, 247, 255, 0.44) 0%, rgba(165, 218, 250, 0.16) 7%, transparent 15%),
-                linear-gradient(180deg, rgba(215, 240, 255, 0.28) 0%, transparent calc(var(--u) * 2.8)),
-                linear-gradient(0deg, rgba(215, 240, 255, 0.28) 0%, transparent calc(var(--u) * 2.8)),
-                linear-gradient(90deg, rgba(215, 240, 255, 0.28) 0%, transparent calc(var(--u) * 2.8)),
-                linear-gradient(270deg, rgba(215, 240, 255, 0.28) 0%, transparent calc(var(--u) * 2.8)),
-                url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1920 1080' preserveAspectRatio='none'%3E%3Cg stroke='%23dcf4ff' stroke-width='2.2' stroke-linecap='round' fill='none' opacity='0.48'%3E%3Cpath d='M0,0 L125,88 M42,30 L78,12 M42,30 L28,68 M84,59 L118,46 M84,59 L74,94 M0,48 L62,72 M28,58 L16,96 M56,0 L94,40'/%3E%3Cpath d='M1920,0 L1795,88 M1878,30 L1842,12 M1878,30 L1892,68 M1836,59 L1802,46 M1836,59 L1846,94 M1920,48 L1858,72 M1892,58 L1904,96 M1864,0 L1826,40'/%3E%3Cpath d='M0,1080 L125,992 M42,1050 L78,1068 M42,1050 L28,1012 M84,1021 L118,1034 M84,1021 L74,986 M0,1032 L62,1008 M28,1022 L16,984 M56,1080 L94,1040'/%3E%3Cpath d='M1920,1080 L1795,992 M1878,1050 L1842,1068 M1878,1050 L1892,1012 M1836,1021 L1802,1034 M1836,1021 L1846,986 M1920,1032 L1858,1008 M1892,1022 L1904,984 M1864,1080 L1826,1040'/%3E%3C/g%3E%3C/svg%3E") center / 100% 100% no-repeat;
+                inset 0 0 3.8vh rgba(175, 226, 255, 0.34),
+                inset 0 0 1.2vh rgba(235, 248, 255, 0.45);
+            background-image:
+                radial-gradient(circle at 0% 0%, rgba(230, 247, 255, 0.44) 0%, rgba(165, 218, 250, 0.16) 7%, rgba(165, 218, 250, 0) 15%),
+                radial-gradient(circle at 100% 0%, rgba(230, 247, 255, 0.44) 0%, rgba(165, 218, 250, 0.16) 7%, rgba(165, 218, 250, 0) 15%),
+                radial-gradient(circle at 0% 100%, rgba(230, 247, 255, 0.44) 0%, rgba(165, 218, 250, 0.16) 7%, rgba(165, 218, 250, 0) 15%),
+                radial-gradient(circle at 100% 100%, rgba(230, 247, 255, 0.44) 0%, rgba(165, 218, 250, 0.16) 7%, rgba(165, 218, 250, 0) 15%),
+                linear-gradient(180deg, rgba(215, 240, 255, 0.28) 0%, rgba(215, 240, 255, 0) 3%),
+                linear-gradient(0deg, rgba(215, 240, 255, 0.28) 0%, rgba(215, 240, 255, 0) 3%),
+                linear-gradient(90deg, rgba(215, 240, 255, 0.28) 0%, rgba(215, 240, 255, 0) 2.2%),
+                linear-gradient(270deg, rgba(215, 240, 255, 0.28) 0%, rgba(215, 240, 255, 0) 2.2%);
         }
+        #newyear-frost-frame svg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: block;
+            pointer-events: none;
+        }
+
         /* Адаптивная верстка для мобильных устройств (портрет и альбом) и портретных планшетов, без влияния на 4K/FullHD/HD ТВ */
         @media screen and (max-width: 1024px) and (orientation: portrait),
                screen and (max-width: 767px),
@@ -1729,9 +1748,8 @@
                 <radialGradient id="g-glow-ice" cx="50%" cy="50%" r="50%">
                     <stop offset="0%" stop-color="#8ce0ff" stop-opacity="0.72"></stop>
                     <stop offset="45%" stop-color="#228be6" stop-opacity="0.20"></stop>
-                    <!-- СЛОЙ СНЕГА И ОБЛЕДЕНЕНИЯ -->
-    <canvas id="newyear-snow-canvas"></canvas>
-    <div id="newyear-frost-frame"></div>
+                    <stop offset="100%" stop-color="#228be6" stop-opacity="0"></stop>
+                </radialGradient>
                 <radialGradient id="g-glow-green" cx="50%" cy="50%" r="50%">
                     <stop offset="0%" stop-color="#8ce99a" stop-opacity="0.70"></stop>
                     <stop offset="45%" stop-color="#2b8a3e" stop-opacity="0.20"></stop>
@@ -1750,8 +1768,18 @@
     </div>
     <div id="custom-footer" class="editable" contenteditable="false" enterkeyhint="done"></div>
 
-    <!-- СЛОЙ СНЕГА -->
+    <!-- СЛОЙ СНЕГА И ОБЛЕДЕНЕНИЯ -->
     <canvas id="newyear-snow-canvas"></canvas>
+    <div id="newyear-frost-frame">
+        <svg viewBox="0 0 1920 1080" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+            <g stroke="#dcf4ff" stroke-width="2.2" stroke-linecap="round" fill="none" opacity="0.48">
+                <path d="M0,0 L125,88 M42,30 L78,12 M42,30 L28,68 M84,59 L118,46 M84,59 L74,94 M0,48 L62,72 M28,58 L16,96 M56,0 L94,40"></path>
+                <path d="M1920,0 L1795,88 M1878,30 L1842,12 M1878,30 L1892,68 M1836,59 L1802,46 M1836,59 L1846,94 M1920,48 L1858,72 M1892,58 L1904,96 M1864,0 L1826,40"></path>
+                <path d="M0,1080 L125,992 M42,1050 L78,1068 M42,1050 L28,1012 M84,1021 L118,1034 M84,1021 L74,986 M0,1032 L62,1008 M28,1022 L16,984 M56,1080 L94,1040"></path>
+                <path d="M1920,1080 L1795,992 M1878,1050 L1842,1068 M1878,1050 L1892,1012 M1836,1021 L1802,1034 M1836,1021 L1846,986 M1920,1032 L1858,1008 M1892,1022 L1904,984 M1864,1080 L1826,1040"></path>
+            </g>
+        </svg>
+    </div>
 
     <div id="admin-menu-wrapper">
         <button class="btn-main-menu" id="main-admin-btn">🛠️ Управление данными</button>
@@ -2278,8 +2306,10 @@
 
             resize() {
                 if (!this.canvas) return;
-                this.cssWidth = document.documentElement.clientWidth || window.innerWidth;
-                this.cssHeight = document.documentElement.clientHeight || window.innerHeight;
+                const prevW = this.width;
+                const prevH = this.height;
+                this.cssWidth = window.innerWidth || document.documentElement.clientWidth || screen.width || 1280;
+                this.cssHeight = window.innerHeight || document.documentElement.clientHeight || screen.height || 720;
                 this.scale = Math.min(1, 960 / Math.max(1, this.cssWidth));
                 this.width = Math.max(1, Math.round(this.cssWidth * this.scale));
                 this.height = Math.max(1, Math.round(this.cssHeight * this.scale));
@@ -2289,6 +2319,9 @@
                 const colCount = Math.max(10, Math.ceil(this.width / this.bottomBinSize));
                 this.bottomCols = new Array(colCount).fill(0);
                 this.bottomParticles = [];
+                if (this.flakes.length > 0 && (Math.abs(this.width - prevW) > 20 || Math.abs(this.height - prevH) > 20)) {
+                    for (let i = 0; i < this.flakes.length; i++) this.resetFlake(this.flakes[i], true);
+                }
                 this.refreshCardBounds();
             },
 
@@ -2345,11 +2378,14 @@
                     for (let i = 0; i < count; i++) this.flakes.push(this.resetFlake({}, true));
                 }
                 this.running = true;
-                this.lastTime = performance.now();
+                this.lastTime = 0;
+                setTimeout(() => { if (this.running) this.resize(); }, 400);
                 const loop = (now) => {
                     if (!this.running) return;
-                    const dt = Math.min(0.05, (now - this.lastTime) / 1000);
-                    this.lastTime = now;
+                    const ts = typeof now === 'number' ? now : Date.now();
+                    if (!this.lastTime || ts < this.lastTime) this.lastTime = ts - 16;
+                    const dt = Math.max(0.004, Math.min(0.05, (ts - this.lastTime) / 1000));
+                    this.lastTime = ts;
                     this.step(dt);
                     this.draw();
                     this.rafId = requestAnimationFrame(loop);
