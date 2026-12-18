@@ -49,14 +49,14 @@
             z-index: 10;
         }
         .rune-container { 
-            width: 26%; min-width: 0; display: flex; align-items: center; justify-content: flex-start; z-index: 10; cursor: default; 
-            transition: opacity 0.2s; position: relative; overflow: hidden;
+            width: 34%; min-width: 0; display: flex; align-items: center; justify-content: flex-start; z-index: 10; cursor: default; 
+            transition: opacity 0.2s; position: relative;
         }
         #rune-symbol { font-size: calc(var(--u) * 3.6); color: var(--led-glow); margin-right: calc(var(--u) * 1.1); text-shadow: 0 0 12px rgba(255, 183, 3, 0.7); font-weight: normal; line-height: 1; flex-shrink: 0; }
-        #rune-info { display: flex; flex-direction: column; text-align: left; justify-content: center; min-width: 0; overflow: hidden; }
+        #rune-info { display: flex; flex-direction: column; text-align: left; justify-content: center; min-width: 0; }
         #rune-label { font-size: calc(var(--u) * 0.9); color: var(--gray-text); text-transform: uppercase; margin-bottom: calc(var(--u) * 0.15); font-weight: 600; letter-spacing: 0.05em; white-space: nowrap; }
-        #rune-name { font-size: calc(var(--u) * 1.65); font-weight: 700; color: #fff; text-transform: uppercase; letter-spacing: 0.1em; text-shadow: 0 0 5px rgba(255,255,255,0.3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-        #rune-meaning { font-size: calc(var(--u) * 1.0); color: #ddd; max-width: calc(var(--u) * 26); line-height: 1.15; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        #rune-name { font-size: calc(var(--u) * 1.65); font-weight: 700; color: #fff; text-transform: uppercase; letter-spacing: 0.1em; text-shadow: 0 0 5px rgba(255,255,255,0.3); white-space: nowrap; }
+        #rune-meaning { font-size: calc(var(--u) * 1.0); color: #ddd; line-height: 1.18; font-weight: 500; white-space: normal; overflow: visible; text-overflow: clip; }
         
         .logo { 
             width: 26%; min-width: 0; height: 100%; text-align: right; z-index: 10; display: flex; 
@@ -204,36 +204,27 @@
         }
         body.edit-mode .tap-content { overflow: visible; }
 
-        /* Логотип пивоварни в правом углу зоны пива (до вертикального разделителя цен): чёткий, с мягкой подсветкой сзади и виньеткой по краям */
-        .tap-logo-bg {
-            position: absolute; inset: 0; pointer-events: none; z-index: 0; overflow: hidden;
-        }
-        .brewery-logo-glow {
+        /* Фоновая картинка пива / этикетки в размытии в левой стороне плашки */
+        .tap-flag-bg {
             position: absolute;
-            right: calc(var(--u) * 5.2);
-            top: 50%;
-            transform: translate3d(50%, -50%, 0);
-            width: calc(var(--u) * 12);
-            height: calc(var(--u) * 12);
-            background: radial-gradient(ellipse 50% 50% at 50% 50%, rgba(255, 246, 224, 0.28) 0%, rgba(255, 214, 140, 0.11) 48%, rgba(0, 0, 0, 0) 76%);
+            inset: 0;
+            border-radius: inherit;
+            overflow: hidden;
             pointer-events: none;
+            z-index: 0;
         }
-        .brewery-logo-bg {
+        .beer-flag-bg {
             position: absolute;
-            right: calc(var(--u) * 0.65);
-            top: 50%;
-            transform: translate3d(0, -50%, 0);
-            width: auto;
-            height: auto;
-            max-width: 34%;
-            max-height: 92%;
-            object-fit: contain;
+            left: 0;
+            top: 0;
+            width: 32%;
+            height: 100%;
+            object-fit: cover;
             object-position: center;
-            box-sizing: border-box;
-            filter: saturate(1.1) contrast(1.04);
-            opacity: 0.78;
-            -webkit-mask-image: radial-gradient(ellipse closest-side at 50% 50%, rgba(0,0,0,1) 58%, rgba(0,0,0,0.74) 78%, rgba(0,0,0,0.2) 92%, rgba(0,0,0,0) 100%);
-            mask-image: radial-gradient(ellipse closest-side at 50% 50%, rgba(0,0,0,1) 58%, rgba(0,0,0,0.74) 78%, rgba(0,0,0,0.2) 92%, rgba(0,0,0,0) 100%);
+            filter: blur(2px) saturate(1.2);
+            opacity: 0.5;
+            -webkit-mask-image: linear-gradient(90deg, rgba(0,0,0,0.96) 0%, rgba(0,0,0,0.72) 55%, rgba(0,0,0,0) 100%);
+            mask-image: linear-gradient(90deg, rgba(0,0,0,0.96) 0%, rgba(0,0,0,0.72) 55%, rgba(0,0,0,0) 100%);
         }
         
         .tap-menu-container { position: absolute; top: calc(var(--u) * 0.35); right: calc(var(--u) * 0.6); z-index: 35; display: none; }
@@ -282,7 +273,7 @@
         
         .name-input { font-size: calc(var(--u) * 1.9); color: #fff; line-height: 1.15; font-weight: 700; margin-bottom: calc(var(--u) * 0.2); text-transform: uppercase; letter-spacing: 0.01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; word-break: normal; text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9); }
         .style-input { font-size: calc(var(--u) * 1.24); color: #b5b5b5; font-weight: 600; margin-bottom: calc(var(--u) * 0.22); white-space: normal; overflow: hidden; line-height: 1.12; word-break: normal; overflow-wrap: break-word; text-shadow: 0 1px 3px rgba(0, 0, 0, 0.85); }
-        .beer-info.has-logo .style-input { width: calc(100% - var(--logo-reserve, 0px)); max-width: calc(100% - var(--logo-reserve, 0px)); }
+
         body:not(.edit-mode) .style-input { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
         body.edit-mode .name-input { text-overflow: clip; overflow-x: auto; scrollbar-width: none; }
         .style-input:empty:before { content: attr(placeholder); color: #777; pointer-events: none; }
@@ -394,14 +385,454 @@
         body.edit-mode .tap-item { cursor: grab; }
         
         #save-status { 
-            position: fixed; bottom: calc(var(--u) * 3); right: 2%; font-size: max(14px, calc(var(--u) * 1.45)); color: #111; 
-            background: rgba(255, 255, 255, 0.94); padding: max(7px, calc(var(--u) * 0.6)) max(14px, calc(var(--u) * 1.2)); border-radius: 6px; 
-            opacity: 0; transition: opacity 0.4s; z-index: 1050; display: none; font-weight: 700; 
-            box-shadow: 0 4px 14px rgba(0,0,0,0.6); pointer-events: none;
+            position: fixed; bottom: 18px; right: 18px; font-size: 14px; color: #111; 
+            background: rgba(255, 255, 255, 0.96); padding: 9px 16px; border-radius: 8px; 
+            opacity: 0; transition: opacity 0.35s; z-index: 3500; display: none; font-weight: 700; 
+            box-shadow: 0 6px 20px rgba(0,0,0,0.65); pointer-events: none;
         }
         body.edit-mode #save-status { display: block; }
+        body.edit-mode #admin-menu-wrapper { display: none !important; }
         
-        .admin-modal { pointer-events: auto !important; z-index: 1000; display: none; }
+        .admin-modal { pointer-events: auto !important; z-index: 2600; display: none; }
+
+        /* ==================== ВЫПАДАЮЩИЙ ПОИСК UNTAPPD ==================== */
+        #untappd-dropdown {
+            position: fixed;
+            display: none;
+            flex-direction: column;
+            background: #16181f;
+            border: 1px solid rgba(255, 183, 3, 0.65);
+            border-radius: 10px;
+            box-shadow: 0 16px 40px rgba(0, 0, 0, 0.92);
+            z-index: 3200;
+            max-height: 310px;
+            overflow-y: auto;
+            -webkit-overflow-scrolling: touch;
+            overscroll-behavior: contain;
+            touch-action: pan-y;
+            min-width: 260px;
+        }
+        #untappd-dropdown.show { display: flex; }
+        .ut-status { padding: 13px 16px; font-size: 14px; color: #adb5bd; font-weight: 500; }
+        .ut-item { padding: 10px 14px; cursor: pointer; border-bottom: 1px solid rgba(255, 255, 255, 0.08); transition: background 0.15s; display: flex; align-items: center; gap: 12px; }
+        .ut-item:last-child { border-bottom: none; }
+        .ut-item:hover { background: rgba(255, 183, 3, 0.16); }
+        .ut-thumb { width: 44px; height: 44px; border-radius: 6px; object-fit: cover; flex-shrink: 0; background: #0a0a0a; }
+        .ut-info { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+        .ut-name { font-size: 14px; font-weight: 700; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .ut-meta { font-size: 12px; color: #ccc; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-weight: 500; }
+        .ut-specs { font-size: 11px; color: #9099a4; font-weight: 600; }
+
+        /* ==================== УДОБНЫЙ ЛИЧНЫЙ КАБИНЕТ (РЕЖИМ РЕДАКТИРОВАНИЯ) ==================== */
+        #edit-cabinet {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 1800;
+            background: #0c0e12;
+            color: #f1f3f5;
+            overflow-y: auto;
+            overflow-x: hidden;
+            -webkit-overflow-scrolling: touch;
+            font-family: 'Montserrat', sans-serif;
+            -webkit-text-stroke: 0;
+        }
+        body.edit-mode #edit-cabinet { display: block; }
+
+        .cab-topbar {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(15, 18, 24, 0.96);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            padding: 12px 18px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        .cab-brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            min-width: 0;
+        }
+        .cab-title {
+            font-size: 17px;
+            font-weight: 700;
+            color: #fff;
+            margin: 0;
+            white-space: nowrap;
+        }
+        .cab-badge {
+            font-size: 12px;
+            font-weight: 700;
+            color: #ffd166;
+            background: rgba(255, 183, 3, 0.14);
+            border: 1px solid rgba(255, 183, 3, 0.35);
+            padding: 4px 10px;
+            border-radius: 999px;
+            white-space: nowrap;
+        }
+        .cab-top-actions {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+        .cab-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+            height: 40px;
+            padding: 0 14px;
+            border-radius: 8px;
+            border: 1px solid #343a46;
+            background: #1a1e26;
+            color: #eef1f5;
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.15s, border-color 0.15s;
+            white-space: nowrap;
+            box-sizing: border-box;
+        }
+        .cab-btn:hover { background: #262c38; border-color: #555f70; }
+        .cab-btn-primary {
+            background: #800020;
+            border-color: #b51d42;
+            color: #fff;
+        }
+        .cab-btn-primary:hover { background: #9c082d; border-color: #d6335b; }
+        .cab-btn-accent {
+            background: rgba(255, 183, 3, 0.16);
+            border-color: rgba(255, 183, 3, 0.55);
+            color: #ffe08a;
+        }
+        .cab-btn-accent:hover { background: rgba(255, 183, 3, 0.28); color: #fff; }
+        .cab-btn-danger {
+            background: rgba(185, 28, 28, 0.16);
+            border-color: rgba(239, 68, 68, 0.45);
+            color: #fca5a5;
+        }
+        .cab-btn-danger:hover { background: rgba(185, 28, 28, 0.32); color: #fff; }
+        .cab-btn-sm {
+            height: 36px;
+            padding: 0 11px;
+            font-size: 12px;
+        }
+        .cab-btn-icon {
+            width: 36px;
+            height: 36px;
+            padding: 0;
+            font-size: 15px;
+        }
+
+        .cab-body {
+            max-width: 1380px;
+            margin: 0 auto;
+            padding: 16px 16px 56px;
+            box-sizing: border-box;
+        }
+
+        .cab-settings-panel {
+            display: none;
+            background: #14171f;
+            border: 1px solid #2b313e;
+            border-radius: 12px;
+            padding: 16px;
+            margin-bottom: 18px;
+        }
+        .cab-settings-panel.show { display: block; }
+        .cab-settings-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 16px;
+        }
+        .cab-settings-block {
+            background: #1a1e28;
+            border: 1px solid #2a303d;
+            border-radius: 10px;
+            padding: 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .cab-settings-block.full-span { grid-column: 1 / -1; }
+        .cab-section-title {
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: #9aa4b2;
+            margin: 0;
+        }
+        .cab-theme-pills {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+        .cab-theme-pill {
+            flex: 1 1 120px;
+            height: 40px;
+            border-radius: 8px;
+            border: 1px solid #343b48;
+            background: #12151c;
+            color: #cfd6e0;
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.15s;
+        }
+        .cab-theme-pill:hover { border-color: #667085; color: #fff; }
+        .cab-theme-pill.active {
+            background: rgba(255, 183, 3, 0.16);
+            border-color: #ffb703;
+            color: #fff;
+        }
+        .cab-logo-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        .cab-logo-preview {
+            width: 56px;
+            height: 42px;
+            border-radius: 6px;
+            background: #0d1016;
+            border: 1px solid #2e3542;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            flex-shrink: 0;
+            font-size: 12px;
+            color: #8892a0;
+        }
+        .cab-logo-preview img { max-width: 100%; max-height: 100%; object-fit: contain; }
+        .cab-data-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .cab-taps-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 16px;
+        }
+        .cab-tap-card {
+            background: #14171f;
+            border: 1px solid #2a303d;
+            border-radius: 12px;
+            padding: 15px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            box-sizing: border-box;
+            transition: border-color 0.15s, opacity 0.15s;
+        }
+        .cab-tap-card.is-stopped {
+            border-color: rgba(239, 68, 68, 0.42);
+            background: linear-gradient(180deg, rgba(48, 16, 20, 0.38) 0%, #14171f 65%);
+        }
+        .cab-tap-card.cab-dragging { opacity: 0.45; border-style: dashed; border-color: #ffb703; }
+        .cab-tap-card.cab-drag-over { border-color: #ffb703; box-shadow: 0 0 0 2px rgba(255, 183, 3, 0.35); }
+
+        .cab-card-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+            flex-wrap: wrap;
+        }
+        .cab-tap-id {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .cab-num-pill {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 32px;
+            height: 32px;
+            padding: 0 8px;
+            border-radius: 8px;
+            background: rgba(255, 183, 3, 0.15);
+            border: 1px solid rgba(255, 183, 3, 0.5);
+            color: #ffd166;
+            font-size: 15px;
+            font-weight: 800;
+        }
+        .cab-status-tag {
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            padding: 4px 8px;
+            border-radius: 6px;
+            background: rgba(34, 197, 94, 0.14);
+            color: #86efac;
+        }
+        .cab-tap-card.is-stopped .cab-status-tag {
+            background: rgba(239, 68, 68, 0.2);
+            color: #fca5a5;
+        }
+        .cab-card-actions {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+
+        .cab-field {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            min-width: 0;
+        }
+        .cab-label {
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: #939eab;
+        }
+        .cab-input,
+        .cab-select {
+            width: 100%;
+            height: 44px;
+            padding: 0 12px;
+            border-radius: 8px;
+            border: 1px solid #303746;
+            background: #0d1016;
+            color: #fff;
+            font-family: inherit;
+            font-size: 15px;
+            font-weight: 600;
+            outline: none;
+            box-sizing: border-box;
+            transition: border-color 0.15s, background 0.15s;
+        }
+        .cab-input::placeholder { color: #566070; font-weight: 500; }
+        .cab-input:focus,
+        .cab-select:focus {
+            border-color: #ffb703;
+            background: #111620;
+        }
+        .cab-input-upper { text-transform: uppercase; }
+        .cab-select option { background: #14171f; color: #fff; }
+
+        .cab-search-row {
+            display: flex;
+            gap: 8px;
+            align-items: stretch;
+        }
+        .cab-search-row .cab-input { flex: 1 1 0; min-width: 0; }
+        .cab-ut-btn {
+            height: 44px;
+            padding: 0 14px;
+            border-radius: 8px;
+            border: 1px solid rgba(255, 183, 3, 0.55);
+            background: rgba(255, 183, 3, 0.16);
+            color: #ffe08a;
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            flex-shrink: 0;
+            white-space: nowrap;
+            transition: background 0.15s, color 0.15s;
+        }
+        .cab-ut-btn:hover { background: rgba(255, 183, 3, 0.3); color: #fff; }
+        .cab-ut-btn svg { width: 16px; height: 16px; pointer-events: none; }
+
+        .cab-img-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: #10131a;
+            border: 1px solid #242a36;
+            border-radius: 8px;
+            padding: 8px 10px;
+        }
+        .cab-img-thumb {
+            width: 48px;
+            height: 48px;
+            border-radius: 6px;
+            background: #1a1f2b;
+            border: 1px solid #2f3747;
+            overflow: hidden;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            color: #556070;
+        }
+        .cab-img-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+        .cab-img-controls {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex: 1 1 0;
+            min-width: 0;
+            flex-wrap: wrap;
+        }
+        .cab-img-controls .cab-select {
+            flex: 1 1 130px;
+            min-width: 120px;
+            height: 36px;
+            font-size: 13px;
+            padding: 0 8px;
+        }
+
+        .cab-row-2 {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 10px;
+        }
+        .cab-specs-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr)) repeat(3, minmax(0, 1fr));
+            gap: 8px;
+        }
+        .cab-price-hint {
+            font-size: 11px;
+            color: #7d8796;
+            font-weight: 500;
+            margin-top: -4px;
+        }
+
+        @media screen and (max-width: 960px) {
+            .cab-taps-grid { grid-template-columns: 1fr; }
+            .cab-settings-grid { grid-template-columns: 1fr; }
+        }
+        @media screen and (max-width: 600px) {
+            .cab-topbar { padding: 10px 12px; }
+            .cab-title { font-size: 15px; }
+            .cab-body { padding: 12px 10px 64px; }
+            .cab-tap-card { padding: 12px; }
+            .cab-row-2 { grid-template-columns: 1fr; }
+            .cab-specs-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .cab-specs-grid .cab-field-full-mobile { grid-column: 1 / -1; }
+            .cab-input, .cab-select { font-size: 16px; }
+            .cab-ut-btn span { display: none; }
+            .cab-ut-btn { padding: 0 13px; }
+        }
         .modal-content-box { position: relative; background: #1a1a1a; border-radius: calc(var(--u) * 1); border: 1px solid #444; }
         .btn-close-x { position: absolute; top: 10px; right: 15px; background: none; border: none; color: #888; font-size: max(28px, calc(var(--u) * 4)); cursor: pointer; transition: color 0.2s; z-index: 10; }
         .btn-close-x:hover { color: #fff; }
@@ -683,6 +1114,7 @@
             background-position: center;
         }
 
+        body.theme-newyear .beer-flag-bg { filter: blur(2px) saturate(1.15) brightness(0.72); }
         body.theme-newyear .name-input { color: #e03131; text-shadow: 0 0 8px rgba(214, 40, 40, 0.35), 0 1px 3px rgba(0, 0, 0, 0.95); }
         body.theme-newyear .style-input { color: #9ec2d8; }
         body.theme-newyear .beer-details-row { color: #7498b0; }
@@ -779,8 +1211,7 @@
             
             .beer-info { width: 100%; flex: none; padding-right: 0; height: auto; align-items: center; }
             body.edit-mode .beer-info { flex-direction: column; align-items: stretch; gap: 8px; }
-            .brewery-logo-glow { right: 42px; width: 96px; height: 96px; }
-            .brewery-logo-bg { right: 2px; width: auto; height: auto; max-width: 115px; max-height: 88%; }
+            .beer-flag-bg { width: 42%; }
 
             .brewery-logo-wrapper { width: 100%; height: auto; margin-right: 0; margin-bottom: 2px; }
             .brewery-logo-select { font-size: 15px; padding: 8px 10px; min-height: 40px; }
@@ -1133,17 +1564,72 @@
             <div id="logo-list" class="logo-grid" style="flex-grow: 1;"></div>
         </div>
     </div>
+    <!-- УДОБНЫЙ ЛИЧНЫЙ КАБИНЕТ ДЛЯ РЕДАКТИРОВАНИЯ С ТЕЛЕФОНА И НОУТБУКА -->
+    <div id="edit-cabinet">
+        <div class="cab-topbar">
+            <div class="cab-brand">
+                <h2 class="cab-title">🛠️ Личный кабинет</h2>
+                <span class="cab-badge" id="cab-active-count">0 / 13 активно</span>
+            </div>
+            <div class="cab-top-actions">
+                <button type="button" class="cab-btn" id="cab-toggle-settings-btn">⚙️ Настройки и бэкап</button>
+                <button type="button" class="cab-btn cab-btn-primary" id="cab-exit-btn">✅ На ТВ-экран</button>
+            </div>
+        </div>
+        <div class="cab-body">
+            <div class="cab-settings-panel" id="cab-settings-panel">
+                <div class="cab-settings-grid">
+                    <div class="cab-settings-block">
+                        <div class="cab-section-title">Тема оформления</div>
+                        <div class="cab-theme-pills" id="cab-theme-pills">
+                            <button type="button" class="cab-theme-pill" data-theme="standard">Стандартная</button>
+                            <button type="button" class="cab-theme-pill" data-theme="halloween">Хэллоуин 🎃</button>
+                            <button type="button" class="cab-theme-pill" data-theme="newyear">Новогодняя 🎄</button>
+                        </div>
+                    </div>
+                    <div class="cab-settings-block">
+                        <div class="cab-section-title">Логотип бара в шапке</div>
+                        <div class="cab-logo-row">
+                            <div class="cab-logo-preview" id="cab-logo-preview">V&amp;V</div>
+                            <button type="button" class="cab-btn cab-btn-sm" id="cab-upload-bar-logo-btn">📷 Загрузить лого</button>
+                            <input type="text" class="cab-input" id="cab-logo-text-input" placeholder="Текст логотипа (V&V)" style="flex:1 1 120px; height:36px; font-size:14px;">
+                        </div>
+                    </div>
+                    <div class="cab-settings-block full-span">
+                        <div class="cab-section-title">Текст в подвале (футер)</div>
+                        <input type="text" class="cab-input" id="cab-footer-input" placeholder="Например: Скидка навынос 15%...">
+                    </div>
+                    <div class="cab-settings-block full-span">
+                        <div class="cab-section-title">Управление данными и базой</div>
+                        <div class="cab-data-actions">
+                            <button type="button" class="cab-btn cab-btn-sm" id="cab-manage-logos-btn">🖼️ База логотипов</button>
+                            <button type="button" class="cab-btn cab-btn-sm" id="cab-export-btn">💾 Создать бэкап</button>
+                            <button type="button" class="cab-btn cab-btn-sm" id="cab-import-btn">📂 Загрузить бэкап</button>
+                            <button type="button" class="cab-btn cab-btn-sm cab-btn-danger" id="cab-clear-breweries-btn">🧹 Очистить пивоварни</button>
+                            <button type="button" class="cab-btn cab-btn-sm cab-btn-danger" id="cab-clear-names-btn">🧹 Очистить названия</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="cab-taps-grid" id="cab-taps-grid"></div>
+        </div>
+    </div>
+
+    <div id="untappd-dropdown"></div>
+
     <datalist id="dl-names"></datalist>
     <datalist id="dl-breweries"></datalist>
     <input type="file" id="file-input" style="display:none" accept=".json">
     <input type="file" id="quick-logo-upload" style="display:none" accept="image/*">
     <input type="file" id="modal-logo-upload" style="display:none" accept="image/*">
+    <input type="file" id="tap-custom-img-upload" style="display:none" accept="image/*">
     <div id="save-status">Сохранено</div>
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-app.js";
         import { getDatabase, ref, onValue, set, get } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-database.js";
         const cloudinaryCloudName = "dxwldkm95"; 
         const cloudinaryUploadPreset = "vahataplist";
+        const UNTAPPD_API_URL = "/api/untappd";
         const firebaseConfig = {
           apiKey: "AIzaSyCUIIMqq5cYhNgqUazJL_CxgvOhCrtwIi4",
           authDomain: "rojkins-taplist.firebaseapp.com",
@@ -1800,49 +2286,149 @@
             }
         };
 
-        function syncCardLogoLayout(beerInfo) {
-            if (!beerInfo) return;
-            const img = beerInfo.querySelector('.brewery-logo-bg');
-            const glow = beerInfo.querySelector('.brewery-logo-glow');
-            const logoBg = beerInfo.querySelector('.tap-logo-bg');
-            const textCol = beerInfo.querySelector('.text-col');
-            if (!img || !logoBg || !textCol) {
-                beerInfo.style.removeProperty('--logo-reserve');
+        function syncCardLogoLayout() {}
+        function syncAllLogosLayout() {}
+
+        // ==================== ПОИСК UNTAPPD (ПО КНОПКЕ) ====================
+        const utDropdown = document.getElementById('untappd-dropdown');
+        let utAbortController = null;
+        let utRequestId = 0;
+        let utSelecting = false;
+        let utInteracting = false;
+
+        utDropdown.addEventListener('mousedown', () => { utInteracting = true; });
+        utDropdown.addEventListener('touchstart', () => { utInteracting = true; }, { passive: true });
+        window.addEventListener('mouseup', () => {
+            if (utInteracting) setTimeout(() => { utInteracting = false; }, 150);
+        });
+        window.addEventListener('touchend', () => {
+            if (utInteracting) setTimeout(() => { utInteracting = false; }, 350);
+        }, { passive: true });
+
+        function hideUntappdDropdown() {
+            utDropdown.classList.remove('show');
+            utDropdown.innerHTML = '';
+        }
+
+        function positionUntappdDropdown(inputEl) {
+            const rect = inputEl.getBoundingClientRect();
+            const dropWidth = Math.min(window.innerWidth - 20, Math.max(rect.width, 290));
+            let left = rect.left;
+            if (left + dropWidth > window.innerWidth - 10) {
+                left = Math.max(10, window.innerWidth - dropWidth - 10);
+            }
+            utDropdown.style.width = `${dropWidth}px`;
+            utDropdown.style.left = `${left}px`;
+
+            const spaceBelow = window.innerHeight - rect.bottom;
+            if (spaceBelow < 240 && rect.top > 240) {
+                utDropdown.style.top = 'auto';
+                utDropdown.style.bottom = `${window.innerHeight - rect.top + 6}px`;
+            } else {
+                utDropdown.style.bottom = 'auto';
+                utDropdown.style.top = `${rect.bottom + 6}px`;
+            }
+        }
+
+        function escapeHtml(str) {
+            return String(str || '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;');
+        }
+
+        async function triggerUntappdSearch(inputEl, tapIndex) {
+            if (!isEditMode || !inputEl) return;
+            const query = inputEl.value.trim();
+
+            if (utAbortController) utAbortController.abort();
+            const currentReq = ++utRequestId;
+
+            positionUntappdDropdown(inputEl);
+
+            if (query.length < 2) {
+                utDropdown.innerHTML = '<div class="ut-status">Введите минимум 2 символа</div>';
+                utDropdown.classList.add('show');
                 return;
             }
-            const uVal = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--u')) || 10;
-            const gap = Math.max(6, Math.round(uVal * 0.7));
 
-            const applyMetrics = (prevReserve = 0) => {
-                const logoRect = img.getBoundingClientRect();
-                const bgRect = logoBg.getBoundingClientRect();
-                const textColRect = textCol.getBoundingClientRect();
-                if (!logoRect.width || !logoRect.height || !bgRect.width || !textColRect.width) return prevReserve;
+            utDropdown.innerHTML = '<div class="ut-status">Поиск на Untappd...</div>';
+            utDropdown.classList.add('show');
 
-                const maxReserve = Math.max(0, Math.floor(textColRect.width * 0.55));
-                const nextReserve = Math.min(maxReserve, Math.max(prevReserve, Math.ceil(textColRect.right - logoRect.left + gap)));
-                beerInfo.style.setProperty('--logo-reserve', nextReserve + 'px');
+            utAbortController = new AbortController();
+            try {
+                const res = await fetch(`${UNTAPPD_API_URL}?q=${encodeURIComponent(query)}`, {
+                    signal: utAbortController.signal
+                });
+                const data = await res.json();
 
-                if (glow) {
-                    const rightCenter = bgRect.right - (logoRect.left + logoRect.width * 0.5);
-                    glow.style.left = 'auto';
-                    glow.style.right = rightCenter.toFixed(1) + 'px';
-                    glow.style.top = '50%';
-                    glow.style.width = Math.round(logoRect.width * 1.45) + 'px';
-                    glow.style.height = Math.round(logoRect.height * 1.45) + 'px';
-                    glow.style.transform = 'translate3d(50%, -50%, 0)';
+                if (currentReq !== utRequestId) return;
+
+                if (data.error) {
+                    utDropdown.innerHTML = `<div class="ut-status">${escapeHtml(data.error)}</div>`;
+                    return;
                 }
-                return nextReserve;
-            };
 
-            beerInfo.style.setProperty('--logo-reserve', '0px');
-            const r1 = applyMetrics(0);
-            applyMetrics(r1);
+                if (!data.results || data.results.length === 0) {
+                    utDropdown.innerHTML = '<div class="ut-status">Ничего не найдено на Untappd</div>';
+                    return;
+                }
+
+                utDropdown.innerHTML = data.results.map((item, idx) => `
+                    <div class="ut-item" data-idx="${idx}">
+                        ${item.image ? `<img class="ut-thumb" src="${escapeHtml(item.image)}" alt="">` : ''}
+                        <div class="ut-info">
+                            <div class="ut-name">${escapeHtml(item.name)}</div>
+                            <div class="ut-meta">${escapeHtml(item.brewery)}${item.style ? ' • ' + escapeHtml(item.style) : ''}</div>
+                            <div class="ut-specs">ABV ${escapeHtml(item.abv)}% | IBU ${escapeHtml(item.ibu)}</div>
+                        </div>
+                    </div>
+                `).join('');
+
+                utDropdown.querySelectorAll('.ut-item').forEach(row => {
+                    row.onclick = (e) => {
+                        e.stopPropagation();
+                        utSelecting = true;
+                        const chosen = data.results[parseInt(row.dataset.idx, 10)];
+                        if (chosen) {
+                            const tap = appData.taps[tapIndex];
+                            tap.name = String(chosen.name || '').toUpperCase();
+                            if (chosen.brewery) tap.brewery = String(chosen.brewery).toUpperCase();
+                            if (chosen.style) tap.style = chosen.style;
+                            tap.abv = chosen.abv || '0';
+                            tap.ibu = chosen.ibu || '0';
+                            tap.image = chosen.image || '';
+                            if (tap.image) tap.breweryLogoName = '';
+                            tap.isStopped = false;
+
+                            if (!appData.knownNames) appData.knownNames = [];
+                            if (!appData.knownBreweries) appData.knownBreweries = [];
+                            if (tap.name && !appData.knownNames.includes(tap.name)) appData.knownNames.push(tap.name);
+                            if (tap.brewery && !appData.knownBreweries.includes(tap.brewery)) appData.knownBreweries.push(tap.brewery);
+
+                            hideUntappdDropdown();
+                            save();
+                            render(true);
+                        }
+                        setTimeout(() => {
+                            utSelecting = false;
+                            utInteracting = false;
+                        }, 120);
+                    };
+                });
+            } catch (err) {
+                if (err.name !== 'AbortError' && currentReq === utRequestId) {
+                    utDropdown.innerHTML = '<div class="ut-status">Ошибка поиска Untappd</div>';
+                }
+            }
         }
 
-        function syncAllLogosLayout() {
-            document.querySelectorAll('.beer-info.has-logo').forEach(beerInfo => syncCardLogoLayout(beerInfo));
-        }
+        window.addEventListener('scroll', (e) => {
+            if (e.target === utDropdown || utDropdown.contains(e.target)) return;
+            hideUntappdDropdown();
+        }, true);
+        window.addEventListener('resize', hideUntappdDropdown);
 
         function handleViewportChange() {
             updateViewportScale();
@@ -1868,6 +2454,9 @@
                 const active = btn.dataset.theme === currentTheme;
                 btn.classList.toggle('active-theme', active);
                 btn.querySelector('.theme-check').innerText = active ? '✓' : '';
+            });
+            document.querySelectorAll('.cab-theme-pill').forEach(btn => {
+                btn.classList.toggle('active', btn.dataset.theme === currentTheme);
             });
             if (isHalloween) {
                 if (!spiderTimer) {
@@ -2017,8 +2606,11 @@
                     const url = await uploadToCloudinary(compressedBlob);
                     if (!appData.breweryLogos) appData.breweryLogos = {};
                     appData.breweryLogos[name] = url;
-                    if (pendingTapIndex !== null) appData.taps[pendingTapIndex].breweryLogoName = name;
-                    save(); render();
+                    if (pendingTapIndex !== null) {
+                        appData.taps[pendingTapIndex].breweryLogoName = name;
+                        appData.taps[pendingTapIndex].image = "";
+                    }
+                    save(); render(true);
                     if (document.getElementById('logo-modal').style.display === 'flex') renderLogoManager();
                 } catch (err) { alert("Ошибка загрузки"); }
                 saveStatus.style.opacity = 0;
@@ -2027,20 +2619,102 @@
         }
         document.getElementById('modal-logo-upload').onchange = handleQuickLogo;
         document.getElementById('quick-logo-upload').onchange = handleQuickLogo;
-        document.body.addEventListener('click', () => {
+
+        // Загрузка своей картинки для конкретного крана (Cloudinary + запасное сжатие в base64)
+        let customImgTapIndex = null;
+        document.getElementById('tap-custom-img-upload').onchange = async (e) => {
+            const file = e.target.files[0];
+            if (!file || customImgTapIndex === null) return;
+            const idx = customImgTapIndex;
+            saveStatus.innerText = "Загрузка картинки...";
+            saveStatus.style.opacity = 1;
+            try {
+                const compressedBlob = await compressImage(file, 320);
+                try {
+                    const url = await uploadToCloudinary(compressedBlob);
+                    appData.taps[idx].image = url;
+                } catch (cloudErr) {
+                    const dataUrl = await new Promise((resolve, reject) => {
+                        const fr = new FileReader();
+                        fr.onload = () => resolve(fr.result);
+                        fr.onerror = reject;
+                        fr.readAsDataURL(compressedBlob);
+                    });
+                    appData.taps[idx].image = dataUrl;
+                }
+                appData.taps[idx].breweryLogoName = "";
+                save();
+                render(true);
+            } catch (err) {
+                alert("Ошибка загрузки картинки");
+            }
+            saveStatus.style.opacity = 0;
+            e.target.value = "";
+        };
+
+        // Кнопки личного кабинета (верхняя панель и настройки)
+        document.getElementById('cab-toggle-settings-btn').onclick = () => {
+            document.getElementById('cab-settings-panel').classList.toggle('show');
+        };
+        document.getElementById('cab-exit-btn').onclick = () => {
+            if (confirm("Выйти из режима редактирования?")) {
+                hideUntappdDropdown();
+                isEditMode = false;
+                document.body.classList.remove('edit-mode');
+                render(true);
+            }
+        };
+        document.querySelectorAll('.cab-theme-pill').forEach(btn => {
+            btn.onclick = () => {
+                hasToggledThemeLocally = true;
+                appData.theme = btn.dataset.theme;
+                applyThemeState();
+                set(themeRef, appData.theme);
+                save();
+            };
+        });
+        document.getElementById('cab-upload-bar-logo-btn').onclick = () => document.getElementById('logo-file-input').click();
+        document.getElementById('cab-manage-logos-btn').onclick = () => {
+            pendingTapIndex = null;
+            renderLogoManager();
+            document.getElementById('logo-modal').style.display = 'flex';
+        };
+        document.getElementById('cab-export-btn').onclick = () => document.getElementById('export-btn').click();
+        document.getElementById('cab-import-btn').onclick = () => document.getElementById('import-btn').click();
+        document.getElementById('cab-clear-breweries-btn').onclick = () => document.getElementById('clear-breweries-btn').click();
+        document.getElementById('cab-clear-names-btn').onclick = () => document.getElementById('clear-names-btn').click();
+
+        const cabLogoTextInput = document.getElementById('cab-logo-text-input');
+        const cabFooterInput = document.getElementById('cab-footer-input');
+        cabLogoTextInput.onchange = () => {
+            appData.logoText = cabLogoTextInput.value.trim() || "V&V";
+            save();
+            render(false);
+        };
+        cabFooterInput.onchange = () => {
+            appData.footer = cabFooterInput.value.replace(/\r?\n/g, ' ').trim();
+            save();
+            render(false);
+        };
+
+        document.body.addEventListener('click', (e) => {
             adminActionsList.classList.remove('show');
             document.getElementById('themes-submenu').classList.remove('show');
             mainAdminBtn.innerText = '🛠️ Управление данными';
             mainAdminBtn.classList.remove('active');
             document.querySelectorAll('.tap-context-menu').forEach(m => m.classList.remove('show'));
+            if (!e.target.closest('#untappd-dropdown') && !e.target.closest('.cab-ut-btn') && !e.target.classList.contains('cab-name-input')) {
+                hideUntappdDropdown();
+            }
         });
         document.getElementById('title-trigger').onclick = () => {
             if (isEditMode) {
                 if (confirm("Выйти из режима редактирования?")) {
-                    isEditMode = false; document.body.classList.remove('edit-mode'); render();
+                    hideUntappdDropdown();
+                    isEditMode = false; document.body.classList.remove('edit-mode'); render(true);
                 }
             } else if (isApproved) {
-                isEditMode = true; document.body.classList.add('edit-mode'); render();
+                isEditMode = true; document.body.classList.add('edit-mode'); render(true);
             } else {
                 const name = prompt("Имя для доступа:");
                 if (name) fetch('/api/request-access', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ deviceId, name }) });
@@ -2060,7 +2734,9 @@
                 }
                 if (needSave) save();
                 
-                render();
+                const activeEl = document.activeElement;
+                const isEditingInCab = isEditMode && activeEl && activeEl.closest && activeEl.closest('#edit-cabinet') && (activeEl.tagName === 'INPUT' || activeEl.tagName === 'SELECT');
+                render(!isEditingInCab);
             } else {
                 for(let i=1; i<=13; i++) appData.taps.push({number:i, name:"", brewery:"", style:"", abv:"", ibu:"", glassPrice:"", glassLabel:"Бокал 0,5", litrePrice:"", isStopped: true, breweryLogoName:""});
                 save();
@@ -2107,61 +2783,370 @@
         }
 
         const glassOptions = ["Бокал 0,33", "Бокал 0,4", "Бокал 0,5"];
-        function render() {
+
+        function getTapImageSrc(t) {
+            if (t.image) return t.image;
+            if (t.breweryLogoName && appData.breweryLogos && appData.breweryLogos[t.breweryLogoName]) {
+                return appData.breweryLogos[t.breweryLogoName];
+            }
+            return '';
+        }
+
+        function swapTaps(fromI, toI) {
+            if (fromI === toI || fromI < 0 || toI < 0 || fromI >= appData.taps.length || toI >= appData.taps.length) return;
+            const tempObj = { ...appData.taps[fromI] };
+            const fromNum = appData.taps[fromI].number;
+            const toNum = appData.taps[toI].number;
+            appData.taps[fromI] = { ...appData.taps[toI], number: fromNum };
+            appData.taps[toI] = { ...tempObj, number: toNum };
+            save();
+            render(true);
+        }
+
+        function renderEditCabinet() {
+            const cabinet = document.getElementById('edit-cabinet');
+            const grid = document.getElementById('cab-taps-grid');
+            if (!cabinet || !grid) return;
+
+            const prevScroll = cabinet.scrollTop;
+            const taps = (appData.taps || []).slice(0, 13);
+            const activeCount = taps.filter(t => !t.isStopped && (t.name || '').trim()).length;
+            document.getElementById('cab-active-count').innerText = `${activeCount} / ${taps.length} активно`;
+
+            const previewBox = document.getElementById('cab-logo-preview');
+            if (appData.logoBase64) {
+                previewBox.innerHTML = `<img src="${escapeHtml(appData.logoBase64)}" alt="">`;
+            } else {
+                previewBox.innerText = appData.logoText || "V&V";
+            }
+            if (document.activeElement !== cabLogoTextInput) cabLogoTextInput.value = appData.logoText || "V&V";
+            if (document.activeElement !== cabFooterInput) cabFooterInput.value = appData.footer || "";
+
+            const logoKeys = Object.keys(appData.breweryLogos || {});
+            let cardsHtml = '';
+
+            taps.forEach((t, i) => {
+                const isStopped = t.isStopped === true;
+                const imgSrc = getTapImageSrc(t);
+                const currentGlass = t.glassLabel || "Бокал 0,5";
+                const breweryUpper = (t.brewery || '').toUpperCase();
+
+                let logoOptions = `<option value="">База логотипов...</option>`;
+                logoKeys.forEach(k => {
+                    logoOptions += `<option value="${escapeHtml(k)}" ${t.breweryLogoName === k ? 'selected' : ''}>${escapeHtml(k)}</option>`;
+                });
+                logoOptions += `<option value="__UPLOAD__">➕ Загрузить в базу...</option>`;
+
+                cardsHtml += `
+                <div class="cab-tap-card ${isStopped ? 'is-stopped' : ''}" data-i="${i}" draggable="true">
+                    <div class="cab-card-head">
+                        <div class="cab-tap-id">
+                            <span class="cab-num-pill">#${t.number}</span>
+                            <span class="cab-status-tag">${isStopped ? 'На стопе' : 'На кране'}</span>
+                        </div>
+                        <div class="cab-card-actions">
+                            <button type="button" class="cab-btn cab-btn-icon cab-move-up" data-i="${i}" title="Поднять выше" ${i === 0 ? 'disabled style="opacity:0.35;cursor:default"' : ''}>↑</button>
+                            <button type="button" class="cab-btn cab-btn-icon cab-move-down" data-i="${i}" title="Опустить ниже" ${i === taps.length - 1 ? 'disabled style="opacity:0.35;cursor:default"' : ''}>↓</button>
+                            <button type="button" class="cab-btn cab-btn-sm ${isStopped ? 'cab-btn-accent' : ''}" data-action="stop" data-i="${i}">${isStopped ? '▶ Снять' : '⏸ Стоп'}</button>
+                            <button type="button" class="cab-btn cab-btn-sm cab-btn-danger" data-action="clear" data-i="${i}">🧹</button>
+                        </div>
+                    </div>
+
+                    <div class="cab-field">
+                        <label class="cab-label">Название пива (поиск в Untappd или вручную)</label>
+                        <div class="cab-search-row">
+                            <input type="text" class="cab-input cab-input-upper cab-name-input" data-i="${i}" data-f="name" list="dl-names" autocomplete="off" value="${escapeHtml(t.name || '')}" placeholder="Введите название пива...">
+                            <button type="button" class="cab-ut-btn" data-i="${i}" title="Найти на Untappd">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                                    <circle cx="11" cy="11" r="7"></circle>
+                                    <line x1="20" y1="20" x2="16.2" y2="16.2"></line>
+                                </svg>
+                                <span>Untappd</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="cab-img-row">
+                        <div class="cab-img-thumb">${imgSrc ? `<img src="${escapeHtml(imgSrc)}" alt="">` : '🍺'}</div>
+                        <div class="cab-img-controls">
+                            <button type="button" class="cab-btn cab-btn-sm cab-img-upload-btn" data-i="${i}">🖼️ Своя картинка</button>
+                            <select class="cab-select cab-logo-select" data-i="${i}">${logoOptions}</select>
+                            ${imgSrc ? `<button type="button" class="cab-btn cab-btn-icon cab-btn-danger cab-img-clear-btn" data-i="${i}" title="Убрать картинку">✕</button>` : ''}
+                        </div>
+                    </div>
+
+                    <div class="cab-row-2">
+                        <div class="cab-field">
+                            <label class="cab-label">Пивоварня</label>
+                            <input type="text" class="cab-input cab-input-upper cab-field-input" data-i="${i}" data-f="brewery" list="dl-breweries" value="${escapeHtml(breweryUpper)}" placeholder="ПИВОВАРНЯ">
+                        </div>
+                        <div class="cab-field">
+                            <label class="cab-label">Стиль / Описание</label>
+                            <input type="text" class="cab-input cab-field-input" data-i="${i}" data-f="style" value="${escapeHtml(t.style || '')}" placeholder="Например: New England IPA">
+                        </div>
+                    </div>
+
+                    <div class="cab-specs-grid">
+                        <div class="cab-field">
+                            <label class="cab-label">ABV %</label>
+                            <input type="text" inputmode="decimal" class="cab-input cab-field-input" data-i="${i}" data-f="abv" value="${escapeHtml(t.abv || '')}" placeholder="5.0">
+                        </div>
+                        <div class="cab-field">
+                            <label class="cab-label">IBU</label>
+                            <input type="text" inputmode="numeric" class="cab-input cab-field-input" data-i="${i}" data-f="ibu" value="${escapeHtml(t.ibu || '')}" placeholder="25">
+                        </div>
+                        <div class="cab-field">
+                            <label class="cab-label">Бокал</label>
+                            <select class="cab-select cab-glass-select" data-i="${i}">${glassOptions.map(opt => `<option value="${opt}" ${currentGlass === opt ? 'selected' : ''}>${opt}</option>`).join('')}</select>
+                        </div>
+                        <div class="cab-field">
+                            <label class="cab-label">Цена бокала ₽</label>
+                            <input type="text" inputmode="numeric" class="cab-input cab-field-input" data-i="${i}" data-f="glassPrice" value="${escapeHtml(t.glassPrice || '')}" placeholder="350">
+                        </div>
+                        <div class="cab-field cab-field-full-mobile">
+                            <label class="cab-label">1 л. навынос ₽</label>
+                            <input type="text" inputmode="numeric" class="cab-input cab-field-input" data-i="${i}" data-f="litrePrice" value="${escapeHtml(t.litrePrice || '')}" placeholder="База 1л">
+                        </div>
+                    </div>
+                    <div class="cab-price-hint">При вводе базовой цены за 1 л автоматически считаются бокал и навынос (−20%).</div>
+                </div>`;
+            });
+
+            grid.innerHTML = cardsHtml;
+            cabinet.scrollTop = prevScroll;
+
+            // Кнопка поиска Untappd
+            grid.querySelectorAll('.cab-ut-btn').forEach(btn => {
+                btn.onmousedown = (e) => { e.preventDefault(); utInteracting = true; };
+                btn.addEventListener('touchstart', () => { utInteracting = true; }, { passive: true });
+                btn.onclick = (e) => {
+                    e.stopPropagation();
+                    const idx = parseInt(btn.dataset.i, 10);
+                    const inputEl = btn.parentElement.querySelector('.cab-name-input');
+                    triggerUntappdSearch(inputEl, idx);
+                };
+            });
+
+            // Загрузка своей картинки / очистка / выбор из базы логотипов
+            grid.querySelectorAll('.cab-img-upload-btn').forEach(btn => {
+                btn.onclick = () => {
+                    customImgTapIndex = parseInt(btn.dataset.i, 10);
+                    document.getElementById('tap-custom-img-upload').click();
+                };
+            });
+            grid.querySelectorAll('.cab-img-clear-btn').forEach(btn => {
+                btn.onclick = () => {
+                    const idx = parseInt(btn.dataset.i, 10);
+                    appData.taps[idx].image = "";
+                    appData.taps[idx].breweryLogoName = "";
+                    save();
+                    render(true);
+                };
+            });
+            grid.querySelectorAll('.cab-logo-select').forEach(sel => {
+                sel.onchange = () => {
+                    const idx = parseInt(sel.dataset.i, 10);
+                    if (sel.value === '__UPLOAD__') {
+                        pendingTapIndex = idx;
+                        document.getElementById('quick-logo-upload').click();
+                        sel.value = "";
+                    } else {
+                        appData.taps[idx].breweryLogoName = sel.value;
+                        if (sel.value) appData.taps[idx].image = "";
+                        save();
+                        render(true);
+                    }
+                };
+            });
+
+            // Перемещение вверх / вниз и drag-and-drop карточек
+            grid.querySelectorAll('.cab-move-up').forEach(btn => {
+                btn.onclick = () => {
+                    const idx = parseInt(btn.dataset.i, 10);
+                    if (idx > 0) swapTaps(idx, idx - 1);
+                };
+            });
+            grid.querySelectorAll('.cab-move-down').forEach(btn => {
+                btn.onclick = () => {
+                    const idx = parseInt(btn.dataset.i, 10);
+                    if (idx < appData.taps.length - 1) swapTaps(idx, idx + 1);
+                };
+            });
+            grid.querySelectorAll('.cab-tap-card').forEach(card => {
+                card.ondragstart = (e) => {
+                    if (e.target.tagName === 'INPUT' || e.target.tagName === 'SELECT') { e.preventDefault(); return; }
+                    e.dataTransfer.setData('text/plain', card.dataset.i);
+                    card.classList.add('cab-dragging');
+                };
+                card.ondragend = () => {
+                    card.classList.remove('cab-dragging');
+                    grid.querySelectorAll('.cab-tap-card').forEach(el => el.classList.remove('cab-drag-over'));
+                };
+                card.ondragover = (e) => { e.preventDefault(); card.classList.add('cab-drag-over'); };
+                card.ondragleave = () => card.classList.remove('cab-drag-over');
+                card.ondrop = (e) => {
+                    e.preventDefault();
+                    card.classList.remove('cab-drag-over');
+                    const fromI = parseInt(e.dataTransfer.getData('text/plain'), 10);
+                    const toI = parseInt(card.dataset.i, 10);
+                    if (!isNaN(fromI) && !isNaN(toI) && fromI !== toI) swapTaps(fromI, toI);
+                };
+            });
+
+            // Стоп / Очистить
+            grid.querySelectorAll('[data-action="stop"]').forEach(btn => {
+                btn.onclick = () => {
+                    const idx = parseInt(btn.dataset.i, 10);
+                    appData.taps[idx].isStopped = !appData.taps[idx].isStopped;
+                    save();
+                    render(true);
+                };
+            });
+            grid.querySelectorAll('[data-action="clear"]').forEach(btn => {
+                btn.onclick = () => {
+                    const idx = parseInt(btn.dataset.i, 10);
+                    if (confirm(`Очистить кран #${appData.taps[idx].number}?`)) {
+                        appData.taps[idx].name = "";
+                        appData.taps[idx].brewery = "";
+                        appData.taps[idx].style = "";
+                        appData.taps[idx].abv = "";
+                        appData.taps[idx].ibu = "";
+                        appData.taps[idx].glassPrice = "";
+                        appData.taps[idx].litrePrice = "";
+                        appData.taps[idx].image = "";
+                        appData.taps[idx].breweryLogoName = "";
+                        delete appData.taps[idx].baseLitrePrice;
+                        appData.taps[idx].isStopped = true;
+                        save();
+                        render(true);
+                    }
+                };
+            });
+
+            // Выбор объёма бокала с автопересчётом
+            grid.querySelectorAll('.cab-glass-select').forEach(sel => {
+                sel.onchange = () => {
+                    const idx = parseInt(sel.dataset.i, 10);
+                    appData.taps[idx].glassLabel = sel.value;
+                    const basePrice = !isNaN(parseFloat(appData.taps[idx].baseLitrePrice))
+                        ? parseFloat(appData.taps[idx].baseLitrePrice)
+                        : (parseFloat(String(appData.taps[idx].litrePrice || '').replace(',', '.')) / 0.8);
+                    if (!isNaN(basePrice)) {
+                        const volMatch = sel.value.match(/(\d+[.,]\d+)/);
+                        const volCoeff = volMatch ? parseFloat(volMatch[1].replace(',', '.')) : 0.5;
+                        appData.taps[idx].glassPrice = Math.round(basePrice * volCoeff).toString();
+                    }
+                    save();
+                    render(true);
+                };
+            });
+
+            // Текстовые поля крана
+            grid.querySelectorAll('.cab-name-input, .cab-field-input').forEach(inp => {
+                if (inp.dataset.f === 'brewery' || inp.dataset.f === 'name') {
+                    inp.oninput = () => {
+                        const start = inp.selectionStart;
+                        const end = inp.selectionEnd;
+                        const upper = inp.value.toUpperCase();
+                        if (inp.value !== upper) {
+                            inp.value = upper;
+                            if (start !== null && end !== null) inp.setSelectionRange(start, end);
+                        }
+                    };
+                }
+                inp.onblur = () => {
+                    if (utSelecting || utInteracting) return;
+                    if (inp.classList.contains('cab-name-input')) {
+                        setTimeout(() => {
+                            if (!utInteracting && !utSelecting) hideUntappdDropdown();
+                        }, 180);
+                    }
+                    const idx = parseInt(inp.dataset.i, 10);
+                    const f = inp.dataset.f;
+                    let val = inp.value.replace(/\r?\n/g, ' ').trim();
+                    const prevVal = String(appData.taps[idx][f] || '').trim();
+
+                    if (f === 'litrePrice') {
+                        if (val !== prevVal) {
+                            const basePrice = parseFloat(val.replace(',', '.'));
+                            if (!isNaN(basePrice)) {
+                                const volMatch = (appData.taps[idx].glassLabel || "Бокал 0,5").match(/(\d+[.,]\d+)/);
+                                const volCoeff = volMatch ? parseFloat(volMatch[1].replace(',', '.')) : 0.5;
+                                appData.taps[idx].baseLitrePrice = basePrice;
+                                appData.taps[idx].litrePrice = Math.round(basePrice * 0.8).toString();
+                                appData.taps[idx].glassPrice = Math.round(basePrice * volCoeff).toString();
+                            } else {
+                                appData.taps[idx].litrePrice = val;
+                                delete appData.taps[idx].baseLitrePrice;
+                            }
+                            save();
+                            render(true);
+                        }
+                        return;
+                    }
+
+                    if ((f === 'name' || f === 'brewery') && val) val = val.toUpperCase();
+                    else if (f === 'style' && val) val = val.charAt(0).toUpperCase() + val.slice(1);
+
+                    if (val !== prevVal) {
+                        appData.taps[idx][f] = val;
+                        if (!appData.knownNames) appData.knownNames = [];
+                        if (!appData.knownBreweries) appData.knownBreweries = [];
+                        if (f === 'name' && val && !appData.knownNames.includes(val)) appData.knownNames.push(val);
+                        if (f === 'brewery' && val && !appData.knownBreweries.includes(val)) appData.knownBreweries.push(val);
+                        save();
+                        render(false);
+                    }
+                };
+                inp.onkeydown = (e) => {
+                    if (e.key === 'Escape') { hideUntappdDropdown(); return; }
+                    if (e.key === 'Enter') { e.preventDefault(); inp.blur(); }
+                };
+            });
+        }
+
+        function render(refreshCabinet = true) {
             updateViewportScale();
             applyThemeState();
             if (appData.logoBase64) { logoImg.src = appData.logoBase64; logoImg.style.display = 'block'; logoTxt.style.display = 'none'; }
             else { logoImg.style.display = 'none'; logoTxt.style.display = 'block'; logoTxt.innerText = appData.logoText || "V&V"; }
             const footerEl = document.getElementById('custom-footer');
             footerEl.innerText = appData.footer || "";
-            footerEl.contentEditable = isEditMode;
-            document.getElementById('dl-names').innerHTML = (appData.knownNames || []).map(n => `<option value="${n}">`).join('');
-            document.getElementById('dl-breweries').innerHTML = (appData.knownBreweries || []).map(b => `<option value="${b.toUpperCase()}">`).join('');
+            footerEl.contentEditable = false;
+            document.getElementById('dl-names').innerHTML = (appData.knownNames || []).map(n => `<option value="${escapeHtml(n)}">`).join('');
+            document.getElementById('dl-breweries').innerHTML = (appData.knownBreweries || []).map(b => `<option value="${escapeHtml(b.toUpperCase())}">`).join('');
             const lCol = document.getElementById('left-column'), rCol = document.getElementById('right-column');
             lCol.innerHTML = ''; rCol.innerHTML = '';
             (appData.taps || []).slice(0, 13).forEach((t, i) => {
                 const isStopped = t.isStopped === true;
-                const logoSrc = t.breweryLogoName && appData.breweryLogos ? appData.breweryLogos[t.breweryLogoName] : '';
-                const logoBgHtml = logoSrc ? `<div class="brewery-logo-glow"></div><img src="${logoSrc}" class="brewery-logo-bg">` : '';
-                let logoOptions = `<option value="">Нет лого</option>`;
-                Object.keys(appData.breweryLogos || {}).forEach(k => logoOptions += `<option value="${k}" ${t.breweryLogoName===k?'selected':''}>${k}</option>`);
-                logoOptions += `<option value="__UPLOAD__">➕ Загрузить...</option>`;
+                const tapImgSrc = getTapImageSrc(t);
+                const bgImgHtml = tapImgSrc ? `<img class="beer-flag-bg" src="${escapeHtml(tapImgSrc)}" alt="">` : '';
                 const currentGlass = t.glassLabel || "Бокал 0,5";
                 const breweryUpper = (t.brewery || '').toUpperCase();
-                const html = `<div class="tap-item" data-i="${i}" draggable="${isEditMode && !isStopped}">
+                const html = `<div class="tap-item" data-i="${i}">
                     <div class="circled-number">${t.number}</div>
                     <div class="tap-content">
+                        <div class="tap-flag-bg ${isStopped ? 'blurred-content' : ''}">${bgImgHtml}</div>
                         ${isStopped ? '<div class="stop-overlay"><div class="stop-text">КЕГ ПАЛ В БОЮ</div></div>' : ''}
-                        <div class="tap-menu-container">
-                            <div class="tap-menu-btn" data-i="${i}">⋮</div>
-                            <div class="tap-context-menu" id="menu-${i}">
-                                <button class="btn-menu-stop" data-i="${i}">${isStopped ? '▶ Снять' : '⏸ Стоп'}</button>
-                                <button class="btn-menu-danger" data-i="${i}">🧹 Очистить</button>
-                            </div>
-                        </div>
-                        <div class="beer-info ${isStopped ? 'blurred-content' : ''} ${logoSrc ? 'has-logo' : ''}">
-                            <div class="tap-logo-bg">${logoBgHtml}</div>
-                            <div class="brewery-logo-wrapper">
-                                ${isEditMode ? `<select class="brewery-logo-select" data-i="${i}" data-f="breweryLogoName">${logoOptions}</select>` : ''}
-                            </div>
+                        <div class="beer-info ${isStopped ? 'blurred-content' : ''}">
                             <div class="text-col">
-                                <div class="editable-input name-input" data-i="${i}" data-f="name" contenteditable="${isEditMode}" enterkeyhint="done">${t.name||''}</div>
-                                <div class="editable-input style-input" data-i="${i}" data-f="style" contenteditable="${isEditMode}" placeholder="Описание" enterkeyhint="done">${t.style||''}</div>
+                                <div class="editable-input name-input" data-i="${i}" data-f="name">${escapeHtml(t.name||'')}</div>
+                                <div class="editable-input style-input" data-i="${i}" data-f="style" placeholder="Описание">${escapeHtml(t.style||'')}</div>
                                 <div class="beer-details-row">
-                                    <input type="text" class="editable-input brewery-input" data-i="${i}" data-f="brewery" list="dl-breweries" value="${breweryUpper}" placeholder="ПИВОВАРНЯ" enterkeyhint="done" ${!isEditMode?'readonly':''}>
-                                    <span>|</span> <span class="lbl-bold">ABV</span> <span class="editable val-highlight" contenteditable="${isEditMode}" data-i="${i}" data-f="abv" enterkeyhint="done">${t.abv||'0'}</span>%
-                                    <span>|</span> <span class="lbl-bold">IBU</span> <span class="editable val-highlight" contenteditable="${isEditMode}" data-i="${i}" data-f="ibu" enterkeyhint="done">${t.ibu||'0'}</span>
+                                    <input type="text" class="editable-input brewery-input" data-i="${i}" data-f="brewery" value="${escapeHtml(breweryUpper)}" placeholder="ПИВОВАРНЯ" readonly>
+                                    <span>|</span> <span class="lbl-bold">ABV</span> <span class="editable val-highlight" data-i="${i}" data-f="abv">${escapeHtml(t.abv||'0')}</span>%
+                                    <span>|</span> <span class="lbl-bold">IBU</span> <span class="editable val-highlight" data-i="${i}" data-f="ibu">${escapeHtml(t.ibu||'0')}</span>
                                 </div>
                             </div>
                         </div>
                         <div class="price-column ${isStopped ? 'blurred-content' : ''}">
                             <div class="price-block">
-                                <div class="price-wrapper"><span class="editable" contenteditable="${isEditMode}" data-i="${i}" data-f="glassPrice" enterkeyhint="done">${t.glassPrice||''}</span>₽</div>
-                                <select class="glass-select" data-i="${i}" data-f="glassLabel" ${!isEditMode?'style="pointer-events:none"':''}>${glassOptions.map(opt => `<option value="${opt}" ${currentGlass===opt?'selected':''}>${opt}</option>`).join('')}</select>
+                                <div class="price-wrapper"><span class="editable" data-i="${i}" data-f="glassPrice">${escapeHtml(t.glassPrice||'')}</span>₽</div>
+                                <select class="glass-select" data-i="${i}" data-f="glassLabel" style="pointer-events:none">${glassOptions.map(opt => `<option value="${opt}" ${currentGlass===opt?'selected':''}>${opt}</option>`).join('')}</select>
                             </div>
                             <div style="border-top: 1px solid rgba(255,255,255,0.08); width: 60%; flex: 0 0 1px; margin: calc(var(--u) * 0.35) 0;"></div>
                             <div class="price-block">
-                                <div class="price-wrapper"><span class="editable" contenteditable="${isEditMode}" data-i="${i}" data-f="litrePrice" enterkeyhint="done">${t.litrePrice||''}</span>₽</div>
+                                <div class="price-wrapper"><span class="editable" data-i="${i}" data-f="litrePrice">${escapeHtml(t.litrePrice||'')}</span>₽</div>
                                 <div class="price-label-text">1 Л. НАВЫНОС</div>
                             </div>
                         </div>
@@ -2169,82 +3154,12 @@
                 </div>`;
                 if (i < 7) lCol.innerHTML += html; else rCol.innerHTML += html;
             });
-            document.querySelectorAll('.beer-info.has-logo').forEach(beerInfo => {
-                const img = beerInfo.querySelector('.brewery-logo-bg');
-                if (img) {
-                    if (img.complete && img.naturalWidth) {
-                        syncCardLogoLayout(beerInfo);
-                    } else {
-                        img.addEventListener('load', () => syncCardLogoLayout(beerInfo), { once: true });
-                    }
-                }
-            });
-            requestAnimationFrame(syncAllLogosLayout);
             if (appData.theme === 'newyear') {
                 requestAnimationFrame(() => snowEngine.refreshCardBounds());
             }
-            document.querySelectorAll('.editable, .editable-input').forEach(el => {
-                if (el.dataset.f === 'brewery') {
-                    el.oninput = () => {
-                        const start = el.selectionStart;
-                        const end = el.selectionEnd;
-                        const upper = el.value.toUpperCase();
-                        if (el.value !== upper) {
-                            el.value = upper;
-                            if (start !== null && end !== null) el.setSelectionRange(start, end);
-                        }
-                    };
-                }
-                el.onkeydown = e => {
-                    if (e.key === 'Enter') {
-                        e.preventDefault();
-                        commitEditableField(el);
-                        el.blur();
-                    }
-                };
-            });
-            document.querySelectorAll('select.glass-select').forEach(sel => sel.onchange = () => {
-                const i = sel.dataset.i;
-                appData.taps[i].glassLabel = sel.value;
-                const basePrice = !isNaN(parseFloat(appData.taps[i].baseLitrePrice))
-                    ? parseFloat(appData.taps[i].baseLitrePrice)
-                    : (parseFloat(String(appData.taps[i].litrePrice || '').replace(',', '.')) / 0.8);
-                if (!isNaN(basePrice)) {
-                    const volMatch = sel.value.match(/(\d+[.,]\d+)/);
-                    const volCoeff = volMatch ? parseFloat(volMatch[1].replace(',', '.')) : 0.5;
-                    appData.taps[i].glassPrice = Math.round(basePrice * volCoeff).toString();
-                }
-                save(); render();
-            });
-            document.querySelectorAll('select.brewery-logo-select').forEach(sel => sel.onchange = () => {
-                const i = sel.dataset.i;
-                if (sel.value === '__UPLOAD__') { 
-                    pendingTapIndex = i; 
-                    document.getElementById('quick-logo-upload').click(); 
-                    sel.value = "";
-                } else { 
-                    appData.taps[i].breweryLogoName = sel.value; 
-                    save(); render(); 
-                }
-            });
-            document.querySelectorAll('.tap-menu-btn').forEach(btn => btn.onclick = e => { 
-                e.stopPropagation(); 
-                document.querySelectorAll('.tap-context-menu').forEach(m => m.classList.remove('show'));
-                document.getElementById(`menu-${btn.dataset.i}`).classList.add('show'); 
-            });
-            document.querySelectorAll('.btn-menu-stop').forEach(btn => btn.onclick = (e) => { 
-                e.stopPropagation();
-                appData.taps[btn.dataset.i].isStopped = !appData.taps[btn.dataset.i].isStopped; 
-                save(); render(); 
-            });
-            document.querySelectorAll('.btn-menu-danger').forEach(btn => btn.onclick = (e) => { 
-                e.stopPropagation();
-                if(confirm("Очистить?")) { 
-                    const i = btn.dataset.i;
-                    appData.taps[i].name = ""; appData.taps[i].brewery = ""; appData.taps[i].style = ""; appData.taps[i].isStopped = true; 
-                    save(); render(); 
-                } 
-            });
+            if (isEditMode && refreshCabinet) {
+                renderEditCabinet();
+            }
         }
         function scheduleAutoReload() {
             const now = new Date();
